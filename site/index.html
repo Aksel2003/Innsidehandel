@@ -54,7 +54,8 @@
   th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   tbody tr.trade { cursor: pointer; }
   tbody tr.trade:hover td { background: var(--soft); }
-  tr.dim td { opacity: .55; }
+  .hidden-note { color: var(--muted); font-size: 13px; margin: -6px 2px 12px; line-height: 1.5; }
+  .hidden-note b { color: var(--text); font-weight: 600; }
   td.title { white-space: normal; min-width: 230px; max-width: 360px; }
   .note { color: var(--muted); font-size: 12px; white-space: normal; }
   .note a { color: inherit; text-decoration: none; } .note a:hover { color: var(--accent); text-decoration: underline; }
@@ -263,8 +264,8 @@
       </select>
     </label>
     <label><input type="search" id="f-q" placeholder="Søk selskap eller person"></label>
-    <label><input type="checkbox" id="f-all"> Vis forkastede og uklare</label>
   </div>
+  <p class="hidden-note" id="hidden-note"></p>
 
   <div class="tablewrap">
     <table>
@@ -497,7 +498,7 @@ function row(t) {
   const note = t.excluded?.length ? `Forkastet: ${t.excluded.join(", ")}` : t.needs_llm ? `Uklar: ${(t.unclear || []).join(", ")}` : "";
   const sc = t.score || 0, ek = t.signals?.etter_kjop;
   const url = t.url || "https://newsweb.oslobors.no/message/" + t.messageId;
-  return `<tr class="trade ${sc ? "" : "dim"}" data-id="${t.messageId}">
+  return `<tr class="trade" data-id="${t.messageId}">
     <td>${new Date(t.published).toLocaleDateString("nb-NO", { day: "numeric", month: "short" })}</td>
     <td class="title"><b>${esc(t.ticker)}</b> <span class="muted">${esc(t.issuer)}</span>
       <div class="note"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t.title)}</a>${note ? " · " + esc(note) : ""}</div></td>
@@ -512,7 +513,7 @@ function row(t) {
 
 const state = () => ({
   side: $("f-side").value, sig: $("f-sig").value, role: $("f-role").value, min: +$("f-min").value || 0,
-  days: +$("f-days").value, q: $("f-q").value.trim().toLowerCase(), all: $("f-all").checked,
+  days: +$("f-days").value, q: $("f-q").value.trim().toLowerCase(),
 });
 
 function hasSig(t, k) {
@@ -520,12 +521,35 @@ function hasSig(t, k) {
   return k === "klynge" ? !!s.klynge : k === "mot" ? !!s.mot_strommen?.mot : k === "sjelden" ? s.rutine?.kind === "sjelden" : k === "near" ? !!s.etter_kjop?.near : true;
 }
 
+// Hvorfor en handel er skjult, i prioritert rekkefølge (én grunn per handel)
+const HIDE = [
+  ["opsjon/RSU", "opsjoner og RSU"], ["aksjeprogram/bonus", "bonus og aksjeprogram"], ["tildeling", "tildelinger"],
+  ["emisjon", "emisjoner"], ["ikke aksjer/lån/overføring/bud", "aksjelån, overføringer, gaver og bud"],
+];
+function hideReason(t) {
+  for (const [k, l] of HIDE) if ((t.excluded || []).includes(k)) return l;
+  if (t.excluded?.length) return "andre";
+  if (t.needs_llm) return "meldinger vi ikke klarte å tolke";
+  if (t.signals?.avvik) return "handler langt unna børskursen";
+  return null;
+}
+function hiddenNote() {
+  const s = state(), since = Date.now() - s.days * 864e5, c = {};
+  trades.forEach(t => {
+    if (t.duplicate_of || new Date(t.published).getTime() < since) return;
+    const r = hideReason(t); if (r) c[r] = (c[r] || 0) + 1;
+  });
+  const order = [...HIDE.map(h => h[1]), "andre", "meldinger vi ikke klarte å tolke", "handler langt unna børskursen"];
+  const parts = order.filter(k => c[k]).map(k => `${k} (${c[k]})`);
+  const total = Object.values(c).reduce((a, b) => a + b, 0);
+  $("hidden-note").innerHTML = total ? `<b>Forkastet ${total} meldinger</b> som ikke er vanlige kjøp eller salg i markedet: ${parts.join(", ")}.` : "";
+}
+
 function filtered() {
   const s = state(), since = Date.now() - s.days * 864e5;
   return trades.filter(t => {
     if (t.duplicate_of || new Date(t.published).getTime() < since) return false;
     if (s.q && !`${t.ticker} ${t.issuer} ${t.title} ${t.name || ""}`.toLowerCase().includes(s.q)) return false;
-    if (s.all) return true;
     if (!t.score) return false;
     if (s.side !== "ALL" && t.side !== s.side) return false;
     if (s.role && t.role !== s.role) return false;
@@ -549,6 +573,7 @@ function cmp(a, b) {
 
 function render() {
   const rows = filtered().sort(cmp);
+  hiddenNote();
   setTimeout(drawDetailCharts, 0);
   $("rows").innerHTML = rows.length ? rows.map(row).join("") : `<tr><td colspan="8" class="empty">Ingen handler matcher filteret.</td></tr>`;
   document.querySelectorAll("th").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortKey));
