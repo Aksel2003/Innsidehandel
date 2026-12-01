@@ -73,6 +73,27 @@
   tr.detail .parts td { border: 0; padding: 1px 14px 1px 0; background: none; white-space: nowrap; }
   .parts tr.sum td { border-top: 1px solid var(--line); font-weight: 700; padding-top: 3px; }
 
+  nav.tabs { display: flex; gap: 4px; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
+  nav.tabs button { font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0;
+                    border-bottom: 2px solid transparent; padding: 8px 12px; margin-bottom: -1px; cursor: pointer; }
+  nav.tabs button.on { color: var(--text); border-bottom-color: var(--text); }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line);
+                border-radius: 6px; padding: 5px 8px; font-size: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: none; }
+  .chart .tip b { font-variant-numeric: tabular-nums; }
+  .chart .tip i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 6px; }
+  .axis text { fill: var(--muted); font-size: 11px; }
+  .axis line, .grid-line { stroke: var(--line); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 10px; font-size: 14px; }
+  .kpis { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 4px 0 14px; }
+  .kpis div > span { display: block; color: var(--muted); font-size: 12px; }
+  .kpis div b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+  table.plain th { cursor: default; }
+  .detail-chart { grid-column: 1 / -1; }
   footer { color: var(--muted); font-size: 12px; margin: 18px 0 40px; line-height: 1.6; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
 </style>
@@ -82,8 +103,13 @@
   <h1>Innsidehandel på Oslo Børs</h1>
   <div class="sub">Meldepliktige handler fra Newsweb, filtrert og scoret. <span id="updated"></span>
     <button class="link" id="help-btn">Hvordan leser jeg tabellen?</button></div>
+  <nav class="tabs">
+    <button data-tab="trades" class="on">Innsidehandler</button>
+    <button data-tab="pf">Innsideporteføljen</button>
+  </nav>
 </header>
 <main>
+<section id="tab-trades">
   <p class="stats" id="stats"></p>
 
   <div class="help" id="help">
@@ -151,6 +177,29 @@
     </table>
   </div>
 
+</section>
+
+<section id="tab-pf" hidden>
+  <p class="stats">En tenkt portefølje som startet med 100 000 kr 1. desember 2026 og kjøper aksjer etter de beste innsidekjøpene.
+    <button class="link" id="pf-help-btn">Slik virker porteføljen</button></p>
+  <div class="help" id="pf-help">
+    <dl>
+      <dt>Hva kjøpes</dt><dd>Innsidekjøp med score 7 eller høyere fra tabellen (forkastede handler, dubletter og handler utenfor markedet er allerede luket ut).</dd>
+      <dt>Hvor mye</dt><dd>1,5 % av porteføljens verdi per scorepoeng over 5, men mellom 3 % og 8 %. Score 7 gir 3 %, score 9 gir 6 %. Maks 15 % i ett selskap. Er det for lite kontanter, kjøpes det som er igjen (minst 2 000 kr), ellers hoppes kjøpet over.</dd>
+      <dt>Når</dt><dd>Til sluttkurs samme dag hvis meldingen kom før kl. 16, ellers neste handelsdag. Vi kan ikke kjøpe til innsiderens kurs, bare etter at meldingen er offentlig.</dd>
+      <dt>Salg</dt><dd>Etter 3 måneder, hvis aksjen faller 20 % under kjøpskursen (stopp-tap), eller hvis en innsider i selskapet selger.</dd>
+      <dt>Kostnader</dt><dd>0,1 % kurtasje per kjøp og salg. Ingen rente på kontanter, ingen skatt.</dd>
+      <dt>Sammenligning</dt><dd>Hovedindeksen OSEBX, regnet om til 100 000 kr på startdagen.</dd>
+    </dl>
+    Porteføljen oppdateres sammen med resten av siden. Den er bare en test av strategien, ikke en anbefaling.
+  </div>
+  <div class="kpis" id="pf-kpis"></div>
+  <div class="card"><div class="legend"><span><i style="border-color:var(--accent)"></i>Innsideporteføljen</span>
+    <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OSEBX</span></div><div id="pf-chart" class="chart"></div></div>
+  <div class="card"><h3>Beholdning</h3><div id="pf-pos"></div></div>
+  <div class="card"><h3>Handelslogg</h3><div id="pf-log"></div></div>
+</section>
+
   <footer>
     Data: Newsweb (Oslo Børs) og kurser fra Yahoo Finance. Forkastet: opsjoner, RSU, aksjeprogram, bonus, tildelinger,
     emisjoner, aksjelån, obligasjoner og bud. Utenlandsk valuta er omregnet med faste kurser. Tolkingen er automatisk
@@ -198,6 +247,80 @@ function holding(t) {
          `<span class="track"><span class="fill ${t.side}" style="width:${Math.min(100, p) / 2}px"></span></span>`;
 }
 
+let PRICES = null, PF = null;
+
+function lineChart(el, { series, refs = [], marks = [], height = 200, yFmt = v => fmt2.format(v) }) {
+  const W = el.clientWidth || 600, H = height, m = { l: 52, r: 74, t: 10, b: 22 };
+  const all = series.flatMap(s => s.points);
+  if (all.length < 2) { el.innerHTML = `<p class="muted">For lite data til graf ennå.</p>`; return; }
+  const xs = all.map(p => +new Date(p[0])), ys = all.map(p => p[1]).concat(refs.map(r => r.y));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * 0.08 || y1 * 0.02; y0 -= pad; y1 += pad;
+  const X = d => m.l + (W - m.l - m.r) * ((+new Date(d) - x0) / ((x1 - x0) || 1));
+  const Y = v => m.t + (H - m.t - m.b) * (1 - (v - y0) / (y1 - y0));
+  const ticks = [0, 1, 2, 3].map(i => y0 + (y1 - y0) * (i + 0.5) / 4);
+  const months = [];
+  for (let d = new Date(x0); d <= x1; d.setDate(1), d.setMonth(d.getMonth() + 1)) {
+    const f = new Date(d.getFullYear(), d.getMonth(), 1); if (+f >= x0) months.push(f);
+  }
+  const step = Math.ceil(months.length / 6);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}">`;
+  svg += ticks.map(v => `<line class="grid-line" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>` +
+    `<g class="axis"><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${yFmt(v)}</text></g>`).join("");
+  svg += `<g class="axis">${months.filter((_, i) => i % step === 0).map(d =>
+    `<text x="${X(d)}" y="${H - 5}" text-anchor="middle">${d.toLocaleDateString("nb-NO", { month: "short" })}</text>`).join("")}</g>`;
+  refs.forEach(r => svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(r.y)}" y2="${Y(r.y)}" stroke="${r.color}" stroke-width="1.5" stroke-dasharray="4 3"/>` +
+    `<text x="${W - m.r + 6}" y="${Y(r.y) + 4}" font-size="11" fill="var(--text)">${esc(r.label)}</text>`);
+  marks.forEach(k => svg += `<line x1="${X(k.x)}" x2="${X(k.x)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)" stroke-width="1"/>` +
+    `<text x="${X(k.x) + 4}" y="${m.t + 10}" font-size="11" fill="var(--muted)">${esc(k.label)}</text>`);
+  series.forEach(se => {
+    const d = se.points.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    svg += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2" ${se.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
+    const last = se.points[se.points.length - 1];
+    if (se.label) svg += `<text x="${X(last[0]) + 6}" y="${Y(last[1]) + 4}" font-size="11" fill="var(--text)">${esc(se.label)}</text>`;
+  });
+  svg += `<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--text)" stroke-width="1" opacity="0"/>`;
+  series.forEach((se, i) => svg += `<circle class="dot${i}" r="4" fill="${se.color}" stroke="var(--panel)" stroke-width="2" opacity="0"/>`);
+  svg += `<rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML = svg;
+  const sv = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
+  const base = series[0].points;
+  sv.addEventListener("pointermove", e => {
+    const r = sv.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    let best = 0; base.forEach((p, i) => { if (Math.abs(X(p[0]) - px) < Math.abs(X(base[best][0]) - px)) best = i; });
+    const day = base[best][0];
+    xh.setAttribute("x1", X(day)); xh.setAttribute("x2", X(day)); xh.setAttribute("opacity", .35);
+    tip.innerHTML = `<div class="muted">${dato(day)}</div>` + series.map((se, i) => {
+      const p = se.points.find(q => q[0] === day) || se.points.filter(q => q[0] <= day).pop();
+      const c = el.querySelector(".dot" + i);
+      if (!p) { c.setAttribute("opacity", 0); return ""; }
+      c.setAttribute("cx", X(p[0])); c.setAttribute("cy", Y(p[1])); c.setAttribute("opacity", 1);
+      return `<div><i style="background:${se.color}"></i><b>${yFmt(p[1])}</b> <span class="muted">${esc(se.name)}</span></div>`;
+    }).join("");
+    tip.style.display = "block";
+    const left = X(day) * r.width / W; tip.style.left = Math.min(left + 12, r.width - tip.offsetWidth) + "px"; tip.style.top = "4px";
+  });
+  sv.addEventListener("pointerleave", () => { tip.style.display = "none"; xh.setAttribute("opacity", 0); el.querySelectorAll("circle").forEach(c => c.setAttribute("opacity", 0)); });
+}
+
+function loadPrices() {
+  if (!PRICES) PRICES = fetch("prices.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({}));
+  return PRICES;
+}
+
+function drawDetailCharts() {
+  document.querySelectorAll(".detail-chart[data-ticker]").forEach(async el => {
+    const px = (await loadPrices())[el.dataset.ticker];
+    if (!px) { el.innerHTML = `<p class="muted">Ingen kursdata for denne aksjen.</p>`; return; }
+    const day = el.dataset.day, from = new Date(day); from.setMonth(from.getMonth() - 6);
+    const pts = px.filter(p => p[0] >= from.toISOString().slice(0, 10));
+    const price = +el.dataset.price;
+    lineChart(el, { series: [{ name: "Sluttkurs", points: pts, color: "var(--accent)" }],
+      refs: price ? [{ y: price, label: "Innsider " + fmt2.format(price), color: "var(--buy)" }] : [],
+      marks: [{ x: day, label: "Kjøp" }], height: 180 });
+  });
+}
+
 function detail(t) {
   const s = t.signals || {}, sec = [];
   const add = (h, lines) => lines.filter(Boolean).length && sec.push(`<div><h4>${h}</h4>${lines.filter(Boolean).map(l => `<p>${l}</p>`).join("")}</div>`);
@@ -232,7 +355,10 @@ function detail(t) {
   if (parts.length) sec.push(`<div><h4>Score</h4><table class="parts">${parts.map(([n, v]) =>
       `<tr><td>${esc(n)}</td><td class="num ${v < 0 ? "neg" : ""}">${v > 0 && n !== parts[0][0] ? "+" : ""}${fmt2.format(v)}</td></tr>`).join("")}
       <tr class="sum"><td>Sum</td><td class="num">${fmt2.format(t.score)}</td></tr></table></div>`);
-  return `<tr class="detail"><td colspan="8"><div class="grid">${sec.join("")}</div></td></tr>`;
+  const day = (t.trade_date && /^\d{4}-\d{2}-\d{2}$/.test(t.trade_date)) ? t.trade_date : t.published.slice(0, 10);
+  const chart = `<div class="detail-chart"><h4 style="margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)">Kurs fra 6 måneder før kjøpet til i dag</h4>
+    <div class="chart detail-chart" data-ticker="${esc(t.ticker)}" data-day="${day}" data-price="${t.currency === "NOK" ? (t.price || "") : ""}"></div></div>`;
+  return `<tr class="detail"><td colspan="8"><div class="grid">${chart}${sec.join("")}</div></td></tr>`;
 }
 
 function row(t) {
@@ -291,6 +417,7 @@ function cmp(a, b) {
 
 function render() {
   const rows = filtered().sort(cmp);
+  setTimeout(drawDetailCharts, 0);
   $("rows").innerHTML = rows.length ? rows.map(row).join("") : `<tr><td colspan="8" class="empty">Ingen handler matcher filteret.</td></tr>`;
   document.querySelectorAll("th").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortKey));
   const p = state(), since = Date.now() - p.days * 864e5;
@@ -313,6 +440,54 @@ document.querySelectorAll("th").forEach(th => th.addEventListener("click", () =>
 }));
 document.querySelectorAll(".filters select, .filters input").forEach(el => el.addEventListener("input", render));
 $("help-btn").addEventListener("click", () => $("help").classList.toggle("open"));
+
+function renderPF() {
+  const p = PF; if (!p) return;
+  const eq = p.equity || [], last = eq[eq.length - 1] || [null, p.value_now, p.rules.start_cash];
+  const value = p.value_now ?? last[1], start = p.rules.start_cash;
+  const ret = value / start - 1, bret = last[2] / start - 1;
+  const invested = (p.positions || []).reduce((s, x) => s + (x.value_now || 0), 0);
+  $("pf-kpis").innerHTML = [
+    ["Verdi", kr(value) + " kr"], ["Avkastning", `<span class="${ret >= 0 ? "pos" : "neg"}">${pct(100 * ret)}</span>`],
+    ["OSEBX samme periode", pct(100 * bret)], ["Investert", `${fmt.format(100 * invested / value)} %`],
+    ["Åpne posisjoner", (p.positions || []).length],
+  ].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
+  lineChart($("pf-chart"), {
+    series: [{ name: "Innsideporteføljen", label: "Portefølje", points: eq.map(e => [e[0], e[1]]), color: "var(--accent)" },
+             { name: "OSEBX", label: "OSEBX", points: eq.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }],
+    height: 240, yFmt: v => fmt.format(v / 1000) + "k" });
+  const pos = (p.positions || []).slice().sort((a, b) => b.value_now - a.value_now);
+  $("pf-pos").innerHTML = pos.length ? `<table class="plain"><thead><tr><th>Selskap</th><th>Kjøpt</th><th class="num">Kjøpskurs</th>
+    <th class="num">Kurs nå</th><th class="num">Avkastning</th><th class="num">Verdi</th><th class="num">Andel</th><th>Selges senest</th><th>Signal</th></tr></thead><tbody>` +
+    pos.map(x => `<tr><td><b>${esc(x.ticker)}</b> <span class="muted">${esc(x.issuer || "")}</span></td><td>${dato(x.entry_date)}</td>
+      <td class="num">${fmt2.format(x.entry_price)}</td><td class="num">${fmt2.format(x.price_now)}</td>
+      <td class="num ${x.return_now >= 0 ? "pos" : "neg"}">${pct(x.return_now)}</td><td class="num">${fmt.format(x.value_now)}</td>
+      <td class="num">${fmt1.format(100 * x.value_now / value)} %</td><td>${dato(x.exit_by)}</td>
+      <td><a href="https://newsweb.oslobors.no/message/${x.messageId}" target="_blank" rel="noopener">${esc(ROLE[x.role] || x.role || "")}${x.name ? ", " + esc(x.name) : ""}</a> <span class="muted">· score ${fmt1.format(x.score)}</span></td></tr>`).join("") +
+    `</tbody></table>` : `<p class="muted">Ingen aksjer ennå. Porteføljen står i kontanter til det kommer et innsidekjøp med score 7 eller høyere.` +
+    ((p.pending || []).filter(o => !o.sell_signal).length ? ` Venter på kjøp i ${(p.pending || []).filter(o => !o.sell_signal).map(o => esc(o.ticker)).join(", ")} til sluttkurs.` : "") + `</p>`;
+  const log = (p.log || []).slice().reverse();
+  $("pf-log").innerHTML = log.length ? `<table class="plain" style="width:auto"><tbody>` + log.map(l => `<tr><td>${dato(l.date)}</td>
+    <td class="${l.kind === "buy" ? "BUY-txt" : l.kind === "sell" ? "SELL-txt" : "muted"}">${l.kind === "buy" ? "Kjøp" : l.kind === "sell" ? "Salg" : "Hoppet over"}</td>
+    <td style="white-space:normal">${esc(l.text)}${l.ret != null ? ` <span class="${l.ret >= 0 ? "pos" : "neg"}">(${pct(l.ret)})</span>` : ""}</td></tr>`).join("") +
+    `</tbody></table>` : `<p class="muted">Ingen handler ennå.</p>`;
+}
+
+function showTab(name) {
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  $("tab-trades").hidden = name !== "trades"; $("tab-pf").hidden = name !== "pf";
+  if (name === "pf") {
+    if (PF) renderPF();
+    else fetch("portfolio.json", { cache: "no-store" }).then(r => r.json()).then(d => { PF = d; renderPF(); })
+      .catch(() => { $("pf-kpis").innerHTML = `<p class="muted">Porteføljen er ikke beregnet ennå.</p>`; });
+  }
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
+  history.replaceState(null, "", b.dataset.tab === "pf" ? "#portefolje" : "#"); showTab(b.dataset.tab);
+}));
+$("pf-help-btn").addEventListener("click", () => $("pf-help").classList.toggle("open"));
+window.addEventListener("resize", () => { if (!$("tab-pf").hidden) renderPF(); });
+if (location.hash === "#portefolje") showTab("pf");
 
 fetch("trades.json", { cache: "no-store" }).then(r => r.json()).then(d => {
   trades = d.trades;

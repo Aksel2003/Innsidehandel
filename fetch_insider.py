@@ -20,6 +20,7 @@ from pathlib import Path
 import history
 import newsweb
 import parse
+import portfolio
 import signals
 
 ROOT = Path(__file__).parent
@@ -81,6 +82,17 @@ def mark_duplicates(trades: dict[str, dict]) -> None:
             seen[sig] = key
 
 
+def save_prices(tickers: set[str]) -> None:
+    """Sluttkurser siste ~14 måneder for grafene på nettsiden (data/prices.json)."""
+    cutoff = (date.today() - timedelta(days=430)).isoformat()
+    out = {}
+    for t in sorted(tickers):
+        px = signals.prices(t)
+        if px:
+            out[t] = [[d, round(c, 4)] for d, c, _ in px["rows"] if d >= cutoff]
+    (ROOT / "data" / "prices.json").write_text(json.dumps(out, separators=(",", ":")))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30)
@@ -127,6 +139,10 @@ def main() -> int:
         else:
             t["score"], t["score_parts"] = signals.score(t, args.min_value)
     save(args.out, trades)
+
+    if not args.no_signals:
+        pf = portfolio.update(list(trades.values()))
+        save_prices(tickers | {x["ticker"] for x in pf["positions"]} | {portfolio.BENCH})
 
     rows = sorted((t for t in trades.values() if t["score"]), key=lambda t: -t["score"])
     print(f"\n{'Score':>6}  {'Dato':10}  {'Ticker':7} {'Side':4} {'Beløp (NOK)':>13}  {'Kurs':>9}  Rolle")

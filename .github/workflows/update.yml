@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trades.json data/history.json
+          git add data/*.json
           if ! git diff --cached --quiet; then
             git commit -m "Oppdater innsidehandel $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p _site
           cp site/index.html _site/
-          cp data/trades.json _site/
+          cp data/trades.json data/portfolio.json data/prices.json _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
