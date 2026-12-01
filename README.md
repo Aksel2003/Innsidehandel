@@ -44,9 +44,22 @@ Rettede meldinger og norsk/engelsk-dubletter markeres i `duplicate_of`.
 andre ledere 2, styreleder 1,75, styremedlem 1,5, storeier/annen 1. Kjøp under
 100 000 kr får 0. Salg får −0,5 × score (svakere signal).
 
+**Endring i beholdning** viser handelen relativt til innsiderens egen beholdning
+(f.eks. +40 %, «Første kjøp» eller «Solgte alt»), hentet fra «holds a total of …»-setningen.
+
+## Nettside og automatisk oppdatering
+
+`site/index.html` er en statisk side som leser `trades.json`. Workflowen
+`.github/workflows/update.yml` kjører hvert 15. minutt i børstid (og kl. 21 norsk tid),
+henter nye meldinger, committer `data/trades.json` og publiserer siden på GitHub Pages.
+
+Oppsett én gang: Settings → Pages → Source: **GitHub Actions**. Valgfritt: legg
+`ANTHROPIC_API_KEY` under Settings → Secrets → Actions for LLM-fallback.
+
+Lokalt: `cp data/trades.json site/ && python -m http.server -d site`.
+
 ## Neste steg
 
-* Kursdata etter kjøpet og varsel når kursen er tilbake nær innsiderens kurs
-* GitHub Actions (cron hvert 15. min i børstid) som committer `data/trades.json`
-* Varsler via ntfy/Telegram og en statisk side på GitHub Pages
+* Kursdata etter kjøpet og markering når kursen er tilbake nær innsiderens kurs
+* Varsler via ntfy/Telegram
 * Valutakurser fra Norges Bank i stedet for faste omregningskurser

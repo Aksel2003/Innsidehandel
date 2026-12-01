@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innsidehandel – Oslo Børs</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #e4e4df;
+    --buy: #1a7f4b; --buy-bg: #e3f4ea; --sell: #b3402f; --sell-bg: #fbe9e6; --accent: #2d5bd7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151514; --panel: #1e1e1c; --text: #ecece8; --muted: #9a9a93; --line: #31312e;
+            --buy: #5fd394; --buy-bg: #17321f; --sell: #f08a78; --sell-bg: #3a1d18; --accent: #7fa2ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 24px 24px 8px; max-width: 1300px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); }
+  main { max-width: 1300px; margin: 0 auto; padding: 8px 24px 40px; }
+  .stats { margin: 6px 0 14px; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .BUY-txt { color: var(--buy); font-weight: 600; } .SELL-txt { color: var(--sell); font-weight: 600; }
+  .tag { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 4px; }
+  .tag.BUY { color: var(--buy); background: var(--buy-bg); } .tag.SELL { color: var(--sell); background: var(--sell-bg); }
+  .chg { display: inline-block; min-width: 54px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .chg.BUY { color: var(--buy); } .chg.SELL { color: var(--sell); }
+  .track { display: inline-block; width: 60px; height: 6px; background: var(--line); border-radius: 3px; vertical-align: middle; }
+  .fill { display: block; height: 6px; border-radius: 3px; } .fill.BUY { background: var(--buy); } .fill.SELL { background: var(--sell); }
+  .note a { color: inherit; text-decoration: none; } .note a:hover { color: var(--accent); text-decoration: underline; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--panel);
+             border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .filters label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+  select, input[type=search], input[type=number] { font: inherit; color: var(--text); background: var(--bg);
+             border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  input[type=search] { width: 200px; }
+  input[type=number] { width: 110px; }
+  .tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--panel); font-weight: 600; cursor: pointer; user-select: none; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  th.sorted { color: var(--text); }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  tr.dim td { opacity: .55; }
+  td.title { white-space: normal; min-width: 260px; max-width: 420px; }
+  .score { font-weight: 700; }
+  .score.pos { color: var(--buy); } .score.neg { color: var(--sell); }
+  .note { color: var(--muted); font-size: 12px; white-space: normal; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.6; }
+  .empty { padding: 30px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Innsidehandel på Oslo Børs</h1>
+  <div class="sub">Meldepliktige handler fra Newsweb, filtrert og scoret. <span id="updated"></span></div>
+</header>
+<main>
+  <p class="stats" id="stats"></p>
+
+  <div class="filters">
+    <label>Vis
+      <select id="f-side">
+        <option value="BUY">Kjøp</option>
+        <option value="SELL">Salg</option>
+        <option value="ALL">Kjøp og salg</option>
+      </select>
+    </label>
+    <label>Rolle
+      <select id="f-role">
+        <option value="">Alle</option>
+        <option value="CEO">Daglig leder</option><option value="Leder">Annen leder</option><option>Styreleder</option>
+        <option>Styremedlem</option><option value="Ansattrepr.">Ansattrepresentant</option><option value="Storeier/annen">Storeier / annen</option>
+      </select>
+    </label>
+    <label>Min. beløp (kr) <input type="number" id="f-min" value="100000" step="50000" min="0"></label>
+    <label>Periode
+      <select id="f-days">
+        <option value="7">7 dager</option><option value="30" selected>30 dager</option>
+        <option value="90">90 dager</option><option value="100000">Alt</option>
+      </select>
+    </label>
+    <label><input type="search" id="f-q" placeholder="Søk selskap eller ticker"></label>
+    <label><input type="checkbox" id="f-all"> Vis også forkastede og uklare</label>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th data-k="published">Dato</th>
+        <th data-k="ticker">Selskap</th>
+        <th data-k="role">Hvem</th>
+        <th data-k="value_nok" class="num">Beløp</th>
+        <th data-k="holding_change_pct" title="Hvor mye handelen endret innsiderens beholdning">Endring i beholdning</th>
+        <th data-k="score" class="num" title="Rollevekt × størrelse. Salg teller negativt.">Score</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    Score = rollevekt × (1 + log10(beløp / 100 000)). Vekter: daglig leder 3, andre ledere 2, styreleder 1,75,
+    styremedlem 1,5, storeier/annen 1. Salg teller −0,5 × score. Forkastet: opsjoner, RSU, aksjeprogram, bonus,
+    tildelinger, emisjoner, aksjelån, obligasjoner og bud. Beløp i utenlandsk valuta er omregnet med faste kurser.
+    Tolkingen er automatisk (regex, ev. LLM) og kan ta feil – sjekk alltid meldingen før du handler.
+  </footer>
+</main>
+
+<script>
+const fmt = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
+const fmt2 = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const $ = id => document.getElementById(id);
+let trades = [], sortKey = "score", sortDir = -1;
+
+const state = () => ({
+  side: $("f-side").value, role: $("f-role").value, min: +$("f-min").value || 0,
+  days: +$("f-days").value, q: $("f-q").value.trim().toLowerCase(), all: $("f-all").checked,
+});
+
+function filtered() {
+  const s = state();
+  const since = Date.now() - s.days * 864e5;
+  return trades.filter(t => {
+    if (t.duplicate_of) return false;
+    if (new Date(t.published).getTime() < since) return false;
+    if (s.q && !(`${t.ticker} ${t.issuer} ${t.title}`.toLowerCase().includes(s.q))) return false;
+    if (s.all) return true;
+    if (!t.score) return false;
+    if (s.side !== "ALL" && t.side !== s.side) return false;
+    if (s.role && t.role !== s.role) return false;
+    if ((t.value_nok || 0) < s.min) return false;
+    return true;
+  });
+}
+
+function cmp(a, b) {
+  const val = t => sortKey === "holding_change_pct" && t.holding_after != null && t.holding_change_pct == null
+    ? (t.side === "BUY" ? Infinity : null) : t[sortKey];
+  let x = val(a), y = val(b);
+  if (sortKey === "score") { x = Math.abs(x || 0); y = Math.abs(y || 0); }
+  if (x == null) return 1; if (y == null) return -1;
+  return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+const ROLE = { CEO: "Daglig leder", Leder: "Annen leder", "Ansattrepr.": "Ansattrepresentant", "Storeier/annen": "Storeier / annen" };
+const kr = v => v >= 1e9 ? fmt2.format(v / 1e9) + " mrd." : v >= 1e6 ? fmt2.format(v / 1e6).replace(/,00$/, "") + " mill." : fmt.format(v);
+
+function holding(t) {
+  const h = t.holding_after, p = t.holding_change_pct;
+  if (h == null || !t.shares) return `<span class="muted">–</span>`;
+  if (t.side === "BUY" && p == null) return `<span class="tag BUY">Første kjøp</span>`;
+  if (t.side === "SELL" && h === 0) return `<span class="tag SELL">Solgte alt</span>`;
+  const w = Math.min(100, p) * 0.6;
+  return `<span class="chg ${t.side}">${t.side === "BUY" ? "+" : "−"}${fmt.format(p)} %</span>` +
+         `<span class="track"><span class="fill ${t.side}" style="width:${w}px"></span></span>`;
+}
+
+function row(t) {
+  const note = t.excluded?.length ? `Forkastet: ${t.excluded.join(", ")}` :
+               t.needs_llm ? `Uklar: ${(t.unclear || []).join(", ")}` : "";
+  const sc = t.score || 0;
+  const url = t.url || "https://newsweb.oslobors.no/message/" + t.messageId;
+  const detail = t.shares && t.price ? `${fmt.format(t.shares)} aksjer à ${fmt2.format(t.price)}${t.currency !== "NOK" ? " " + t.currency : ""}` : "";
+  return `<tr class="${sc ? "" : "dim"}">
+    <td>${new Date(t.published).toLocaleDateString("nb-NO", { day: "numeric", month: "short" })}</td>
+    <td class="title"><b>${esc(t.ticker)}</b> <span class="muted">${esc(t.issuer)}</span>
+      <div class="note"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t.title)}</a>${note ? " · " + esc(note) : ""}</div></td>
+    <td>${esc(ROLE[t.role] || t.role)}</td>
+    <td class="num">${t.side ? `<span class="${t.side}-txt">${t.side === "BUY" ? "Kjøp" : "Salg"} ${t.value_nok ? kr(t.value_nok) : ""}</span>` : "–"}
+      ${detail ? `<div class="note">${detail}</div>` : ""}</td>
+    <td>${holding(t)}</td>
+    <td class="num"><span class="score ${sc > 0 ? "pos" : sc < 0 ? "neg" : ""}">${sc ? fmt2.format(sc) : "–"}</span></td>
+  </tr>`;
+}
+
+function render() {
+  const rows = filtered().sort(cmp);
+  $("rows").innerHTML = rows.length ? rows.map(row).join("") :
+    `<tr><td colspan="6" class="empty">Ingen handler matcher filteret.</td></tr>`;
+
+  document.querySelectorAll("th").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortKey));
+  const p = state(), since = Date.now() - p.days * 864e5;
+  const inPeriod = trades.filter(t => !t.duplicate_of && new Date(t.published).getTime() >= since);
+  const buys = inPeriod.filter(t => t.score > 0), sells = inPeriod.filter(t => t.score < 0);
+  const sum = a => a.reduce((s, t) => s + (t.value_nok || 0), 0);
+  $("stats").textContent = `Siste ${p.days >= 100000 ? "periode" : p.days + " dager"}: ${buys.length} innsidekjøp for ${kr(sum(buys))} kr ` +
+    `(${buys.filter(t => t.role === "CEO").length} fra daglig leder), ${sells.length} salg, ` +
+    `${inPeriod.filter(t => t.excluded?.length).length} forkastet som opsjoner, program eller emisjon.`;
+}
+
+document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.k;
+  sortDir = k === sortKey ? -sortDir : (["score", "published", "value_nok", "holding_change_pct"].includes(k) ? -1 : 1);
+  sortKey = k; render();
+}));
+document.querySelectorAll(".filters select, .filters input").forEach(el => el.addEventListener("input", render));
+
+fetch("trades.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  trades = d.trades;
+  $("updated").textContent = "Sist oppdatert " + new Date(d.updated).toLocaleString("nb-NO", { dateStyle: "short", timeStyle: "short" }) + ".";
+  render();
+}).catch(e => { $("rows").innerHTML = `<tr><td colspan="6" class="empty">Klarte ikke å laste data (${esc(e.message)}).</td></tr>`; });
+</script>
+</body>
+</html>

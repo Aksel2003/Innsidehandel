@@ -186,6 +186,22 @@ def _pdf_trades(pdf: str) -> tuple[list[tuple[float, float]], str | None, str | 
     return pairs, cur, pos, nature
 
 
+def _holding_after(main: str, shares: float | None) -> float | None:
+    """Beholdning etter handelen ("holds a total of 35,723 shares", "ny beholdning er 2.000 bevis").
+    Ved flere tall (direkte, via selskap, samlet) brukes det største."""
+    best = None
+    for sent in _sentences(main):
+        if not HOLDING.search(sent):
+            continue
+        for m in re.finditer(rf"({NUM})\s+(?:\w+\s+){{0,2}}?{SHARE_WORD}(?!\s*(?:options?|warrants?|RSU))", sent, re.I):
+            if re.search(rf"(?:{BUY}|{SELL})\W+(?:\w+\W+){{0,3}}$", sent[max(0, m.start() - 50): m.start()], re.I):
+                continue  # dette er selve handelen, ikke beholdningen
+            v = parse_number(m.group(1))
+            if v is not None and (best is None or v > best):
+                best = v
+    return best
+
+
 def classify_role(text: str) -> tuple[str, float]:
     best = ("Storeier/annen", 1.0)
     for name, w, pat in ROLES:
@@ -254,6 +270,16 @@ def parse_message(msg: dict, pdf_texts: list[str]) -> dict:
     m = re.search(r"Date\s+of\s+the\s+(?:transaction\s+)?.*?(\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]\d{2,4})", pdf, re.I | re.S)
     trade_date = m.group(1) if m and m.end() - m.start() < 200 else None
 
+    # Relativ størrelse: hvor mye endres innsiderens beholdning?
+    holding_after = _holding_after(main, shares) if shares else None
+    holding_change_pct = None
+    if holding_after is not None and shares:
+        before = holding_after - shares if side == "BUY" else holding_after + shares if side == "SELL" else None
+        if before is not None and before >= 0:
+            holding_change_pct = None if before == 0 else round(100 * shares / before, 1)
+        else:
+            holding_after = None
+
     unclear = []
     if side is None:
         unclear.append("kjøp/salg uklart")
@@ -275,6 +301,8 @@ def parse_message(msg: dict, pdf_texts: list[str]) -> dict:
         "price": round(price, 4) if price else None,
         "currency": currency,
         "value_nok": round(value_nok) if value_nok else None,
+        "holding_after": holding_after,
+        "holding_change_pct": holding_change_pct,   # None + holding_after==shares betyr første kjøp
         "role": role,
         "role_weight": weight,
         "position_text": pdf_pos,
