@@ -93,3 +93,18 @@ var 1,5 prosentpoeng svakere enn OBX, og resultatet hviler på noen få store vi
 
 **Konklusjon:** Utenfor utvalget plukket scoren ikke bedre kjøp enn å kjøpe alt, og verken høy score
 eller alle innsidekjøp slo OBX i 2025–2026.
+
+## Tillegg: Strutz' regel om å kjøpe nær innsiderens kurs
+
+Alle innsidekjøp med kjent kurs (986). I stedet for å kjøpe samme dag ventes det inntil 20 handelsdager
+fra dagen etter meldingen på en sluttkurs på eller under innsiderens kurs, ellers kjøpes det ikke
+(skjedde for 72 %). Ren avkastning, samme salgsregler.
+
+| | Hele perioden | 2024 | 2025 | 2026 |
+|---|---|---|---|---|
+| Vente på innsiderens kurs (713 kjøp) | +78,7 % | +15,4 % | +23,6 % | +19,9 % |
+| Kjøpe samme dag | +81,2 % | +19,7 % | +23,3 % | +15,5 % |
+| OBX | +70,3 % | +11,4 % | +20,2 % | +26,1 % |
+
+Varianter (innenfor 2 % / 5 %, inntil 40 / 60 dager, bare daglig leder) ga samme bilde: ingen stabil
+forbedring. Porteføljen kjøper fortsatt samme dag.

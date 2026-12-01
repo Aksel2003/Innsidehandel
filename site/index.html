@@ -314,6 +314,18 @@
     <p id="bt-a-text" style="margin:10px 0 0"></p>
   </div>
   <div class="card">
+    <h3 style="margin-bottom:2px">Vente på innsiderens kurs?</h3>
+    <p class="muted" style="margin:0 0 10px">Christopher Strutz anbefaler å kjøpe nær innsiderens kurs etter at den første børsreaksjonen
+      har lagt seg. Her ventes det inntil en måned på at kursen er på eller under det innsideren betalte. Kommer den ikke dit, kjøpes ikke aksjen.</p>
+    <div class="kpis" id="bt-w-kpis"></div>
+    <div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Vente på innsiderens kurs</span>
+      <span><i style="border-color:var(--buy)"></i>Kjøpe samme dag</span>
+      <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OBX</span></div></div>
+    <div id="bt-w-chart" class="chart"></div>
+    <div id="bt-w-years" style="margin-top:10px"></div>
+    <p id="bt-w-text" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card">
     <h3>Slik er testen gjort</h3>
     <ul style="margin:0;padding-left:20px">
       <li><b>Ren avkastning:</b> hver handel er like stor, og bare pengene som er investert i aksjer teller, ikke kontanter. OBX regnes over de samme dagene. Begge starter på 100 000 kr.</li>
@@ -704,6 +716,21 @@ function renderBT() {
     Men resultatet hviler på noen få store vinnere (${ALL.top.map(t => `${esc(t.ticker)} ${pct(t.return)}`).join(", ")}).
     Det typiske kjøpet gjorde det ${fmt1.format(Math.abs(ALL.median_trade_vs_bench))} prosentpoeng ${ALL.median_trade_vs_bench < 0 ? "dårligere" : "bedre"} enn OBX,
     og ${ALL.beat_bench_pct} % av kjøpene slo indeksen. Siden 2025 har det gått dårligere enn OBX, som vist over.`;
+  const W = b.entry_wait, SD = b.entry_same;
+  if (!W) return;
+  $("bt-w-kpis").innerHTML = kpis([["Vente på innsiderens kurs", big(W.pf.total)], ["Kjøpe samme dag", big(SD.pf.total)],
+    ["OBX", big(SD.bench.total)], ["Antall kjøp", `${fmt.format(W.trades)} <span class="muted" style="font-size:13px;font-weight:400">av ${fmt.format(W.signals)}</span>`]]);
+  lineChart($("bt-w-chart"), { height: 240, yFmt, series: [
+    { name: "Vente på innsiderens kurs", label: "Vente", points: W.equity.map(e => [e[0], e[1]]), color: "var(--accent)" },
+    { name: "Kjøpe samme dag", label: "Samme dag", points: SD.equity.map(e => [e[0], e[1]]), color: "var(--buy)" },
+    { name: "OBX", label: "OBX", points: SD.equity.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }] });
+  const yrs = SD.years.map(y => [y, W.years.find(w => w.year === y.year)]);
+  $("bt-w-years").innerHTML = `<table class="plain" style="width:auto"><thead><tr><th>År</th><th class="num">Vente</th><th class="num">Samme dag</th><th class="num">OBX</th></tr></thead><tbody>` +
+    yrs.map(([s0, w]) => `<tr><td>${s0.year}</td><td class="num">${w ? pct(w.pf) : "–"}</td><td class="num">${pct(s0.pf)}</td><td class="num">${pct(s0.bench)}</td></tr>`).join("") + `</tbody></table>`;
+  const wins = yrs.filter(([s0, w]) => w && w.pf > s0.pf).length;
+  $("bt-w-text").innerHTML = `Å vente ga ${pct(W.pf.total)} mot ${pct(SD.pf.total)} for å kjøpe samme dag, og var bedre i ${wins} av ${yrs.length} år.
+    Kursen kom tilbake til innsiderens kurs for ${Math.round(100 * W.trades / W.signals)} % av kjøpene. Forskjellen er liten og skifter fra år til år,
+    så Innsideporteføljen kjøper fortsatt samme dag.`;
 }
 
 function showTab(name) {

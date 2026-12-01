@@ -144,6 +144,39 @@ def run(orders: list[dict], sells: dict, px: dict, bench: Series, start: str) ->
             "equity": equity}
 
 
+WAIT_DAYS = 20     # Strutz-regelen: vent inntil 20 handelsdager (ca. én måned) ...
+WAIT_MAX = 0.0     # ... på at sluttkursen er på eller under innsiderens kurs. Ellers kjøpes ikke aksjen.
+
+
+def wait_orders(buys: pd.DataFrame, raw: dict, parsed: dict) -> tuple[list[dict], list[dict]]:
+    """Kjøp samme dag og kjøp etter Strutz-regelen, for de samme innsidekjøpene (der kursen er kjent)."""
+    same, wait = [], []
+    for r in buys.itertuples():
+        t = parsed.get(str(r.messageId), {})
+        rows = raw[r.ticker]["rows"]
+        if not t.get("price") or t.get("currency", "NOK") != raw[r.ticker]["currency"]:
+            continue
+        same.append({"ticker": r.ticker, "day": r.entry})
+        i0 = bisect.bisect_left([x[0] for x in rows], r.entry)
+        # Fra dagen etter meldingen: første sluttkurs på eller under innsiderens kurs
+        for j in range(i0 + 1, min(i0 + 1 + WAIT_DAYS, len(rows))):
+            if rows[j][1] <= t["price"] * (1 + WAIT_MAX):
+                wait.append({"ticker": r.ticker, "day": rows[j][0]})
+                break
+    return same, wait
+
+
+def yearly(res: dict) -> list[dict]:
+    eq, out = res["equity"], []
+    for y in sorted({q[0][:4] for q in eq}):
+        before = [q for q in eq if q[0] < f"{y}-01-01"]
+        upto = [q for q in eq if q[0] <= f"{y}-12-31"]
+        a, z = (before[-1] if before else eq[0]), upto[-1]
+        if eq[0][0] <= f"{y}-01-31":  # bare hele år
+            out.append({"year": y, "pf": round(100 * (z[1] / a[1] - 1), 1), "bench": round(100 * (z[2] / a[2] - 1), 1)})
+    return out
+
+
 def main() -> None:
     raw = json.loads((D / "prices.json").read_text())
     px = {k: Series(v["rows"]) for k, v in raw.items()}
@@ -168,8 +201,15 @@ def main() -> None:
         "models": models,
     }
     out["all_same_period"].pop("top")
+    parsed = json.loads((D / "parsed.json").read_text())
+    same, wait = wait_orders(buys, raw, parsed)
+    out["entry_same"] = run(same, sells, px, bench, start_all)
+    out["entry_wait"] = run(wait, sells, px, bench, start_all)
+    for k in ("entry_same", "entry_wait"):
+        out[k]["years"] = yearly(out[k])
+    out["entry_wait"]["signals"] = len(same)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    for k in ("all", "all_same_period", "score"):
+    for k in ("all", "all_same_period", "score", "entry_same", "entry_wait"):
         print(k, {x: v for x, v in out[k].items() if x != "equity"})
     print(json.dumps(models, ensure_ascii=False, indent=1))
 
