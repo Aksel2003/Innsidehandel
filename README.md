@@ -40,19 +40,21 @@ Forkastes (med grunn i `excluded`): opsjoner/RSU/warrants, aksjeprogram/bonus/LT
 tildelinger, emisjon/tegning, aksjelån, obligasjoner, bud-aksept, gaver, fusjoner o.l.
 Rettede meldinger og norsk/engelsk-dubletter markeres i `duplicate_of`.
 
-**Score** = grunnscore + signaler (`signals.py`). Grunnscore = rollevekt × (1 + log10(beløp / 100 000)),
-med vekter daglig leder 3, andre ledere 2, styreleder 1,75, styremedlem 1,5, storeier/annen 1.
-Kjøp under 100 000 kr får 0, salg −0,5 × grunnscore.
+**Score** (`signals.py`), satt ut fra en tilbaketest på tre års historikk (se `backtest/RESULTAT.md`):
 
-| Signal | Kilde | Tillegg |
-|---|---|---|
-| Klynge: flere ulike innsidere kjøper innen 30 dager | egne data | +1 til +2 |
-| Mot strømmen: kursen falt ≥15 % siste 3 mnd (≥10 % siste mnd) | Yahoo Finance | +1 / +1,5 |
-| Beholdning: kjøpet i forhold til egen posisjon | meldingen | −0,5 til +1 |
-| Sjelden (ikke kjøpt på >12 mnd) / rutine (samme måned 2 av 3 siste år) | Newsweb-historikk | +1 / −1 |
-| Tidspunkt: ≤14 dager etter rapport og kursen falt siden | Newsweb (kategori 1002) | +0,5 |
-| Størrelse: daglig omsetning <5 mill. / >100 mill. kr | Yahoo Finance | +0,5 / −0,5 |
-| Kurs >25 % fra børskurs (handel utenfor markedet) | Yahoo Finance | score 0 |
+| Del | Poeng |
+|---|---|
+| Kjøp over 100 000 kr (utgangspunkt) | 5 |
+| Daglig leder / annen leder | +1,5 / +1 |
+| Klynge: 2 / 3+ ulike innsidere kjøper innen 30 dager | +0,5 / +1 |
+| Kjøpet er over 10 % av snittlig dagsomsetning i aksjen | +0,5 |
+| Mot strømmen: kursen falt ≥15 % siste 3 mnd (≥10 % siste mnd) | −0,5 |
+| Rutinekjøp (samme måned 2 av 3 siste år) | −0,5 |
+| ≤14 dager etter rapport og kursen falt ≥5 % siden | −1 |
+| Kurs >25 % fra børskurs (handel utenfor markedet) | score 0 |
+
+Kjøp under 100 000 kr får 0, salg −½ × (utgangspunkt + rolle + størrelse). Sjelden kjøp, beholdningsendring og
+lite selskap vises som merker, men gir ikke poeng (ingen stabil effekt i testen).
 
 `data/history.json` holder 3 års innsidemeldinger og rapportdatoer, slik at hver kjøring bare henter det nye.
 
@@ -70,7 +72,7 @@ Lokalt: `cp data/trades.json site/ && python -m http.server -d site`.
 ## Innsideporteføljen
 
 `portfolio.py` kjører en tenkt portefølje fra 1. desember 2026 med 100 000 kr (ingen tilbakedatering).
-Den kjøper innsidekjøp med score ≥ 7, 1,5 % av verdien per scorepoeng over 5 (3–8 %, maks 15 % per
+Den kjøper innsidekjøp med score ≥ 7, 3 % av verdien for score 7 og 3 prosentpoeng mer per poeng over (maks 6 %, maks 15 % per
 selskap), til sluttkurs samme dag (før kl. 16) eller neste handelsdag. Salg etter 3 måneder, ved −20 %
 eller når en innsider i selskapet selger. 0,1 % kurtasje. Sammenlignes med OSEBX. Tilstand i
 `data/portfolio.json`, kursgrafer fra `data/prices.json`.

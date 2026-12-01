@@ -130,36 +130,38 @@
   <div class="help" id="help">
     Trykk på en rad for å se detaljene, inkludert hvordan akkurat det kjøpet fikk sin score.
     <h3 id="score-help">Slik regnes scoren</h3>
-    <p class="muted">Scoren er en grov rangering av hvor interessant et innsidekjøp er. Den har to deler:</p>
-    <ol class="steps">
-      <li><b>Hvem og hvor mye.</b> Rollevekt × (1 + log₁₀(beløp / 100 000 kr)). Rollevekten er 3 for daglig leder,
-        2 for andre ledere, 1,75 for styreleder, 1,5 for styremedlem og 1 for storeiere og andre.
-        Hver tidobling av beløpet gir ett steg til.
-        <span class="muted">Eksempel: daglig leder kjøper for 1 mill. kr: 3 × (1 + 1) = 6.</span></li>
-      <li><b>Pluss og minus for signalene.</b>
-        <table class="scoretab"><tbody>
-          <tr><td>Klynge (flere innsidere kjøper)</td><td class="num pos">+1 til +2</td></tr>
-          <tr><td>Mot strømmen (kursen har falt)</td><td class="num pos">+1 / +1,5</td></tr>
-          <tr><td>Sjelden (første kjøp på over et år)</td><td class="num pos">+1</td></tr>
-          <tr><td>Stort kjøp i forhold til egen beholdning</td><td class="num pos">+0,5 til +1</td></tr>
-          <tr><td>Kort tid etter rapport, og kursen har falt</td><td class="num pos">+0,5</td></tr>
-          <tr><td>Lite selskap</td><td class="num pos">+0,5</td></tr>
-          <tr><td>Stort selskap</td><td class="num neg">−0,5</td></tr>
-          <tr><td>Bitte lite kjøp i forhold til beholdningen</td><td class="num neg">−0,5</td></tr>
-          <tr><td>Rutinekjøp (samme måned hvert år)</td><td class="num neg">−1</td></tr>
-        </tbody></table></li>
-    </ol>
-    <p><b>Slik leser du tallet:</b> 7 eller mer er et sterkt kjøp (det er disse Innsideporteføljen kjøper), 4–7 er middels,
-      under 4 er svakt. Salg får negativ score (halvparten av hva et like stort kjøp ville fått), og brukes som et svakere
-      varselsignal. Kjøp under minstebeløpet, forkastede meldinger og handler langt fra børskursen får 0.</p>
+    <p class="muted">Scoren er en grov rangering av innsidekjøp. Poengene er satt ut fra en tilbaketest på tre års
+      innsidekjøp på Oslo Børs (des. 2023 – nov. 2026): hvilke kjennetegn hang sammen med at aksjen gjorde det bedre enn
+      hovedindeksen 3 og 6 måneder etter kjøpet. Forskjellene var små og usikre, så scoren er bevisst enkel.</p>
+    <table class="scoretab"><tbody>
+      <tr><td>Kjøp over 100 000 kr (utgangspunkt)</td><td class="num">5</td></tr>
+      <tr><td>Daglig leder</td><td class="num pos">+1,5</td></tr>
+      <tr><td>Annen leder i selskapet</td><td class="num pos">+1</td></tr>
+      <tr><td>Klynge: 2 innsidere / 3 eller flere innen 30 dager</td><td class="num pos">+0,5 / +1</td></tr>
+      <tr><td>Stort kjøp i forhold til omsetningen (over 10 % av en dags omsetning)</td><td class="num pos">+0,5</td></tr>
+      <tr><td>Kursen har falt mye på forhånd</td><td class="num neg">−0,5</td></tr>
+      <tr><td>Rutinekjøp (samme måned hvert år)</td><td class="num neg">−0,5</td></tr>
+      <tr><td>Rett etter en rapport kursen falt på</td><td class="num neg">−1</td></tr>
+    </tbody></table>
+    <p><b>Slik leser du tallet:</b> 7 eller mer er de beste kjøpene (det er disse Innsideporteføljen kjøper, omtrent hvert
+      tiende kjøp), 6–7 er middels og 5 eller under er svakt. Høyeste mulige score er 8.
+      <span class="muted">Eksempel: daglig leder kjøper for et beløp over 10 % av en dags omsetning, uten andre signaler:
+      5 + 1,5 + 0,5 = 7.</span></p>
+    <p><b>Hva testen viste:</b> Ledere (særlig daglig leder) gjorde det bedre enn styremedlemmer etter 6 måneder, alle tre årene.
+      Kjøp rett etter en skuffende rapport, og kjøp i aksjer som hadde falt mye, gjorde det i snitt <i>dårligere</i>: fallet
+      fortsatte ofte. Hvor mange kroner kjøpet var på, sa nesten ingenting, så beløpet teller bare i forhold til hvor mye aksjen
+      omsettes for. Sjeldne kjøp og hvor mye kjøpet økte innsiderens beholdning ga ingen forskjell og gir ikke poeng.
+      Et gjennomsnittlig innsidekjøp slo ikke hovedindeksen i perioden, og den gamle scoren skilte ikke gode fra dårlige kjøp.</p>
+    <p class="muted">Salg får negativ score (minus halvparten av utgangspunkt, rolle og størrelse) og brukes som et svakere
+      varselsignal. Kjøp under 100 000 kr, forkastede meldinger og handler langt fra børskursen får 0.</p>
     <h3>Signalene</h3>
     <dl>
-      <dt>Klynge</dt><dd>Flere ulike innsidere har kjøpt i samme selskap innen 30 dager. Et av de sterkeste signalene.</dd>
-      <dt>Mot strømmen</dt><dd>Aksjen hadde falt minst 15 % de siste 3 månedene (eller 10 % siste måned) før kjøpet.</dd>
-      <dt>Beholdning</dt><dd>Hvor mye kjøpet øker innsiderens egen posisjon. Et kjøp som dobler beholdningen betyr mer enn et som øker den med 1 %.</dd>
-      <dt>Sjelden / Rutine</dt><dd>Sjelden: personen har ikke kjøpt i selskapet på over et år (opportunistisk). Rutine: personen har kjøpt i samme måned i minst to av de tre siste årene, og slike kjøp sier lite.</dd>
-      <dt>Etter rapport</dt><dd>Dager siden siste kvartalsrapport. Ekstra poeng hvis kursen har falt siden rapporten.</dd>
-      <dt>Lite selskap</dt><dd>Under 5 mill. kr i snittlig daglig omsetning. Innsidekjøp i små selskaper har historisk vært mer informative.</dd>
+      <dt>Klynge</dt><dd>Flere ulike innsidere har kjøpt i samme selskap innen 30 dager.</dd>
+      <dt>Mot strømmen</dt><dd>Aksjen hadde falt minst 15 % de siste 3 månedene (eller 10 % siste måned) før kjøpet. I testen fortsatte slike aksjer oftere ned enn opp, så det gir et lite fradrag.</dd>
+      <dt>Beholdning</dt><dd>Hvor mye kjøpet øker innsiderens egen posisjon. Vises for informasjon, men ga ingen forskjell i testen.</dd>
+      <dt>Sjelden / Rutine</dt><dd>Sjelden: personen har ikke kjøpt i selskapet på over et år. Ga ingen forskjell i testen. Rutine: personen har kjøpt i samme måned i minst to av de tre siste årene. Forskning fra USA tyder på at slike kjøp sier lite; for få tilfeller til å teste her.</dd>
+      <dt>Etter rapport</dt><dd>Dager siden siste kvartalsrapport. Kjøp innen 14 dager etter en rapport kursen falt minst 5 % på gjorde det dårligere alle tre årene, og gir fradrag.</dd>
+      <dt>Lite selskap</dt><dd>Under 5 mill. kr i snittlig daglig omsetning. Vises for informasjon; resultatet varierte fra år til år.</dd>
       <dt>Nær innsiderkurs</dt><dd>Kursen er nå innenfor ±3 % av det innsideren betalte, minst en uke etter kjøpet.</dd>
     </dl>
   </div>
@@ -223,7 +225,7 @@
   <div class="help" id="pf-help">
     <dl>
       <dt>Hva kjøpes</dt><dd>Innsidekjøp med score 7 eller høyere fra tabellen (forkastede handler, dubletter og handler utenfor markedet er allerede luket ut).</dd>
-      <dt>Hvor mye</dt><dd>1,5 % av porteføljens verdi per scorepoeng over 5, men mellom 3 % og 8 %. Score 7 gir 3 %, score 9 gir 6 %. Maks 15 % i ett selskap. Er det for lite kontanter, kjøpes det som er igjen (minst 2 000 kr), ellers hoppes kjøpet over.</dd>
+      <dt>Hvor mye</dt><dd>3 % av porteføljens verdi for score 7, 4,5 % for score 7,5 og 6 % for score 8. Maks 15 % i ett selskap. Er det for lite kontanter, kjøpes det som er igjen (minst 2 000 kr), ellers hoppes kjøpet over.</dd>
       <dt>Når</dt><dd>Til sluttkurs samme dag hvis meldingen kom før kl. 16, ellers neste handelsdag. Vi kan ikke kjøpe til innsiderens kurs, bare etter at meldingen er offentlig.</dd>
       <dt>Salg</dt><dd>Etter 3 måneder, hvis aksjen faller 20 % under kjøpskursen (stopp-tap), eller hvis en innsider i selskapet selger.</dd>
       <dt>Kostnader</dt><dd>0,1 % kurtasje per kjøp og salg. Ingen rente på kontanter, ingen skatt.</dd>
@@ -265,12 +267,12 @@ function badges(t) {
   if (s.klynge) b("up", `Klynge · ${s.klynge.n}`, `${s.klynge.n} ulike innsidere har kjøpt innen 30 dager: ${s.klynge.names.join(", ")}`);
   if (s.mot_strommen?.mot) {
     const m = s.mot_strommen, long = m.r60 <= -15;
-    b("up", `Mot strømmen ${pct(long ? m.r60 : m.r20)}`, `Aksjen falt ${pct(long ? m.r60 : m.r20, false)} ${long ? "de siste 3 månedene" : "den siste måneden"} før kjøpet`);
+    b("down", `Mot strømmen ${pct(long ? m.r60 : m.r20)}`, `Aksjen falt ${pct(long ? m.r60 : m.r20, false)} ${long ? "de siste 3 månedene" : "den siste måneden"} før kjøpet`);
   }
   if (s.avvik) b("", "Utenfor markedet", `Innsiderens kurs avviker ${pct(s.avvik.pct)} fra børskursen (${fmt2.format(s.avvik.market)}). Trolig internt salg eller avtalt pris, så kjøpet scores ikke.`);
-  if (s.rutine?.kind === "sjelden") b("up", "Sjelden", s.rutine.last_person ? `Personens forrige kjøp: ${dato(s.rutine.last_person)}` : "Ingen tidligere kjøp fra personen i selskapet de siste 3 årene");
+  if (s.rutine?.kind === "sjelden") b("", "Sjelden", s.rutine.last_person ? `Personens forrige kjøp: ${dato(s.rutine.last_person)}` : "Ingen tidligere kjøp fra personen i selskapet de siste 3 årene");
   if (s.rutine?.kind === "rutine") b("down", "Rutine", `Kjøpte også i samme måned i ${s.rutine.years_same_month.join(" og ")}`);
-  if (s.tidspunkt && s.tidspunkt.days_after <= 14) b("", `Etter rapport · ${s.tidspunkt.days_after} d`,
+  if (s.tidspunkt && s.tidspunkt.days_after <= 14) b(s.tidspunkt.r_since_report <= -5 ? "down" : "", `Etter rapport · ${s.tidspunkt.days_after} d`,
       `Kjøpt ${s.tidspunkt.days_after} dager etter rapporten ${dato(s.tidspunkt.report)}` + (s.tidspunkt.r_since_report != null ? `, kurs ${pct(s.tidspunkt.r_since_report)} siden` : ""));
   if (s.storrelse?.cat === "liten") b("", "Lite selskap", `Snittlig daglig omsetning ${kr(s.storrelse.adv_nok)} kr`);
   if (s.etter_kjop?.near) b("hot", "Nær innsiderkurs", `Kurs nå ${fmt2.format(s.etter_kjop.price_now)}, innsider betalte ${fmt2.format(t.price)}`);
