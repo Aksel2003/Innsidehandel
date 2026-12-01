@@ -60,7 +60,16 @@ def main() -> None:
     b0 = bench.at(days[0])
     pending = sorted(buys, key=lambda b: (b["day"], -b["score"]))
     pi = 0
+    pure, pure_b, prev_day, invested_days = 1.0, 1.0, None, 0
     for day in days:
+        # Ren avkastning: bare aksjene som var eid fra i går til i dag, og OBX de samme dagene
+        if positions and prev_day:
+            v0 = sum(x["shares"] * px[x["ticker"]].at(prev_day) for x in positions)
+            v1 = sum(x["shares"] * px[x["ticker"]].at(day) for x in positions)
+            pure *= v1 / v0
+            pure_b *= bench.at(day) / bench.at(prev_day)
+            invested_days += 1
+        prev_day = day
         # Salg
         keep = []
         for pos in positions:
@@ -95,7 +104,8 @@ def main() -> None:
             positions.append({"ticker": o["ticker"], "score": o["score"], "role": o["role"], "messageId": o["messageId"],
                               "entry_date": day, "entry_price": c, "shares": amount / c, "cost": amount * (1 + P.FEE)})
         value = cash + sum(x["shares"] * px[x["ticker"]].at(day) for x in positions)
-        equity.append([day, round(value), round(P.START_CASH * bench.at(day) / b0), round(100 * (1 - cash / value), 1)])
+        equity.append([day, round(value), round(P.START_CASH * bench.at(day) / b0), round(100 * (1 - cash / value), 1),
+                       round(100_000 * pure), round(100_000 * pure_b)])
 
     def stats(col: int) -> dict:
         v = [x[col] for x in equity]
@@ -109,7 +119,8 @@ def main() -> None:
     out = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "start": equity[0][0], "end": equity[-1][0], "benchmark": "OBX",
-        "portfolio": stats(1), "bench": stats(2),
+        "portfolio": stats(1), "bench": stats(2), "pure": stats(4), "pure_bench": stats(5),
+        "invested_days_pct": round(100 * invested_days / len(equity)),
         "trades": len(closed) + len(positions), "closed": len(closed),
         "winners_pct": round(100 * sum(c["return"] > 0 for c in closed) / max(1, len(closed))),
         "beat_bench_pct": round(100 * sum(c["return"] > c["bench_return"] for c in closed) / max(1, len(closed))),
@@ -117,7 +128,10 @@ def main() -> None:
         "avg_trade_bench_pct": round(sum(c["bench_return"] for c in closed) / max(1, len(closed)), 1),
         "avg_invested_pct": round(sum(x[3] for x in equity) / len(equity)),
         "signals": len(buys),
-        "equity": [x[:3] for x in equity],
+        "median_trade_vs_bench": round(sorted(c["return"] - c["bench_return"] for c in closed)[len(closed) // 2], 1),
+        "top": [{"ticker": c["ticker"], "date": c["entry_date"], "return": c["return"]}
+                for c in sorted(closed, key=lambda c: -c["return"])[:3]],
+        "equity": [[x[0], x[4], x[5]] for x in equity],  # ren avkastning: innsidekjøpene og OBX samme dager
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print({k: v for k, v in out.items() if k != "equity"})
