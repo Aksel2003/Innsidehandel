@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:40:47+00:00",
+ "updated": "2026-12-01T13:07:48+00:00",
  "trades": [
   {
    "messageId": 687892,
@@ -39,10 +39,10 @@
      ]
     },
     "mot_strommen": {
-     "r20": -17.7,
-     "r60": -13.5,
-     "fra_bunn": 42.3,
-     "fra_topp": -24.6,
+     "r20": -17.3,
+     "r60": -13.0,
+     "fra_bunn": 43.0,
+     "fra_topp": -24.2,
      "mot": true
     },
     "egen_okonomi": {
@@ -61,7 +61,7 @@
     "tidspunkt": {
      "report": "2026-10-21",
      "days_after": 41,
-     "r_since_report": -20.7
+     "r_since_report": -20.3
     },
     "storrelse": {
      "adv_nok": 303907451,
@@ -69,36 +69,24 @@
      "pct_of_adv": 0.1
     },
     "etter_kjop": {
-     "price_now": 44.57,
+     "price_now": 44.8,
      "date": "2026-12-01",
-     "chg": 0.4,
+     "chg": 0.9,
      "near": false
     }
    },
-   "score": 4.8,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.3
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "Kjøp mot strømmen",
      1.0
     ],
     [
-     "I forhold til egen beholdning",
-     0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Stort, likvid selskap",
+     "Kursen har falt mye på forhånd",
      -0.5
     ]
    ]
@@ -221,15 +209,11 @@
      "r_since_report": null
     }
    },
-   "score": 4.52,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.52
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Kjøp over 100 000 kr",
+     5.0
     ]
    ]
   },
@@ -301,9 +285,9 @@
      "pct_of_adv": 0.0
     },
     "etter_kjop": {
-     "price_now": 44.57,
+     "price_now": 44.8,
      "date": "2026-12-01",
-     "chg": 0.7,
+     "chg": 1.2,
      "near": false
     }
    },
@@ -347,10 +331,10 @@
      ]
     },
     "mot_strommen": {
-     "r20": 3.1,
-     "r60": 18.8,
-     "fra_bunn": 29.8,
-     "fra_topp": -3.1,
+     "r20": 2.8,
+     "r60": 18.5,
+     "fra_bunn": 29.4,
+     "fra_topp": -3.4,
      "mot": false
     },
     "egen_okonomi": {
@@ -369,7 +353,7 @@
     "tidspunkt": {
      "report": "2026-10-29",
      "days_after": 33,
-     "r_since_report": -3.1
+     "r_since_report": -3.4
     },
     "storrelse": {
      "adv_nok": 3896562,
@@ -377,28 +361,28 @@
      "pct_of_adv": 30.4
     },
     "etter_kjop": {
-     "price_now": 41.65,
+     "price_now": 41.55,
      "date": "2026-12-01",
-     "chg": 5.4,
+     "chg": 5.2,
      "near": false
     }
    },
-   "score": 6.15,
+   "score": 7.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.15
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Klynge (2 innsidere)",
+     "Leder i selskapet",
      1.0
     ],
     [
-     "I forhold til egen beholdning",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
     ],
     [
-     "Lite selskap",
+     "Klynge (2 innsidere)",
      0.5
     ]
    ]
@@ -615,19 +599,23 @@
      "near": false
     }
    },
-   "score": 3.6,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.1
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Kjøp mot strømmen",
+     "Leder i selskapet",
      1.0
     ],
     [
-     "Lite selskap",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
+    ],
+    [
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -732,25 +720,25 @@
      "pct_of_adv": 96.3
     },
     "etter_kjop": {
-     "price_now": 498.6,
+     "price_now": 498.0,
      "date": "2026-12-01",
-     "chg": 2.1,
+     "chg": 2.0,
      "near": false
     }
    },
-   "score": 5.93,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     5.43
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
+     0.5
     ]
    ]
   },
@@ -847,11 +835,15 @@
      "pct_of_adv": 136.8
     }
    },
-   "score": 3.33,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.33
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -922,22 +914,14 @@
      "near": false
     }
    },
-   "score": 5.23,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.98
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "I forhold til egen beholdning",
-     0.75
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Lite selskap",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
     ]
    ]
@@ -1055,19 +1039,15 @@
      "near": false
     }
    },
-   "score": 5.52,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.52
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
+     1.0
     ]
    ]
   },
@@ -1127,25 +1107,21 @@
      "pct_of_adv": 0.5
     },
     "etter_kjop": {
-     "price_now": 2.95,
+     "price_now": 3.01,
      "date": "2026-12-01",
-     "chg": 0.0,
+     "chg": 1.9,
      "near": false
     }
    },
-   "score": 3.5,
+   "score": 4.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.0
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Kjøp mot strømmen",
-     1.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -1202,9 +1178,9 @@
      "pct_of_adv": 10.3
     },
     "etter_kjop": {
-     "price_now": 24.9,
+     "price_now": 26.66,
      "date": "2026-12-01",
-     "chg": 7.7,
+     "chg": 15.3,
      "near": false
     },
     "avvik": {
@@ -1287,21 +1263,25 @@
      "pct_of_adv": 581.9
     },
     "etter_kjop": {
-     "price_now": 345.0,
+     "price_now": 346.0,
      "date": "2026-12-01",
-     "chg": 3.6,
+     "chg": 3.9,
      "near": false
     }
    },
-   "score": 7.16,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     6.16
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
+     0.5
     ]
    ]
   },
@@ -1364,11 +1344,19 @@
      "near": false
     }
    },
-   "score": -2.71,
+   "score": -3.25,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -2.71
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Leder i selskapet",
+     -0.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -1439,33 +1427,33 @@
      "pct_of_adv": 29.4
     },
     "etter_kjop": {
-     "price_now": 13.35,
+     "price_now": 13.4,
      "date": "2026-12-01",
-     "chg": 12.6,
+     "chg": 13.1,
      "near": false
     }
    },
-   "score": 7.91,
+   "score": 7.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     5.91
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Daglig leder",
+     1.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Lite selskap",
      0.5
+    ],
+    [
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -1536,37 +1524,33 @@
      "pct_of_adv": 46.3
     },
     "etter_kjop": {
-     "price_now": 13.35,
+     "price_now": 13.4,
      "date": "2026-12-01",
-     "chg": 10.2,
+     "chg": 10.6,
      "near": false
     }
    },
-   "score": 10.75,
+   "score": 7.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     6.5
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Daglig leder",
+     1.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     0.75
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Lite selskap",
      0.5
+    ],
+    [
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -1681,22 +1665,18 @@
      "near": false
     }
    },
-   "score": 4.07,
+   "score": 7.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.07
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Leder i selskapet",
+     1.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
     ]
    ]
@@ -1757,21 +1737,25 @@
      "pct_of_adv": 1.4
     },
     "etter_kjop": {
-     "price_now": 20.25,
+     "price_now": 20.15,
      "date": "2026-12-01",
-     "chg": 8.3,
+     "chg": 7.8,
      "near": false
     }
    },
-   "score": 3.23,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.23
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Kjøp mot strømmen",
+     "Leder i selskapet",
      1.0
+    ],
+    [
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -1872,9 +1856,9 @@
      "pct_of_adv": 1.1
     },
     "etter_kjop": {
-     "price_now": 21.4,
+     "price_now": 21.36,
      "date": "2026-12-01",
-     "chg": -0.6,
+     "chg": -0.8,
      "near": true
     }
    },
@@ -2034,36 +2018,24 @@
      "pct_of_adv": 0.1
     },
     "etter_kjop": {
-     "price_now": 44.57,
+     "price_now": 44.8,
      "date": "2026-12-01",
-     "chg": 4.2,
+     "chg": 4.7,
      "near": false
     }
    },
-   "score": 5.41,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.41
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "Kjøp mot strømmen",
      1.0
     ],
     [
-     "I forhold til egen beholdning",
-     1.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Stort, likvid selskap",
+     "Kursen har falt mye på forhånd",
      -0.5
     ]
    ]
@@ -2164,9 +2136,9 @@
      "pct_of_adv": 19.6
     },
     "etter_kjop": {
-     "price_now": 0.41,
+     "price_now": 0.42,
      "date": "2026-12-01",
-     "chg": -1.2,
+     "chg": -0.2,
      "near": true
     }
    },
@@ -2229,17 +2201,21 @@
      "pct_of_adv": 174.0
     },
     "etter_kjop": {
-     "price_now": 142.8,
+     "price_now": 142.5,
      "date": "2026-12-01",
-     "chg": 12.4,
+     "chg": 12.1,
      "near": false
     }
    },
-   "score": 7.03,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     7.03
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -2302,11 +2278,15 @@
      "near": true
     }
    },
-   "score": -1.86,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.86
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -2378,9 +2358,9 @@
      "pct_of_adv": 1.2
     },
     "etter_kjop": {
-     "price_now": 21.4,
+     "price_now": 21.36,
      "date": "2026-12-01",
-     "chg": 4.4,
+     "chg": 4.2,
      "near": false
     }
    },
@@ -2448,29 +2428,21 @@
      "pct_of_adv": 0.4
     },
     "etter_kjop": {
-     "price_now": 176.8,
+     "price_now": 176.9,
      "date": "2026-12-01",
-     "chg": 7.8,
+     "chg": 7.9,
      "near": false
     }
    },
-   "score": 5.45,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     5.45
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Stort, likvid selskap",
-     -0.5
+     "Daglig leder",
+     1.5
     ]
    ]
   },
@@ -2606,11 +2578,15 @@
      "pct_of_adv": 263.7
     }
    },
-   "score": 3.6,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.6
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -2670,17 +2646,21 @@
      "pct_of_adv": 134.8
     },
     "etter_kjop": {
-     "price_now": 142.8,
+     "price_now": 142.5,
      "date": "2026-12-01",
-     "chg": 13.4,
+     "chg": 13.2,
      "near": false
     }
    },
-   "score": 6.83,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     6.83
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -2821,18 +2801,14 @@
      "near": true
     }
    },
-   "score": 2.75,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.25
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Lite selskap",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
     ]
    ]
@@ -2911,18 +2887,18 @@
      "near": false
     }
    },
-   "score": 8.86,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     6.36
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
     ]
    ]
@@ -3001,18 +2977,18 @@
      "near": false
     }
    },
-   "score": 7.69,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     5.19
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
     ]
    ]
@@ -3084,18 +3060,14 @@
      "near": true
     }
    },
-   "score": 6.86,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     5.36
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Lite selskap",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
     ]
    ]
@@ -3174,22 +3146,14 @@
      "near": false
     }
    },
-   "score": 6.06,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.06
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
     ]
    ]
@@ -3255,21 +3219,21 @@
      "pct_of_adv": 4.1
     },
     "etter_kjop": {
-     "price_now": 156.6,
+     "price_now": 157.0,
      "date": "2026-12-01",
-     "chg": 6.0,
+     "chg": 6.3,
      "near": false
     }
    },
-   "score": 6.51,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     6.01
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "I forhold til egen beholdning",
-     0.5
+     "Daglig leder",
+     1.5
     ]
    ]
   },
@@ -3373,24 +3337,24 @@
      "pct_of_adv": 5.1
     },
     "etter_kjop": {
-     "price_now": 41.65,
+     "price_now": 41.55,
      "date": "2026-12-01",
-     "chg": 6.6,
+     "chg": 6.3,
      "near": false
     }
    },
-   "score": 4.1,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.6
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Klynge (2 innsidere)",
+     "Leder i selskapet",
      1.0
     ],
     [
-     "Lite selskap",
+     "Klynge (2 innsidere)",
      0.5
     ]
    ]
@@ -3515,15 +3479,15 @@
      "r_since_report": null
     }
    },
-   "score": 7.02,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     6.02
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Daglig leder",
+     1.5
     ]
    ]
   },
@@ -3708,27 +3672,15 @@
      "near": false
     }
    },
-   "score": 5.71,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.71
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (6 innsidere)",
-     2.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
-    ],
-    [
-     "Lite selskap",
-     0.5
     ]
    ]
   },
@@ -3824,11 +3776,15 @@
      "pct_of_adv": 2140.3
     }
    },
-   "score": 4.49,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.49
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -4011,32 +3967,24 @@
      "pct_of_adv": 4.2
     },
     "etter_kjop": {
-     "price_now": 41.65,
+     "price_now": 41.55,
      "date": "2026-12-01",
-     "chg": 6.8,
+     "chg": 6.5,
      "near": false
     }
    },
-   "score": 5.64,
+   "score": 7.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.64
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Daglig leder",
+     1.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Lite selskap",
      0.5
     ]
    ]
@@ -4164,17 +4112,21 @@
      "pct_of_adv": 136.2
     },
     "etter_kjop": {
-     "price_now": 142.8,
+     "price_now": 142.5,
      "date": "2026-12-01",
-     "chg": 15.7,
+     "chg": 15.5,
      "near": false
     }
    },
-   "score": 6.83,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     6.83
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -4239,17 +4191,17 @@
      "pct_of_adv": 3.9
     },
     "etter_kjop": {
-     "price_now": 15.1,
+     "price_now": 15.08,
      "date": "2026-12-01",
-     "chg": 25.5,
+     "chg": 25.4,
      "near": false
     }
    },
-   "score": 2.07,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.07
+     "Kjøp over 100 000 kr",
+     5.0
     ]
    ]
   },
@@ -4320,41 +4272,33 @@
      "pct_of_adv": 4.0
     },
     "etter_kjop": {
-     "price_now": 24.55,
+     "price_now": 24.35,
      "date": "2026-12-01",
-     "chg": 16.4,
+     "chg": 15.4,
      "near": false
     }
    },
-   "score": 7.06,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.56
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Leder i selskapet",
+     1.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
      0.5
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ],
     [
-     "Kjøpt etter rapport kursen falt på",
-     0.5
-    ],
-    [
-     "Lite selskap",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -4419,25 +4363,17 @@
      "pct_of_adv": 5.3
     },
     "etter_kjop": {
-     "price_now": 166.6,
+     "price_now": 167.2,
      "date": "2026-12-01",
-     "chg": -2.0,
+     "chg": -1.6,
      "near": true
     }
    },
-   "score": 4.51,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.76
-    ],
-    [
-     "I forhold til egen beholdning",
-     0.75
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Kjøp over 100 000 kr",
+     5.0
     ]
    ]
   },
@@ -4532,17 +4468,21 @@
      "pct_of_adv": 267.5
     },
     "etter_kjop": {
-     "price_now": 142.8,
+     "price_now": 142.5,
      "date": "2026-12-01",
-     "chg": 10.6,
+     "chg": 10.4,
      "near": false
     }
    },
-   "score": 7.33,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     7.33
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -4672,37 +4612,33 @@
      "pct_of_adv": 26.8
     },
     "etter_kjop": {
-     "price_now": 4.91,
+     "price_now": 4.84,
      "date": "2026-12-01",
-     "chg": 9.1,
+     "chg": 7.6,
      "near": false
     }
    },
-   "score": 6.57,
+   "score": 4.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.57
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Kjøpt etter rapport kursen falt på",
      0.5
     ],
     [
-     "Lite selskap",
-     0.5
+     "Kursen har falt mye på forhånd",
+     -0.5
+    ],
+    [
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -4844,9 +4780,9 @@
      "pct_of_adv": 2.3
     },
     "etter_kjop": {
-     "price_now": 4.91,
+     "price_now": 4.84,
      "date": "2026-12-01",
-     "chg": 13.6,
+     "chg": 12.0,
      "near": false
     }
    },
@@ -5015,21 +4951,21 @@
      "pct_of_adv": 217.0
     },
     "etter_kjop": {
-     "price_now": 142.8,
+     "price_now": 142.5,
      "date": "2026-12-01",
-     "chg": 11.6,
+     "chg": 11.3,
      "near": false
     }
    },
-   "score": 8.15,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     7.15
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -5094,9 +5030,9 @@
      "pct_of_adv": 49.8
     },
     "etter_kjop": {
-     "price_now": 0.41,
+     "price_now": 0.42,
      "date": "2026-12-01",
-     "chg": -7.8,
+     "chg": -6.9,
      "near": false
     }
    },
@@ -5327,32 +5263,20 @@
      "pct_of_adv": 9.4
     },
     "etter_kjop": {
-     "price_now": 133.0,
+     "price_now": 133.8,
      "date": "2026-12-01",
-     "chg": -0.2,
+     "chg": 0.4,
      "near": true
     }
    },
-   "score": 5.73,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.23
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     1.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Lite selskap",
      0.5
     ]
    ]
@@ -5756,9 +5680,9 @@
      "pct_of_adv": 111.9
     },
     "etter_kjop": {
-     "price_now": 0.41,
+     "price_now": 0.42,
      "date": "2026-12-01",
-     "chg": 3.7,
+     "chg": 4.7,
      "near": false
     }
    },
@@ -5960,17 +5884,21 @@
      "pct_of_adv": 18.3
     },
     "etter_kjop": {
-     "price_now": 29.1,
+     "price_now": 29.25,
      "date": "2026-12-01",
-     "chg": 7.6,
+     "chg": 8.1,
      "near": false
     }
    },
-   "score": -1.59,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.59
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -6101,9 +6029,9 @@
      "pct_of_adv": 0.2
     },
     "etter_kjop": {
-     "price_now": 29.1,
+     "price_now": 29.25,
      "date": "2026-12-01",
-     "chg": 7.6,
+     "chg": 8.1,
      "near": false
     }
    },
@@ -6440,25 +6368,25 @@
      "pct_of_adv": 4.8
     },
     "etter_kjop": {
-     "price_now": 24.55,
+     "price_now": 24.35,
      "date": "2026-12-01",
-     "chg": -7.2,
+     "chg": -8.0,
      "near": false
     }
    },
-   "score": 4.71,
+   "score": 7.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.21
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Daglig leder",
+     1.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
+     0.5
     ]
    ]
   },
@@ -6515,9 +6443,9 @@
      "pct_of_adv": 0.0
     },
     "etter_kjop": {
-     "price_now": 364.9,
+     "price_now": 364.5,
      "date": "2026-12-01",
-     "chg": 7.0,
+     "chg": 6.9,
      "near": false
     }
    },
@@ -6619,25 +6547,29 @@
      "pct_of_adv": 1.4
     },
     "etter_kjop": {
-     "price_now": 21.4,
+     "price_now": 21.36,
      "date": "2026-12-01",
-     "chg": -8.2,
+     "chg": -8.4,
      "near": false
     }
    },
-   "score": 4.85,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.35
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Leder i selskapet",
+     1.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
+     1.0
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -6695,11 +6627,11 @@
      "near": false
     }
    },
-   "score": -1.39,
+   "score": -2.5,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.39
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
     ]
    ]
   },
@@ -6780,27 +6712,19 @@
      "near": false
     }
    },
-   "score": 5.76,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.76
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (6 innsidere)",
-     2.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
     ],
     [
-     "Kjøpt etter rapport kursen falt på",
-     0.5
-    ],
-    [
-     "Lite selskap",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -6878,22 +6802,18 @@
      "near": false
     }
    },
-   "score": 6.63,
+   "score": 7.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.63
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Klynge (3 innsidere)",
+     "Daglig leder",
      1.5
     ],
     [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
+     "Klynge (3 innsidere)",
      1.0
     ]
    ]
@@ -6961,25 +6881,29 @@
      "pct_of_adv": 2.4
     },
     "etter_kjop": {
-     "price_now": 21.4,
+     "price_now": 21.36,
      "date": "2026-12-01",
-     "chg": -5.6,
+     "chg": -5.8,
      "near": false
     }
    },
-   "score": 5.3,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.8
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Leder i selskapet",
+     1.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
+     1.0
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -7079,11 +7003,15 @@
      "near": true
     }
    },
-   "score": -2.24,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -2.24
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -7160,23 +7088,19 @@
      "near": false
     }
    },
-   "score": 4.69,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.69
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
+     0.5
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -7338,17 +7262,21 @@
      "pct_of_adv": 308.0
     },
     "etter_kjop": {
-     "price_now": 24.55,
+     "price_now": 24.35,
      "date": "2026-12-01",
-     "chg": -4.9,
+     "chg": -5.6,
      "near": false
     }
    },
-   "score": -2.42,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -2.42
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -7480,11 +7408,11 @@
      "near": false
     }
    },
-   "score": -1.28,
+   "score": -2.5,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.28
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
     ]
    ]
   },
@@ -7614,17 +7542,21 @@
      "pct_of_adv": 79.7
     },
     "etter_kjop": {
-     "price_now": 45.6,
+     "price_now": 45.55,
      "date": "2026-12-01",
-     "chg": 0.6,
+     "chg": 0.5,
      "near": true
     }
    },
-   "score": -1.57,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.57
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -7695,28 +7627,24 @@
      "pct_of_adv": 6.3
     },
     "etter_kjop": {
-     "price_now": 133.0,
+     "price_now": 133.8,
      "date": "2026-12-01",
-     "chg": 0.5,
+     "chg": 1.1,
      "near": true
     }
    },
-   "score": 5.1,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.6
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Leder i selskapet",
+     1.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     1.0
-    ],
-    [
-     "Lite selskap",
      0.5
     ]
    ]
@@ -7794,35 +7722,27 @@
      "near": true
     }
    },
-   "score": 6.02,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.02
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Leder i selskapet",
+     1.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
+     0.5
     ],
     [
-     "Kjøp mot strømmen",
-     1.5
-    ],
-    [
-     "I forhold til egen beholdning",
+     "Kursen har falt mye på forhånd",
      -0.5
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Kjøpt etter rapport kursen falt på",
-     0.5
-    ],
-    [
-     "Lite selskap",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -7986,21 +7906,21 @@
      "pct_of_adv": 7.3
     },
     "etter_kjop": {
-     "price_now": 37.85,
+     "price_now": 38.0,
      "date": "2026-12-01",
-     "chg": 5.7,
+     "chg": 6.1,
      "near": false
     }
    },
-   "score": 6.98,
+   "score": 6.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     5.98
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Daglig leder",
+     1.5
     ]
    ]
   },
@@ -8077,27 +7997,19 @@
      "near": false
     }
    },
-   "score": 5.19,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.69
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
      0.5
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -8199,11 +8111,15 @@
      "near": true
     }
    },
-   "score": -2.21,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -2.21
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -8318,31 +8234,23 @@
      "near": false
     }
    },
-   "score": 6.49,
+   "score": 4.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.99
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (3 innsidere)",
-     1.5
-    ],
-    [
-     "Kjøp mot strømmen",
      1.0
     ],
     [
-     "I forhold til egen beholdning",
+     "Kursen har falt mye på forhånd",
      -0.5
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Kjøpt etter rapport kursen falt på",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -8486,37 +8394,29 @@
      "pct_of_adv": 9.5
     },
     "etter_kjop": {
-     "price_now": 133.0,
+     "price_now": 133.8,
      "date": "2026-12-01",
-     "chg": 2.8,
-     "near": true
+     "chg": 3.4,
+     "near": false
     }
    },
-   "score": 6.97,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.97
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Leder i selskapet",
+     1.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     1.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Kjøpt etter rapport kursen falt på",
      0.5
     ],
     [
-     "Lite selskap",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -8661,9 +8561,9 @@
      "pct_of_adv": 0.1
     },
     "etter_kjop": {
-     "price_now": 498.6,
+     "price_now": 498.0,
      "date": "2026-12-01",
-     "chg": 7.0,
+     "chg": 6.9,
      "near": false
     }
    },
@@ -8762,17 +8662,21 @@
      "pct_of_adv": 69.8
     },
     "etter_kjop": {
-     "price_now": 45.6,
+     "price_now": 45.55,
      "date": "2026-12-01",
-     "chg": 2.7,
+     "chg": 2.6,
      "near": true
     }
    },
-   "score": -1.56,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.56
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -8843,19 +8747,15 @@
      "near": false
     }
    },
-   "score": 5.76,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.01
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "I forhold til egen beholdning",
-     0.75
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ]
    ]
   },
@@ -8928,25 +8828,25 @@
      "pct_of_adv": 52.5
     },
     "etter_kjop": {
-     "price_now": 498.6,
+     "price_now": 498.0,
      "date": "2026-12-01",
-     "chg": 5.5,
+     "chg": 5.4,
      "near": false
     }
    },
-   "score": 5.56,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     5.06
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
+     0.5
     ]
    ]
   },
@@ -9079,17 +8979,21 @@
      "pct_of_adv": 29.2
     },
     "etter_kjop": {
-     "price_now": 45.6,
+     "price_now": 45.55,
      "date": "2026-12-01",
-     "chg": 1.2,
+     "chg": 1.1,
      "near": true
     }
    },
-   "score": -1.38,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.38
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -9222,22 +9126,14 @@
      "near": false
     }
    },
-   "score": 3.84,
+   "score": 4.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.34
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Stort, likvid selskap",
+     "Kursen har falt mye på forhånd",
      -0.5
     ]
    ]
@@ -9487,25 +9383,29 @@
      "pct_of_adv": 18.9
     },
     "etter_kjop": {
-     "price_now": 59.7,
+     "price_now": 59.9,
      "date": "2026-12-01",
-     "chg": 8.6,
+     "chg": 9.0,
      "near": false
     }
    },
-   "score": 5.61,
+   "score": 4.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     4.11
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "Kjøpt etter rapport kursen falt på",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
+    ],
+    [
+     "Kursen har falt mye på forhånd",
+     -0.5
+    ],
+    [
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -9603,11 +9503,15 @@
      "near": true
     }
    },
-   "score": -2.21,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -2.21
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -9678,33 +9582,25 @@
      "pct_of_adv": 0.6
     },
     "etter_kjop": {
-     "price_now": 85.25,
+     "price_now": 85.3,
      "date": "2026-12-01",
      "chg": -3.3,
      "near": false
     }
    },
-   "score": 6.47,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     2.47
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
+     0.5
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     1.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -9775,22 +9671,14 @@
      "near": false
     }
    },
-   "score": 4.49,
+   "score": 5.5,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.99
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "I forhold til egen beholdning",
-     1.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Lite selskap",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
     ]
    ]
@@ -9856,24 +9744,20 @@
      "pct_of_adv": 7.4
     },
     "etter_kjop": {
-     "price_now": 49.4,
+     "price_now": 49.3,
      "date": "2026-12-01",
-     "chg": 2.8,
+     "chg": 2.6,
      "near": true
     }
    },
-   "score": 5.72,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.97
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "I forhold til egen beholdning",
-     0.75
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
+     "Leder i selskapet",
      1.0
     ]
    ]
@@ -9999,11 +9883,15 @@
      "near": true
     }
    },
-   "score": -1.53,
+   "score": -2.75,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -1.53
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -10055,17 +9943,25 @@
      "pct_of_adv": 34.6
     },
     "etter_kjop": {
-     "price_now": 513.0,
+     "price_now": 516.0,
      "date": "2026-12-01",
-     "chg": -13.9,
+     "chg": -13.4,
      "near": false
     }
    },
-   "score": -5.14,
+   "score": -3.5,
    "score_parts": [
     [
-     "Salg (svakere signal)",
-     -5.14
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Daglig leder",
+     -0.75
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
     ]
    ]
   },
@@ -10299,27 +10195,19 @@
      "near": false
     }
    },
-   "score": 5.32,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.32
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (6 innsidere)",
-     2.0
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
     ],
     [
-     "Kjøpt etter rapport kursen falt på",
-     0.5
-    ],
-    [
-     "Lite selskap",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -10400,31 +10288,19 @@
      "near": false
     }
    },
-   "score": 5.15,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.65
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (6 innsidere)",
-     2.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
      1.0
     ],
     [
-     "Kjøpt etter rapport kursen falt på",
-     0.5
-    ],
-    [
-     "Lite selskap",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   },
@@ -10535,23 +10411,19 @@
      "near": false
     }
    },
-   "score": 4.56,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.56
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     -0.5
-    ],
-    [
-     "Lite selskap",
+     "Stor handel i forhold til omsetningen i aksjen",
      0.5
+    ],
+    [
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -10694,33 +10566,25 @@
      "pct_of_adv": 2.6
     },
     "etter_kjop": {
-     "price_now": 85.25,
+     "price_now": 85.3,
      "date": "2026-12-01",
-     "chg": 1.2,
+     "chg": 1.3,
      "near": true
     }
    },
-   "score": 7.09,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.34
+     "Kjøp over 100 000 kr",
+     5.0
     ],
     [
      "Klynge (2 innsidere)",
-     1.0
+     0.5
     ],
     [
-     "Kjøp mot strømmen",
-     1.0
-    ],
-    [
-     "I forhold til egen beholdning",
-     0.75
-    ],
-    [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
+     "Kursen har falt mye på forhånd",
+     -0.5
     ]
    ]
   },
@@ -10785,21 +10649,17 @@
      "pct_of_adv": 0.2
     },
     "etter_kjop": {
-     "price_now": 58.2,
+     "price_now": 58.3,
      "date": "2026-12-01",
-     "chg": 1.9,
+     "chg": 2.1,
      "near": true
     }
    },
-   "score": 2.23,
+   "score": 5.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     1.23
-    ],
-    [
-     "I forhold til egen beholdning",
-     1.0
+     "Kjøp over 100 000 kr",
+     5.0
     ]
    ]
   },
@@ -10991,35 +10851,27 @@
      "near": false
     }
    },
-   "score": 7.98,
+   "score": 6.0,
    "score_parts": [
     [
-     "Rolle og beløp",
-     3.48
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Daglig leder",
+     1.5
     ],
     [
      "Klynge (6 innsidere)",
-     2.0
-    ],
-    [
-     "Kjøp mot strømmen",
      1.0
     ],
     [
-     "I forhold til egen beholdning",
+     "Kursen har falt mye på forhånd",
      -0.5
     ],
     [
-     "Sjeldent kjøp (opportunistisk)",
-     1.0
-    ],
-    [
-     "Kjøpt etter rapport kursen falt på",
-     0.5
-    ],
-    [
-     "Lite selskap",
-     0.5
+     "Kjøpt rett etter en rapport kursen falt på",
+     -1.0
     ]
    ]
   }
