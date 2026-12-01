@@ -62,6 +62,7 @@ def main() -> None:
     with ThreadPoolExecutor(4) as ex:
         px = dict(zip(tickers, ex.map(lambda t: yahoo(f"{t}.OL"), tickers)))
     px["OSEBX"] = yahoo("OSEBX.OL")
+    px["OBX"] = yahoo("OBX.OL")  # OBX Total Return Index, sammenligning for den historiske porteføljen
     print(f"kurser: {sum(1 for v in px.values() if v)}/{len(px)}", file=sys.stderr)
     (D / "prices.json").write_text(json.dumps({k: v for k, v in px.items() if v}, separators=(",", ":")))
 

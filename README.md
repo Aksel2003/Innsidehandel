@@ -77,6 +77,13 @@ selskap), til sluttkurs samme dag (før kl. 16) eller neste handelsdag. Salg ett
 eller når en innsider i selskapet selger. 0,1 % kurtasje. Sammenlignes med OSEBX. Tilstand i
 `data/portfolio.json`, kursgrafer fra `data/prices.json`.
 
+### Historisk test
+
+`python backtest/simulate.py` kjører porteføljereglene og dagens score på innsidekjøpene fra desember 2023 (krever
+dataene fra `backtest/`, se `backtest/RESULTAT.md`) og sammenligner med OBX Total Return. Resultatet lagres i
+`data/backtest_portfolio.json` og vises på porteføljefanen. Poengene ble valgt på de samme dataene, så det er en
+optimistisk test.
+
 ## Helsesjekk
 
 `python health.py` sjekker at Newsweb og Yahoo svarer i forventet format, at nye meldinger fortsatt tolkes, og at dataene
