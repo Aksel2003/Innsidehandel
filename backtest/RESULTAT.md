@@ -1,0 +1,76 @@
+# Tilbaketest av scoren (1. desember 2026)
+
+**Kort fortalt:** Den gamle scoren skilte ikke gode innsidekjøp fra dårlige (rangkorrelasjon med
+meravkastningen ≈ 0). Få kjennetegn hadde en effekt som holdt seg år etter år. Den nye scoren bygger
+bare på dem, med små poeng. Bevisene er svake: dette er en grov sortering, ikke en spåmaskin.
+
+## Data og metode
+
+* Alle meldepliktige handler på Newsweb 4. des. 2023 – 1. des. 2026 (5 003 meldinger), tolket med
+  samme kode som i produksjon (`parse.py`, inkludert PDF-skjema). Samme filtre: opsjoner, aksjeprogram,
+  emisjoner o.l. er tatt ut, dubletter og handler mer enn 25 % fra børskurs er fjernet.
+* 1 014 innsidekjøp på minst 100 000 kr med kursdata. 247 kjøp mangler kurs (for det meste
+  avnoterte eller omdøpte selskaper), så det er noe overlevelsesskjevhet.
+* Inngang: sluttkurs samme dag som meldingen (før kl. 16) ellers neste handelsdag, som i porteføljen.
+  Utfall: avkastning (justert for utbytte) minus OSEBX etter 21, 63 og 126 handelsdager.
+  De 1 % mest ekstreme utfallene er kappet.
+* Signalene er regnet ut med bare det man visste da meldingen kom (klynge = andre innsidere som
+  kjøpte de 30 dagene *før*).
+* Valg av vekter: først på 2023–2025 (innenfor utvalget), så kontrollert på 2026 (utenfor).
+  Bare kjennetegn med samme fortegn i flere år er brukt. Siden 2026 ble brukt i den siste
+  utvelgelsen, er ikke kontrollen helt ren.
+
+Kjør på nytt: `python backtest/fetch_all.py && python backtest/fetch_prices.py && python backtest/build.py && python backtest/evaluate.py`
+
+## Funn
+
+Snitt meravkastning mot OSEBX for alle kjøp: +0,9 % (3 mnd) i 2023–2025, men −3,4 % (3 mnd) og
+−8,1 % (6 mnd) i 2026. **Et gjennomsnittlig innsidekjøp slo ikke indeksen i perioden.**
+Spredningen er stor (standardavvik rundt 20 prosentpoeng på 3 mnd), så bare forskjeller på flere
+prosentpoeng kan skilles fra støy med ca. 1 000 kjøp.
+
+Forskjell i meravkastning med og uten kjennetegnet, prosentpoeng (antall kjøp i parentes):
+
+| Kjennetegn | 3 mnd 2024 | 2025 | 2026 | 6 mnd 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| Daglig leder | +4,4 (59) | −0,7 (75) | −1,7 (38) | +10,1 | +2,4 | +0,5 |
+| Annen leder | −1,1 (61) | −3,0 (45) | −0,2 (48) | +10,0 | −0,5 | +2,1 |
+| Styret (leder og medlem) | −1,5 (184) | 0,0 (168) | +2,6 (110) | **−10,8** | **−4,2** | **−2,4** |
+| Klynge, 2+ andre før | −1,5 (26) | +2,9 (42) | +3,6 (37) | −6,5 | +9,4 | +3,7 |
+| Mot strømmen (falt mye) | **−6,6** (91) | **−1,9** (71) | **−0,4** (75) | −16,1 | −2,0 | +7,7 |
+| Etter rapport kursen falt på | **−5,9** (40) | **−9,0** (31) | **−4,3** (54) | −12,1 | −12,7 | +1,6 |
+| Lite selskap | +2,2 (157) | +3,2 (190) | −2,2 (81) | +2,3 | +10,8 | −3,2 |
+| > 10 % av dagsomsetning | +0,7 (180) | +3,2 (196) | −1,8 (97) | −1,9 | +7,3 | −2,9 |
+| Beløp > 10 mill. kr | −8,4 (30) | +1,1 (46) | +0,5 (20) | −14,3 | −1,4 | +6,0 |
+| Stor økning i beholdning | +0,6 | −2,8 | −1,4 | +1,7 | +2,1 | −3,9 |
+| Sjelden kjøp | +5,3 (21) | −2,9 (145) | +0,6 (110) | +10,4 | −2,8 | +0,4 |
+
+* **Ledelse slår styret** på 6 mnd alle tre årene. Daglig leder og andre ledere er omtrent like.
+* **Kjøp i fallende aksjer gjorde det dårligere**, særlig rett etter en svak rapport (alle tre år
+  på 3 mnd). Den gamle scoren ga *pluss* for begge.
+* **Beløpet i kroner sa ingenting** (heller ikke på log-skala). Relativ størrelse (mot omsetning)
+  var litt positiv to av tre år.
+* Beholdningsendring, sjeldne kjøp og storeiere: ingen stabil forskjell.
+* Rutinekjøp: bare 7 tilfeller, kan ikke testes. Beholdt et lite fradrag fra forskningen (Cohen,
+  Malloy og Pomorski).
+* Innsidesalg: −1,2 % meravkastning etter 3 mnd i snitt (242 salg), ikke signifikant. Beholdt som
+  svakt signal.
+
+## Ny score
+
+Utgangspunkt 5 for kjøp over 100 000 kr. Daglig leder +1,5, annen leder +1. Klynge +0,5 (2 innsidere) /
++1 (3+). Over 10 % av en dags omsetning +0,5. Kursen har falt mye −0,5. Rutine −0,5. Rett etter en
+rapport kursen falt på −1. Maks 8. Salg: −½ × (utgangspunkt + rolle + størrelse).
+
+| | Gammel score | Ny score |
+|---|---|---|
+| Rangkorrelasjon 3 mnd, 2024 / 2025 / 2026 | +0,01 / −0,03 / +0,02 | +0,14 / +0,04 / +0,11 |
+| Rangkorrelasjon 6 mnd, 2024 / 2025 / 2026 | −0,01 / +0,01 / +0,11 | +0,25 / +0,13 / +0,02 |
+| Andel kjøp med score ≥ 7 (2023–25 / 2026) | 10 % / 12 % | 16 % / 8 % |
+| Meravkastning 3 mnd, score ≥ 7 vs resten, 2023–25 | +1,0 % vs +0,9 % | +2,2 % vs +0,6 % |
+| Meravkastning 3 mnd, score ≥ 7 vs resten, 2026 | −3,2 % vs −3,4 % | **−6,7 % vs −3,1 %** (bare 15 kjøp) |
+
+Den nye scoren rangerer litt bedre alle år, men korrelasjonene er små (0,02–0,25), og i 2026 gjorde
+de 15 kjøpene med score ≥ 7 det dårligere enn resten. Terskelen 7 er beholdt for porteføljen fordi
+den plukker omtrent hvert tiende kjøp, som før. Porteføljestørrelsen er skalert om: 3 % for score 7,
+4,5 % for 7,5 og 6 % for 8.

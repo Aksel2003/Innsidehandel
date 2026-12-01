@@ -64,16 +64,16 @@ def _index_on_or_before(rows: list, day: str) -> int | None:
 
 # ---------------------------------------------------------------- hjelpere
 def trade_day(t: dict) -> str:
-    """Handelsdato fra skjemaet hvis den finnes, ellers publiseringsdato."""
-    td = t.get("trade_date") or ""
-    if len(td) == 10 and td[4] == "-":
-        return td
-    for fmt in ("%d.%m.%Y", "%d.%m.%y", "%d/%m/%Y"):
+    """Handelsdato fra skjemaet hvis den finnes og er rimelig, ellers publiseringsdato."""
+    td, pub = t.get("trade_date") or "", t["published"][:10]
+    for fmt in ("%Y-%m-%d", "%d.%m.%Y", "%d.%m.%y", "%d/%m/%Y"):
         try:
-            return datetime.strptime(td, fmt).date().isoformat()
+            d = datetime.strptime(td, fmt).date().isoformat()
         except ValueError:
-            pass
-    return t["published"][:10]
+            continue
+        # Feiltolkede datoer (f.eks. amerikansk format) faller tilbake på publiseringsdato
+        return d if 0 <= _days(d, pub) <= 30 else pub
+    return pub
 
 
 def _days(a: str, b: str) -> int:
@@ -209,37 +209,40 @@ def after_trade(t: dict, px: dict | None) -> dict | None:
 
 
 # ---------------------------------------------------------------- score
+# Poengene er satt ut fra tilbaketesten i backtest/ (innsidekjøp på Oslo Børs des. 2023 – nov. 2026,
+# meravkastning mot OSEBX etter 3 og 6 måneder). Se backtest/RESULTAT.md. Effektene er små og usikre,
+# så poengene er bevisst grove og få. Ett poeng tilsvarer grovt sett 1–2 prosentpoeng meravkastning.
+BASE = 5.0
+ROLE_POINTS = {"CEO": 1.5, "Leder": 1.0, "Storeier/annen": 0.0, "Styreleder": 0.0, "Styremedlem": 0.0,
+               "Ansattrepr.": 0.0}
+ROLE_TEXT = {"CEO": "Daglig leder", "Leder": "Leder i selskapet", "Storeier/annen": "Storeier/annen"}
+
+
 def score(t: dict, min_value_nok: float = 100_000) -> tuple[float, list[tuple[str, float]]]:
-    """Grunnscore (rolle × størrelse) pluss tillegg fra signalene. Returnerer også oppdelingen."""
+    """Grunnpoeng + rolle + relativ størrelse + signaler. Returnerer også oppdelingen."""
     if t["excluded"] or not t.get("value_nok") or t["value_nok"] < min_value_nok or t["side"] is None:
         return 0.0, []
-    base = t["role_weight"] * (1 + math.log10(t["value_nok"] / min_value_nok))
-    parts = [("Rolle og beløp", round(base, 2))]
     s = t.get("signals", {})
     if a := s.get("avvik"):
         return 0.0, [(f"Kurs {a['pct']:+.0f} % fra børskurs ({a['market']}), trolig handel utenfor markedet", 0.0)]
-    if t["side"] == "SELL":
-        return round(-0.5 * base, 2), [("Salg (svakere signal)", round(-0.5 * base, 2))]
+    parts = [("Kjøp over 100 000 kr" if t["side"] == "BUY" else "Salg over 100 000 kr", BASE)]
+    if rp := ROLE_POINTS.get(t["role"], 0.0):
+        parts.append((ROLE_TEXT.get(t["role"], t["role"]), rp))
+    sz = s.get("storrelse")
+    if sz and sz.get("pct_of_adv") is not None:
+        if sz["pct_of_adv"] >= 10:
+            parts.append(("Stor handel i forhold til omsetningen i aksjen", 0.5))
+    if t["side"] == "SELL":  # salg er et svakere signal: halve poeng, med minus
+        parts = [(n + (" (svakere signal, −½)" if i == 0 else ""), -0.5 * p) for i, (n, p) in enumerate(parts)]
+        return round(sum(p for _, p in parts), 2), parts
     if c := s.get("klynge"):
-        parts.append((f"Klynge ({c['n']} innsidere)", min(2.0, 0.5 + 0.5 * (c["n"] - 1))))
+        parts.append((f"Klynge ({c['n']} innsidere)", 1.0 if c["n"] >= 3 else 0.5))
     if (m := s.get("mot_strommen")) and m["mot"]:
-        parts.append(("Kjøp mot strømmen", 1.5 if m["r60"] <= -30 else 1.0))
-    if o := s.get("egen_okonomi"):
-        bonus = {"første": 0.75, "stor": 1.0, "middels": 0.5, "liten": 0.0, "minimal": -0.5}[o["level"]]
-        if bonus:
-            parts.append(("I forhold til egen beholdning", bonus))
-    if r := s.get("rutine"):
-        if r["kind"] == "rutine":
-            parts.append(("Rutinekjøp", -1.0))
-        elif r["kind"] == "sjelden":
-            parts.append(("Sjeldent kjøp (opportunistisk)", 1.0))
+        parts.append(("Kursen har falt mye på forhånd", -0.5))
     if (tm := s.get("tidspunkt")) and tm["days_after"] <= 14 and (tm["r_since_report"] or 0) <= -5:
-        parts.append(("Kjøpt etter rapport kursen falt på", 0.5))
-    if sz := s.get("storrelse"):
-        if sz["cat"] == "liten":
-            parts.append(("Lite selskap", 0.5))
-        elif sz["cat"] == "stor":
-            parts.append(("Stort, likvid selskap", -0.5))
+        parts.append(("Kjøpt rett etter en rapport kursen falt på", -1.0))
+    if (r := s.get("rutine")) and r["kind"] == "rutine":
+        parts.append(("Rutinekjøp", -0.5))
     return round(sum(p for _, p in parts), 2), parts
 
 

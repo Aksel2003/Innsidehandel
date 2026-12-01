@@ -4,12 +4,12 @@ Regler (vises også på nettsiden):
   * Start 1. desember 2026 med 100 000 kr. Ingen tilbakedatering: bare kjøp publisert fra start.
   * Kjøpssignal: innsidekjøp med score >= MIN_SCORE (ikke forkastet, ikke dublett, ikke handel
     utenfor markedet).
-  * Størrelse: 1,5 % av porteføljeverdien per scorepoeng over 5, mellom 3 % og 8 %
-    (score 7 = 3 %, 8 = 4,5 %, 9 = 6 %, 10+ = 7,5–8 %). Maks 15 % i ett selskap.
+  * Størrelse: 3 % av porteføljeverdien for score 7, pluss 3 prosentpoeng per scorepoeng over 7,
+    maks 6 % (score 7,5 = 4,5 %, 8 = 6 %). Maks 15 % i ett selskap.
     Er det for lite kontanter, kjøpes det som er igjen (minst 2 000 kr), ellers hoppes kjøpet over.
   * Kurs: sluttkursen samme dag hvis meldingen kom før kl. 16 norsk tid, ellers neste handelsdag.
   * Salg: etter 3 måneder (91 dager), ved -20 % fra kjøpskurs (stopp-tap), eller hvis en
-    innsider i selskapet selger (salg med score <= -2).
+    innsider i selskapet selger for minst 100 000 kr (salg har score <= -2,5).
   * Kurtasje 0,1 % per handel. Kontanter gir ingen rente.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ BENCH = "OSEBX"
 
 
 def target_weight(score: float) -> float:
-    return max(0.03, min(0.08, 0.015 * (score - 5)))
+    return max(0.03, min(0.06, 0.03 + 0.03 * (score - MIN_SCORE)))
 
 
 def load() -> dict:
