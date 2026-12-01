@@ -306,6 +306,19 @@
   <div class="card"><div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Innsideporteføljen</span>
     <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OSEBX</span></div><div class="range" id="pf-range"></div></div>
     <div id="pf-chart" class="chart"></div><p class="muted" id="pf-period" style="margin:6px 0 0;font-size:12px"></p></div>
+  <div class="card" id="bt-card" hidden>
+    <h3 style="margin-bottom:2px">Historisk test: de siste tre årene</h3>
+    <p class="muted" style="margin:0 0 10px">Slik ville porteføljen gått hvis den hadde fulgt de samme reglene og den samme scoren
+      siden <span id="bt-start"></span>, sammenlignet med OBX-indeksen. Begge starter på 100 000 kr.</p>
+    <div class="kpis" id="bt-kpis"></div>
+    <div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Innsideporteføljen (simulert)</span>
+      <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OBX</span></div></div>
+    <div id="bt-chart" class="chart"></div>
+    <p id="bt-text" style="margin:10px 0 0"></p>
+    <p class="muted small" style="margin:6px 0 0">Dette er en simulering i ettertid, ikke handler som faktisk ble gjort. Poengene i scoren ble
+      valgt ut fra de samme årene, så framtiden blir trolig dårligere enn dette. Selskaper som er tatt av børs mangler i kursdataene.
+      Kursene er inkludert utbytte, med 0,1 % kurtasje og uten skatt.</p>
+  </div>
   <div class="card"><h3>Beholdning</h3><div id="pf-pos"></div></div>
   <div class="card"><h3>Handelslogg</h3><div id="pf-log"></div></div>
 </section>
@@ -377,7 +390,9 @@ function lineChart(el, opts) {
   for (let d = new Date(x0); d <= x1; d.setDate(1), d.setMonth(d.getMonth() + 1)) {
     const f = new Date(d.getFullYear(), d.getMonth(), 1); if (+f >= x0) months.push(f);
   }
-  let xt = months.map(d => [d, d.toLocaleDateString("nb-NO", { month: "short" })]);
+  const long = (x1 - x0) / 864e5 > 400;  // lang periode: ta med årstallet, f.eks. «jan. 25»
+  let xt = months.map(d => [d, long ? d.toLocaleDateString("nb-NO", { month: "short" }).replace(".", "") + " " + String(d.getFullYear()).slice(2)
+                                    : d.toLocaleDateString("nb-NO", { month: "short" })]);
   if ((x1 - x0) / 864e5 < 75) {  // kort periode: en etikett per uke
     xt = []; const d = new Date(x0); d.setDate(d.getDate() + ((8 - d.getDay()) % 7));
     for (; +d <= x1; d.setDate(d.getDate() + 7)) xt.push([new Date(d), d.toLocaleDateString("nb-NO", { day: "numeric", month: "short" })]);
@@ -629,10 +644,34 @@ function renderPF() {
     `</tbody></table>` : `<p class="muted">Ingen handler ennå.</p>`;
 }
 
+let BT = null;
+function renderBT() {
+  const b = BT; if (!b || !b.equity?.length) return;
+  $("bt-card").hidden = false;
+  $("bt-start").textContent = dato(b.start);
+  const cls = v => v >= 0 ? "pos" : "neg";
+  $("bt-kpis").innerHTML = [
+    ["Innsideporteføljen", `<span class="${cls(b.portfolio.total)}">${pct(b.portfolio.total)}</span>`],
+    ["OBX", `<span class="${cls(b.bench.total)}">${pct(b.bench.total)}</span>`],
+    ["Per år", `${pct(b.portfolio.annual)} <span class="muted" style="font-size:13px;font-weight:400">mot ${pct(b.bench.annual)}</span>`],
+    ["Største fall", `${pct(b.portfolio.max_drawdown)} <span class="muted" style="font-size:13px;font-weight:400">mot ${pct(b.bench.max_drawdown)}</span>`],
+    ["Antall kjøp", b.trades],
+  ].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
+  lineChart($("bt-chart"), {
+    series: [{ name: "Innsideporteføljen", label: "Portefølje", points: b.equity.map(e => [e[0], e[1]]), color: "var(--accent)" },
+             { name: "OBX", label: "OBX", points: b.equity.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }],
+    height: 240, yFmt: v => fmt1.format(v / 1000) + "k" });
+  $("bt-text").innerHTML = `Hvert kjøp ga i snitt ${pct(b.avg_trade_pct)}, mot ${pct(b.avg_trade_bench_pct)} for OBX i de samme periodene,
+    og ${b.beat_bench_pct} % av kjøpene slo OBX. Porteføljen hadde i snitt bare ${b.avg_invested_pct} % av pengene i aksjer og resten i kontanter
+    uten rente. Det forklarer mye av forskjellen.`;
+}
+
 function showTab(name) {
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
   $("tab-trades").hidden = name !== "trades"; $("tab-pf").hidden = name !== "pf";
   if (name === "pf") {
+    if (BT) renderBT();
+    else fetch("backtest_portfolio.json", { cache: "no-store" }).then(r => r.json()).then(d => { BT = d; renderBT(); }).catch(() => {});
     if (PF) renderPF();
     else fetch("portfolio.json", { cache: "no-store" }).then(r => r.json()).then(d => { PF = d; renderPF(); })
       .catch(() => { $("pf-kpis").innerHTML = `<p class="muted">Porteføljen er ikke klar ennå.</p>`; });
@@ -642,7 +681,7 @@ document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("cl
   history.replaceState(null, "", b.dataset.tab === "pf" ? "#portefolje" : "#"); showTab(b.dataset.tab);
 }));
 $("pf-help-btn").addEventListener("click", () => $("pf-help").classList.toggle("open"));
-window.addEventListener("resize", () => { if (!$("tab-pf").hidden) renderPF(); });
+window.addEventListener("resize", () => { if (!$("tab-pf").hidden) { renderPF(); renderBT(); } });
 if (location.hash === "#portefolje") showTab("pf");
 
 fetch("trades.json", { cache: "no-store" }).then(r => r.json()).then(d => {

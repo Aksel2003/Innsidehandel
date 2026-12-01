@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p _site
           cp site/index.html _site/
-          cp data/trades.json data/portfolio.json data/prices.json _site/
+          cp data/trades.json data/portfolio.json data/prices.json data/backtest_portfolio.json _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
