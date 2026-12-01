@@ -36,6 +36,13 @@
           padding: 14px 18px; margin-bottom: 14px; line-height: 1.55; }
   .help.open { display: block; }
   .help dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 8px 0 0; }
+  .help h3 { margin: 14px 0 4px; font-size: 14px; }
+  .help .steps { margin: 6px 0 8px; padding-left: 20px; } .help .steps li { margin-bottom: 8px; }
+  .scoretab { border-collapse: collapse; margin-top: 4px; width: auto; }
+  .scoretab td { padding: 2px 18px 2px 0; border: 0; background: none; white-space: nowrap; }
+  th .qi { display: inline-block; width: 15px; height: 15px; line-height: 15px; text-align: center; border-radius: 50%;
+           border: 1px solid var(--line); font-size: 10px; color: var(--muted); margin-left: 4px; cursor: help; text-transform: none; }
+  th .qi:hover { color: var(--text); border-color: var(--muted); }
   .help dt { font-weight: 600; } .help dd { margin: 0; color: var(--muted); }
 
   .tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
@@ -121,8 +128,31 @@
   <p class="stats" id="stats"></p>
 
   <div class="help" id="help">
-    Trykk på en rad for å se detaljene. Scoren er rolle og beløp pluss tillegg for signalene under. Kjøp under
-    minstebeløpet og forkastede meldinger får 0.
+    Trykk på en rad for å se detaljene, inkludert hvordan akkurat det kjøpet fikk sin score.
+    <h3 id="score-help">Slik regnes scoren</h3>
+    <p class="muted">Scoren er en grov rangering av hvor interessant et innsidekjøp er. Den har to deler:</p>
+    <ol class="steps">
+      <li><b>Hvem og hvor mye.</b> Rollevekt × (1 + log₁₀(beløp / 100 000 kr)). Rollevekten er 3 for daglig leder,
+        2 for andre ledere, 1,75 for styreleder, 1,5 for styremedlem og 1 for storeiere og andre.
+        Hver tidobling av beløpet gir ett steg til.
+        <span class="muted">Eksempel: daglig leder kjøper for 1 mill. kr: 3 × (1 + 1) = 6.</span></li>
+      <li><b>Pluss og minus for signalene.</b>
+        <table class="scoretab"><tbody>
+          <tr><td>Klynge (flere innsidere kjøper)</td><td class="num pos">+1 til +2</td></tr>
+          <tr><td>Mot strømmen (kursen har falt)</td><td class="num pos">+1 / +1,5</td></tr>
+          <tr><td>Sjelden (første kjøp på over et år)</td><td class="num pos">+1</td></tr>
+          <tr><td>Stort kjøp i forhold til egen beholdning</td><td class="num pos">+0,5 til +1</td></tr>
+          <tr><td>Kort tid etter rapport, og kursen har falt</td><td class="num pos">+0,5</td></tr>
+          <tr><td>Lite selskap</td><td class="num pos">+0,5</td></tr>
+          <tr><td>Stort selskap</td><td class="num neg">−0,5</td></tr>
+          <tr><td>Bitte lite kjøp i forhold til beholdningen</td><td class="num neg">−0,5</td></tr>
+          <tr><td>Rutinekjøp (samme måned hvert år)</td><td class="num neg">−1</td></tr>
+        </tbody></table></li>
+    </ol>
+    <p><b>Slik leser du tallet:</b> 7 eller mer er et sterkt kjøp (det er disse Innsideporteføljen kjøper), 4–7 er middels,
+      under 4 er svakt. Salg får negativ score (halvparten av hva et like stort kjøp ville fått), og brukes som et svakere
+      varselsignal. Kjøp under minstebeløpet, forkastede meldinger og handler langt fra børskursen får 0.</p>
+    <h3>Signalene</h3>
     <dl>
       <dt>Klynge</dt><dd>Flere ulike innsidere har kjøpt i samme selskap innen 30 dager. Et av de sterkeste signalene.</dd>
       <dt>Mot strømmen</dt><dd>Aksjen hadde falt minst 15 % de siste 3 månedene (eller 10 % siste måned) før kjøpet.</dd>
@@ -179,7 +209,7 @@
         <th data-k="holding_change_pct" title="Hvor mye handelen endret innsiderens egen beholdning">Beholdning</th>
         <th data-k="nsig">Signaler</th>
         <th data-k="since" class="num" title="Kursutvikling fra innsiderens kurs til siste sluttkurs">Siden kjøp</th>
-        <th data-k="score" class="num">Score</th>
+        <th data-k="score" class="num">Score<span class="qi" id="score-q" title="Slik regnes scoren">?</span></th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -475,6 +505,9 @@ document.querySelectorAll("th").forEach(th => th.addEventListener("click", () =>
 }));
 document.querySelectorAll(".filters select, .filters input").forEach(el => el.addEventListener("input", render));
 $("help-btn").addEventListener("click", () => $("help").classList.toggle("open"));
+$("score-q").addEventListener("click", e => {
+  e.stopPropagation(); $("help").classList.add("open"); $("score-help").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 function renderPF() {
   const p = PF; if (!p) return;
