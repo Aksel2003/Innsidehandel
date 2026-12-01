@@ -81,7 +81,8 @@ eller når en innsider i selskapet selger. 0,1 % kurtasje. Sammenlignes med OSEB
 
 `python backtest/simulate.py` kjører porteføljereglene og dagens score på innsidekjøpene fra desember 2023 (krever
 dataene fra `backtest/`, se `backtest/RESULTAT.md`) og sammenligner med OBX Total Return. Resultatet lagres i
-`data/backtest_portfolio.json` og vises på porteføljefanen. Poengene ble valgt på de samme dataene, så det er en
+`data/backtest_portfolio.json` og vises på fanen «Historisk test». Avkastningen er ren: bare investerte penger teller
+(tidsvektet), og indeksen regnes over de samme dagene. Den ekte porteføljen viser også ren avkastning mot OSEBX. Poengene ble valgt på de samme dataene, så det er en
 optimistisk test.
 
 ## Helsesjekk

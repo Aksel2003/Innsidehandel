@@ -124,7 +124,17 @@ def update(trades: list[dict]) -> dict:
     done_until = today if now.hour >= 16 else (date.fromisoformat(today) - timedelta(days=1)).isoformat()
     days = [d for d, _, _ in bench["rows"] if last_done < d <= done_until]
 
+    pure = p.setdefault("pure", {"idx": 1.0, "bench_idx": 1.0})
+    prev_day = last_done
     for day in days:
+        # Ren avkastning: bare aksjene som var eid fra forrige handelsdag, og indeksen de samme dagene
+        held = [(pos, signals.prices(pos["ticker"])) for pos in p["positions"]]
+        v0 = sum(pos["shares"] * (_close_at(px["rows"], prev_day) or pos["entry_price"]) for pos, px in held if px)
+        v1 = sum(pos["shares"] * (_close_at(px["rows"], day) or pos["entry_price"]) for pos, px in held if px)
+        if v0 > 0:
+            pure["idx"] *= v1 / v0
+            pure["bench_idx"] *= _close_at(bench["rows"], day) / _close_at(bench["rows"], prev_day)
+        prev_day = day
         # Salg: tid, stopp-tap eller innsidesalg
         sell_tickers = {o["ticker"] for o in p["pending"] if o.get("sell_signal") and o["day"] <= day}
         keep = []
@@ -192,7 +202,8 @@ def update(trades: list[dict]) -> dict:
         p["pending"] = still + [o for o in p["pending"] if o.get("sell_signal")]
 
         bc = _close_at(bench["rows"], day)
-        p["equity"].append([day, round(_value(p, day), 2), round(START_CASH * bc / p["bench_base"], 2)])
+        p["equity"].append([day, round(_value(p, day), 2), round(START_CASH * bc / p["bench_base"], 2),
+                            round(START_CASH * pure["idx"], 2), round(START_CASH * pure["bench_idx"], 2)])
 
     # 3. Dagens øyeblikksbilde for nettsiden
     for pos in p["positions"]:

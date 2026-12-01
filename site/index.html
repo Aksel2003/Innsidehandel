@@ -81,8 +81,8 @@
   tr.detail .parts td { border: 0; padding: 1px 14px 1px 0; background: none; white-space: nowrap; }
   .parts tr.sum td { border-top: 1px solid var(--line); font-weight: 700; padding-top: 3px; }
 
-  nav.tabs { display: flex; gap: 4px; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
-  nav.tabs button { font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0;
+  nav.tabs { display: flex; gap: 4px; margin: 14px 0 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav.tabs button { white-space: nowrap; font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0;
                     border-bottom: 2px solid transparent; padding: 8px 12px; margin-bottom: -1px; cursor: pointer; }
   nav.tabs button.on { color: var(--text); border-bottom-color: var(--text); }
   .chart { position: relative; }
@@ -154,6 +154,7 @@
   <nav class="tabs">
     <button data-tab="trades" class="on">Innsidehandler</button>
     <button data-tab="pf">Innsideporteføljen</button>
+    <button data-tab="bt">Historisk test</button>
   </nav>
 </header>
 <main>
@@ -288,6 +289,34 @@
 
 </section>
 
+<section id="tab-bt" hidden>
+  <p class="stats">Hvordan ville det gått å følge innsidekjøpene de siste tre årene? En simulering med de samme reglene og den
+    samme scoren som Innsideporteføljen, sammenlignet med OBX-indeksen.</p>
+  <div class="card">
+    <div class="kpis" id="bt-kpis"></div>
+    <div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Innsidekjøpene</span>
+      <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OBX</span></div></div>
+    <div id="bt-chart" class="chart"></div>
+    <p class="muted small" style="margin:6px 0 0">Verdien av 100 000 kr, fra <span id="bt-start"></span>. Grafen viser ren avkastning:
+      bare pengene som var investert i innsideaksjene teller, ikke kontanter. OBX regnes over de samme dagene.</p>
+  </div>
+  <div class="card">
+    <h3>Hva betyr det?</h3>
+    <p id="bt-text" style="margin:0"></p>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:600">Slik er testen gjort</summary>
+      <ul style="margin:6px 0;padding-left:20px">
+        <li>Alle innsidekjøp på Oslo Børs fra desember 2023, med score regnet ut fra det som var kjent den dagen meldingen kom.</li>
+        <li>Kjøper ved score 7 eller mer, til sluttkurs samme dag (eller neste dag hvis meldingen kom etter kl. 16).</li>
+        <li>Selger etter 3 måneder, ved 20 % fall eller når en innsider i selskapet selger. Samme regler som Innsideporteføljen.</li>
+        <li>Kursene er inkludert utbytte. 0,1 % kurtasje per handel, ingen skatt.</li>
+      </ul>
+    </details>
+    <p class="muted small" style="margin:10px 0 0">Dette er en simulering i ettertid, ikke handler som faktisk ble gjort. Poengene i scoren
+      ble valgt ut fra de samme årene, så framtiden blir trolig dårligere enn dette. Selskaper som er tatt av børs mangler i kursdataene.</p>
+  </div>
+</section>
+
 <section id="tab-pf" hidden>
   <p class="stats">En tenkt portefølje som startet med 100 000 kr 1. desember 2026 og kjøper aksjer etter de beste innsidekjøpene.
     <button class="link" id="pf-help-btn">Slik virker porteføljen</button></p>
@@ -298,7 +327,7 @@
       <dt>Når</dt><dd>Til sluttkurs samme dag hvis meldingen kom før kl. 16, ellers neste handelsdag. Porteføljen kan ikke kjøpe til innsiderens kurs, bare etter at meldingen er offentlig.</dd>
       <dt>Salg</dt><dd>Etter 3 måneder, hvis aksjen faller 20 % under kjøpskursen (stopp-tap), eller hvis en innsider i selskapet selger.</dd>
       <dt>Kostnader</dt><dd>0,1 % kurtasje per kjøp og salg. Ingen rente på kontanter, ingen skatt.</dd>
-      <dt>Sammenligning</dt><dd>Hovedindeksen OSEBX, regnet om til 100 000 kr på startdagen.</dd>
+      <dt>Sammenligning</dt><dd>Avkastningen er ren: bare pengene som er investert i aksjer teller, ikke kontanter. Den sammenlignes med hovedindeksen OSEBX over de samme dagene.</dd>
     </dl>
     Porteføljen oppdateres sammen med resten av siden. Den viser hvordan det ville gått å følge innsidekjøpene, og er ikke en anbefaling.
   </div>
@@ -306,19 +335,6 @@
   <div class="card"><div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Innsideporteføljen</span>
     <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OSEBX</span></div><div class="range" id="pf-range"></div></div>
     <div id="pf-chart" class="chart"></div><p class="muted" id="pf-period" style="margin:6px 0 0;font-size:12px"></p></div>
-  <div class="card" id="bt-card" hidden>
-    <h3 style="margin-bottom:2px">Historisk test: de siste tre årene</h3>
-    <p class="muted" style="margin:0 0 10px">Slik ville porteføljen gått hvis den hadde fulgt de samme reglene og den samme scoren
-      siden <span id="bt-start"></span>, sammenlignet med OBX-indeksen. Begge starter på 100 000 kr.</p>
-    <div class="kpis" id="bt-kpis"></div>
-    <div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Innsideporteføljen (simulert)</span>
-      <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OBX</span></div></div>
-    <div id="bt-chart" class="chart"></div>
-    <p id="bt-text" style="margin:10px 0 0"></p>
-    <p class="muted small" style="margin:6px 0 0">Dette er en simulering i ettertid, ikke handler som faktisk ble gjort. Poengene i scoren ble
-      valgt ut fra de samme årene, så framtiden blir trolig dårligere enn dette. Selskaper som er tatt av børs mangler i kursdataene.
-      Kursene er inkludert utbytte, med 0,1 % kurtasje og uten skatt.</p>
-  </div>
   <div class="card"><h3>Beholdning</h3><div id="pf-pos"></div></div>
   <div class="card"><h3>Handelslogg</h3><div id="pf-log"></div></div>
 </section>
@@ -604,13 +620,15 @@ document.addEventListener("click", e => {
 
 function renderPF() {
   const p = PF; if (!p) return;
-  const eq = p.equity || [], last = eq[eq.length - 1] || [null, p.value_now, p.rules.start_cash];
-  const value = p.value_now ?? last[1], start = p.rules.start_cash;
-  const ret = value / start - 1, bret = last[2] / start - 1;
+  // Ren avkastning: bare pengene som er investert i aksjer, mot OSEBX de samme dagene (kolonne 3 og 4)
+  const eq = (p.equity || []).map(e => [e[0], e[3] ?? e[1], e[4] ?? e[2], e[1]]);
+  const last = eq[eq.length - 1] || [null, p.rules.start_cash, p.rules.start_cash, p.value_now];
+  const value = p.value_now ?? last[3], start = p.rules.start_cash;
+  const ret = last[1] / start - 1, bret = last[2] / start - 1;
   const invested = (p.positions || []).reduce((s, x) => s + (x.value_now || 0), 0);
   $("pf-kpis").innerHTML = [
-    ["Verdi", kr(value) + " kr"], ["Avkastning", `<span class="${ret >= 0 ? "pos" : "neg"}">${pct(100 * ret)}</span>`],
-    ["OSEBX samme periode", pct(100 * bret)], ["Investert", `${fmt.format(100 * invested / value)} %`],
+    ["Avkastning", `<span class="${ret >= 0 ? "pos" : "neg"}">${pct(100 * ret)}</span>`],
+    ["OSEBX samme dager", pct(100 * bret)], ["Verdi", kr(value) + " kr"], ["Investert", `${fmt.format(100 * invested / value)} %`],
     ["Åpne posisjoner", (p.positions || []).length],
   ].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
   rangeButtons($("pf-range"), "pf", 0, renderPF);
@@ -621,7 +639,7 @@ function renderPF() {
   if (win.length >= 2 && rangeGet("pf", 0)) {
     const a = win[0], b = win[win.length - 1];
     $("pf-period").innerHTML = `I valgt periode (fra ${dato(a[0])}): porteføljen ${pct(100 * (b[1] / a[1] - 1))}, OSEBX ${pct(100 * (b[2] / a[2] - 1))}.`;
-  } else $("pf-period").textContent = "";
+  } else $("pf-period").textContent = "Ren avkastning: bare pengene som er investert i aksjer teller, ikke kontanter. OSEBX regnes over de samme dagene.";
   lineChart($("pf-chart"), {
     series: [{ name: "Innsideporteføljen", label: "Portefølje", points: win.map(e => [e[0], e[1]]), color: "var(--accent)" },
              { name: "OSEBX", label: "OSEBX", points: win.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }],
@@ -646,43 +664,48 @@ function renderPF() {
 
 let BT = null;
 function renderBT() {
-  const b = BT; if (!b || !b.equity?.length) return;
-  $("bt-card").hidden = false;
+  const b = BT; if (!b || !b.equity?.length || $("tab-bt").hidden) return;
   $("bt-start").textContent = dato(b.start);
-  const cls = v => v >= 0 ? "pos" : "neg";
+  const cls = v => v >= 0 ? "pos" : "neg", vs = v => ` <span class="muted" style="font-size:13px;font-weight:400">mot ${pct(v)}</span>`;
   $("bt-kpis").innerHTML = [
-    ["Innsideporteføljen", `<span class="${cls(b.portfolio.total)}">${pct(b.portfolio.total)}</span>`],
-    ["OBX", `<span class="${cls(b.bench.total)}">${pct(b.bench.total)}</span>`],
-    ["Per år", `${pct(b.portfolio.annual)} <span class="muted" style="font-size:13px;font-weight:400">mot ${pct(b.bench.annual)}</span>`],
-    ["Største fall", `${pct(b.portfolio.max_drawdown)} <span class="muted" style="font-size:13px;font-weight:400">mot ${pct(b.bench.max_drawdown)}</span>`],
+    ["Innsidekjøpene", `<span class="${cls(b.pure.total)}">${pct(b.pure.total)}</span>`],
+    ["OBX", `<span class="${cls(b.pure_bench.total)}">${pct(b.pure_bench.total)}</span>`],
+    ["Per år", pct(b.pure.annual) + vs(b.pure_bench.annual)],
+    ["Største fall", pct(b.pure.max_drawdown) + vs(b.pure_bench.max_drawdown)],
     ["Antall kjøp", b.trades],
   ].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
   lineChart($("bt-chart"), {
-    series: [{ name: "Innsideporteføljen", label: "Portefølje", points: b.equity.map(e => [e[0], e[1]]), color: "var(--accent)" },
+    series: [{ name: "Innsidekjøpene", label: "Innsidekjøp", points: b.equity.map(e => [e[0], e[1]]), color: "var(--accent)" },
              { name: "OBX", label: "OBX", points: b.equity.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }],
-    height: 240, yFmt: v => fmt1.format(v / 1000) + "k" });
-  $("bt-text").innerHTML = `Hvert kjøp ga i snitt ${pct(b.avg_trade_pct)}, mot ${pct(b.avg_trade_bench_pct)} for OBX i de samme periodene,
-    og ${b.beat_bench_pct} % av kjøpene slo OBX. Porteføljen hadde i snitt bare ${b.avg_invested_pct} % av pengene i aksjer og resten i kontanter
-    uten rente. Det forklarer mye av forskjellen.`;
+    height: 260, yFmt: v => fmt1.format(v / 1000) + "k" });
+  const diff = b.pure.total - b.pure_bench.total;
+  $("bt-text").innerHTML = `Innsidekjøpene endte ${fmt1.format(Math.abs(diff))} prosentpoeng ${diff >= 0 ? "over" : "under"} OBX over tre år.
+    Men resultatet hviler på noen få store vinnere (${b.top.map(t => `${esc(t.ticker)} ${pct(t.return)}`).join(", ")}).
+    Det typiske kjøpet gjorde det litt dårligere enn OBX, og bare ${b.beat_bench_pct} % av kjøpene slo indeksen.
+    Strategien er altså ujevn: noen få treff betyr mye.`;
 }
 
 function showTab(name) {
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
-  $("tab-trades").hidden = name !== "trades"; $("tab-pf").hidden = name !== "pf";
-  if (name === "pf") {
+  $("tab-trades").hidden = name !== "trades"; $("tab-pf").hidden = name !== "pf"; $("tab-bt").hidden = name !== "bt";
+  if (name === "bt") {
     if (BT) renderBT();
-    else fetch("backtest_portfolio.json", { cache: "no-store" }).then(r => r.json()).then(d => { BT = d; renderBT(); }).catch(() => {});
+    else fetch("backtest_portfolio.json", { cache: "no-store" }).then(r => r.json()).then(d => { BT = d; renderBT(); })
+      .catch(() => { $("bt-kpis").innerHTML = `<p class="muted">Testen er ikke klar ennå.</p>`; });
+  }
+  if (name === "pf") {
     if (PF) renderPF();
     else fetch("portfolio.json", { cache: "no-store" }).then(r => r.json()).then(d => { PF = d; renderPF(); })
       .catch(() => { $("pf-kpis").innerHTML = `<p class="muted">Porteføljen er ikke klar ennå.</p>`; });
   }
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
-  history.replaceState(null, "", b.dataset.tab === "pf" ? "#portefolje" : "#"); showTab(b.dataset.tab);
+  history.replaceState(null, "", { pf: "#portefolje", bt: "#historisk" }[b.dataset.tab] || "#"); showTab(b.dataset.tab);
 }));
 $("pf-help-btn").addEventListener("click", () => $("pf-help").classList.toggle("open"));
-window.addEventListener("resize", () => { if (!$("tab-pf").hidden) { renderPF(); renderBT(); } });
+window.addEventListener("resize", () => { if (!$("tab-pf").hidden) renderPF(); renderBT(); });
 if (location.hash === "#portefolje") showTab("pf");
+if (location.hash === "#historisk") showTab("bt");
 
 fetch("trades.json", { cache: "no-store" }).then(r => r.json()).then(d => {
   trades = d.trades;
