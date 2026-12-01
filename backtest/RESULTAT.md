@@ -79,32 +79,48 @@ den plukker omtrent hvert tiende kjøp, som før. Porteføljestørrelsen er skal
 
 Poengene over ble valgt på de samme årene de ble testet på. For å fjerne den skjevheten lærer
 `backtest/simulate.py` en enkel ridge-modell for hvert år bare på kjøp fra årene før (2025: kjøp
-des. 2023 – sep. 2024, 2026: kjøp fram til sep. 2025) og kjøper de ca. 15 % beste. Ren avkastning,
-like store handler, samme salgsregler som porteføljen.
+des. 2023 – sep. 2024, 2026: kjøp fram til sep. 2025) og kjøper de ca. 15 % beste. Ren, tidsvektet
+avkastning med like store handler, 0,1 % kurtasje hver vei og samme salgsregler som porteføljen.
 
 | 6. feb. 2025 – 1. des. 2026 | Avkastning |
 |---|---|
-| Høy score (walk-forward, 102 kjøp) | +28,9 % |
-| Alle innsidekjøp (667 kjøp) | +32,2 % |
+| Høy score (walk-forward, 102 kjøp) | +26,7 % |
+| Alle innsidekjøp (667 kjøp) | +29,7 % |
 | OBX samme dager | +42,4 % |
 
-Alle innsidekjøp des. 2023 – des. 2026 (1 014 kjøp): +75,1 % mot OBX +70,3 %, men det typiske kjøpet
+Alle innsidekjøp des. 2023 – des. 2026 (1 014 kjøp): +70,1 % mot OBX +70,3 %. Det typiske kjøpet
 var 1,5 prosentpoeng svakere enn OBX, og resultatet hviler på noen få store vinnere.
-
-**Konklusjon:** Utenfor utvalget plukket scoren ikke bedre kjøp enn å kjøpe alt, og verken høy score
-eller alle innsidekjøp slo OBX i 2025–2026.
 
 ## Tillegg: Strutz' regel om å kjøpe nær innsiderens kurs
 
 Alle innsidekjøp med kjent kurs (986). I stedet for å kjøpe samme dag ventes det inntil 20 handelsdager
 fra dagen etter meldingen på en sluttkurs på eller under innsiderens kurs, ellers kjøpes det ikke
-(skjedde for 72 %). Ren avkastning, samme salgsregler.
+(skjedde for 72 %).
 
 | | Hele perioden | 2024 | 2025 | 2026 |
 |---|---|---|---|---|
-| Vente på innsiderens kurs (713 kjøp) | +78,7 % | +15,4 % | +23,6 % | +19,9 % |
-| Kjøpe samme dag | +81,2 % | +19,7 % | +23,3 % | +15,5 % |
+| Vente på innsiderens kurs (713 kjøp) | +73,6 % | +14,4 % | +22,5 % | +18,8 % |
+| Kjøpe samme dag | +76,1 % | +18,7 % | +22,2 % | +14,5 % |
 | OBX | +70,3 % | +11,4 % | +20,2 % | +26,1 % |
 
-Varianter (innenfor 2 % / 5 %, inntil 40 / 60 dager, bare daglig leder) ga samme bilde: ingen stabil
-forbedring. Porteføljen kjøper fortsatt samme dag.
+Varianter (innenfor 2 % / 5 %, inntil 40 / 60 dager, bare daglig leder) ga samme bilde.
+
+## Tillegg: er forskjellene ekte, og justert for risiko?
+
+95 %-intervaller med blokk-bootstrap (blokker på 21 handelsdager, 2 000 trekninger) av daglige
+avkastninger; per handel trekkes handler fra samme måned samlet.
+
+| | Meravkastning per år mot OBX | Alfa per år (justert for beta) | Beta | Svingninger |
+|---|---|---|---|---|
+| Alle innsidekjøp, 3 år | −0,1 % (−14,0 til +11,1) | +8,3 % (−4,6 til +19,2) | 0,56 | 12,6 % (OBX 12,8 %) |
+| Høy score, 2025–26 | −6,1 % (−28,2 til +14,3) | +5,1 % (−13,1 til +22,6) | 0,45 | 15,7 % (OBX 13,4 %) |
+| Vente på innsiderens kurs, 3 år | +1,0 % (−12,6 til +12,2) | +9,0 % (−2,6 til +20,5) | 0,57 | 13,3 % |
+
+* Vente mot samme dag: −0,4 prosentpoeng per år (−4,7 til +4,8).
+* Høy score mot alle kjøp: −0,9 prosentpoeng per år (−16,0 til +12,7).
+* Snitt per handel mot OBX, alle kjøp: −0,7 prosentpoeng (−2,9 til +1,5).
+* Med 1 % handelskostnad hver vei (realistisk spread i små aksjer): alle innsidekjøp +31,6 % mot OBX +70,3 %.
+
+Ingen av forskjellene er statistisk sikre: alle intervallene krysser null. Innsideaksjene har lav beta
+(beveger seg om lag halvparten så mye som OBX med markedet), så alfa er positiv, men usikker.
+Selskaper som er tatt av børs mangler i kursdataene (247 kjøp), noe som trolig gjør resultatene for gode.

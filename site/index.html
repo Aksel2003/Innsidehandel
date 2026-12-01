@@ -326,6 +326,13 @@
     <p id="bt-w-text" style="margin:10px 0 0"></p>
   </div>
   <div class="card">
+    <h3 style="margin-bottom:2px">Er forskjellene ekte?</h3>
+    <p class="muted" style="margin:0 0 10px">Med tre års data kan mye skyldes flaks. Intervallene viser hvor resultatet kunne havnet med litt
+      annen flaks (95 % sikkerhet). Krysser intervallet null, kan forskjellen like gjerne være tilfeldig.</p>
+    <div style="overflow-x:auto"><table class="plain" id="bt-stat"></table></div>
+    <ul id="bt-stat-notes" style="margin:10px 0 0;padding-left:20px"></ul>
+  </div>
+  <div class="card">
     <h3>Slik er testen gjort</h3>
     <ul style="margin:0;padding-left:20px">
       <li><b>Ren avkastning:</b> hver handel er like stor, og bare pengene som er investert i aksjer teller, ikke kontanter. OBX regnes over de samme dagene. Begge starter på 100 000 kr.</li>
@@ -334,8 +341,12 @@
       <li><b>Høy score:</b> hvert år lærer en enkel modell av årene før hvilke kjennetegn som hang sammen med god avkastning (rolle, klynger, kursfall,
         rapporttidspunkt, størrelse). Den kjøper de rundt 15 % beste kjøpene etter det. Testårene har den aldri sett.</li>
     </ul>
-    <p class="muted small" style="margin:10px 0 0">Dette er simuleringer i ettertid, ikke handler som faktisk ble gjort. Selskaper som er tatt av børs
-      mangler i kursdataene, noe som trolig gjør resultatene litt for gode.</p>
+    <p style="margin:10px 0 4px"><b>Forbehold</b></p>
+    <ul class="muted" style="margin:0;padding-left:20px">
+      <li>Dette er simuleringer i ettertid, ikke handler som faktisk ble gjort.</li>
+      <li>Selskaper som er tatt av børs mangler i kursdataene (rundt hvert åttende kjøp). De har ofte gått dårlig, så resultatene er trolig litt for gode.</li>
+      <li>I små aksjer er det ofte 1 % eller mer mellom kjøps- og salgskurs. Testen regner bare med 0,1 % kurtasje. Se tallene med høyere kostnad over.</li>
+    </ul>
   </div>
 </section>
 
@@ -717,6 +728,7 @@ function renderBT() {
     Det typiske kjøpet gjorde det ${fmt1.format(Math.abs(ALL.median_trade_vs_bench))} prosentpoeng ${ALL.median_trade_vs_bench < 0 ? "dårligere" : "bedre"} enn OBX,
     og ${ALL.beat_bench_pct} % av kjøpene slo indeksen. Siden 2025 har det gått dårligere enn OBX, som vist over.`;
   const W = b.entry_wait, SD = b.entry_same;
+  if (b.wait_vs_same) renderStat(b);
   if (!W) return;
   $("bt-w-kpis").innerHTML = kpis([["Vente på innsiderens kurs", big(W.pf.total)], ["Kjøpe samme dag", big(SD.pf.total)],
     ["OBX", big(SD.bench.total)], ["Antall kjøp", `${fmt.format(W.trades)} <span class="muted" style="font-size:13px;font-weight:400">av ${fmt.format(W.signals)}</span>`]]);
@@ -731,6 +743,28 @@ function renderBT() {
   $("bt-w-text").innerHTML = `Å vente ga ${pct(W.pf.total)} mot ${pct(SD.pf.total)} for å kjøpe samme dag, og var bedre i ${wins} av ${yrs.length} år.
     Kursen kom tilbake til innsiderens kurs for ${Math.round(100 * W.trades / W.signals)} % av kjøpene. Forskjellen er liten og skifter fra år til år,
     så Innsideporteføljen kjøper fortsatt samme dag.`;
+}
+
+function renderStat(b) {
+  const ci = (v, c) => `${pct(v)} <span class="muted">(${pct(c[0])} til ${pct(c[1])})</span>`;
+  const real = c => c[0] > 0 ? `<span class="pos">Trolig ekte</span>` : c[1] < 0 ? `<span class="neg">Trolig ekte (svakere)</span>` : `<span class="muted">Kan være flaks</span>`;
+  const rows = [["Alle innsidekjøp, 3 år", b.all], ["Høy score, 2025–2026", b.score], ["Vente på innsiderens kurs, 3 år", b.entry_wait]];
+  $("bt-stat").innerHTML = `<thead><tr><th>Strategi</th><th class="num">Mer enn OBX per år</th><th class="num">Justert for risiko (alfa)</th>
+    <th class="num">Beta</th><th class="num">Svingninger</th><th>Konklusjon</th></tr></thead><tbody>` +
+    rows.map(([n, r]) => `<tr><td>${n}</td><td class="num">${ci(r.risk.excess, r.risk.excess_ci)}</td><td class="num">${ci(r.risk.alpha, r.risk.alpha_ci)}</td>
+      <td class="num">${fmt2.format(r.risk.beta)}</td><td class="num">${fmt1.format(r.risk.vol)} % <span class="muted">(OBX ${fmt1.format(r.risk.vol_bench)} %)</span></td>
+      <td>${real(r.risk.alpha_ci)}</td></tr>`).join("") + `</tbody>`;
+  const A = b.all.risk, C = b.all_cost1;
+  const n = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt1.format(Math.abs(v));
+  const pp = (v, c) => `${n(v)} prosentpoeng <span class="muted">(${n(c[0])} til ${n(c[1])})</span>`;
+  $("bt-stat-notes").innerHTML = [
+    `<b>Beta ${fmt2.format(A.beta)}:</b> innsideaksjene beveget seg bare om lag ${Math.round(100 * A.beta)} % så mye som OBX når markedet steg eller falt.
+      Derfor er avkastningen <i>justert for risiko</i> (alfa) høyere enn den rå forskjellen, men intervallet krysser fortsatt null.`,
+    `<b>Vente på innsiderens kurs mot å kjøpe samme dag:</b> ${pp(b.wait_vs_same.diff, b.wait_vs_same.ci)} per år. Ingen sikker forskjell.`,
+    `<b>Høy score mot alle innsidekjøp:</b> ${pp(b.score_vs_all.diff, b.score_vs_all.ci)} per år. Ingen sikker forskjell.`,
+    `<b>Snitt per kjøp mot OBX:</b> ${pp(b.all.trade_excess.mean, b.all.trade_excess.ci)}.`,
+    C ? `<b>Med 1 % handelskostnad hver vei</b>, som er vanlig i små aksjer, ville alle innsidekjøp gitt ${pct(C.pf.total)} over tre år, mot ${pct(C.bench.total)} for OBX.` : "",
+  ].filter(Boolean).map(x => `<li>${x}</li>`).join("");
 }
 
 function showTab(name) {
