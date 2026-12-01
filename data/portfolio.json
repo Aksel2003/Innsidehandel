@@ -28,7 +28,7 @@
  ],
  "bench_base": 2084.77001953125,
  "value_now": 100000.0,
- "updated": "2026-12-01T13:35:20+00:00",
+ "updated": "2026-12-01T13:41:14+00:00",
  "rules": {
   "min_score": 7.0,
   "hold_days": 91,
@@ -36,5 +36,9 @@
   "fee": 0.001,
   "max_per_company": 0.15,
   "start_cash": 100000.0
+ },
+ "pure": {
+  "idx": 1.0,
+  "bench_idx": 1.0
  }
 }
