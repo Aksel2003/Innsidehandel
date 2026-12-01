@@ -54,8 +54,6 @@
   th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   tbody tr.trade { cursor: pointer; }
   tbody tr.trade:hover td { background: var(--soft); }
-  .hidden-note { color: var(--muted); font-size: 13px; margin: -6px 2px 12px; line-height: 1.5; }
-  .hidden-note b { color: var(--text); font-weight: 600; }
   td.title { white-space: normal; min-width: 230px; max-width: 360px; }
   .note { color: var(--muted); font-size: 12px; white-space: normal; }
   .note a { color: inherit; text-decoration: none; } .note a:hover { color: var(--accent); text-decoration: underline; }
@@ -164,6 +162,8 @@
   <div class="help" id="help">
     Hver rad er én innsidehandel. Trykk på en rad for å se detaljene, kursgrafen og hvordan akkurat det kjøpet fikk sin score.
     Kolonnene kan sorteres ved å trykke på overskriften.
+    <p style="margin:8px 0 0">Siden viser bare vanlige kjøp og salg av aksjer i markedet. Opsjoner, RSU, bonus og aksjeprogram,
+      tildelinger, emisjoner, aksjelån, overføringer, gaver og bud er tatt bort, sammen med meldinger som ikke lar seg tolke.</p>
     <p style="margin:8px 0 0"><button class="link" data-open="score-panel">Slik virker scoren</button> ·
       <button class="link" data-open="sig-panel">Hva betyr signalene?</button></p>
   </div>
@@ -265,7 +265,7 @@
     </label>
     <label><input type="search" id="f-q" placeholder="Søk selskap eller person"></label>
   </div>
-  <p class="hidden-note" id="hidden-note"></p>
+
 
   <div class="tablewrap">
     <table>
@@ -521,30 +521,6 @@ function hasSig(t, k) {
   return k === "klynge" ? !!s.klynge : k === "mot" ? !!s.mot_strommen?.mot : k === "sjelden" ? s.rutine?.kind === "sjelden" : k === "near" ? !!s.etter_kjop?.near : true;
 }
 
-// Hvorfor en handel er skjult, i prioritert rekkefølge (én grunn per handel)
-const HIDE = [
-  ["opsjon/RSU", "opsjoner og RSU"], ["aksjeprogram/bonus", "bonus og aksjeprogram"], ["tildeling", "tildelinger"],
-  ["emisjon", "emisjoner"], ["ikke aksjer/lån/overføring/bud", "aksjelån, overføringer, gaver og bud"],
-];
-function hideReason(t) {
-  for (const [k, l] of HIDE) if ((t.excluded || []).includes(k)) return l;
-  if (t.excluded?.length) return "andre";
-  if (t.needs_llm) return "meldinger vi ikke klarte å tolke";
-  if (t.signals?.avvik) return "handler langt unna børskursen";
-  return null;
-}
-function hiddenNote() {
-  const s = state(), since = Date.now() - s.days * 864e5, c = {};
-  trades.forEach(t => {
-    if (t.duplicate_of || new Date(t.published).getTime() < since) return;
-    const r = hideReason(t); if (r) c[r] = (c[r] || 0) + 1;
-  });
-  const order = [...HIDE.map(h => h[1]), "andre", "meldinger vi ikke klarte å tolke", "handler langt unna børskursen"];
-  const parts = order.filter(k => c[k]).map(k => `${k} (${c[k]})`);
-  const total = Object.values(c).reduce((a, b) => a + b, 0);
-  $("hidden-note").innerHTML = total ? `<b>Forkastet ${total} meldinger</b> som ikke er vanlige kjøp eller salg i markedet: ${parts.join(", ")}.` : "";
-}
-
 function filtered() {
   const s = state(), since = Date.now() - s.days * 864e5;
   return trades.filter(t => {
@@ -573,7 +549,6 @@ function cmp(a, b) {
 
 function render() {
   const rows = filtered().sort(cmp);
-  hiddenNote();
   setTimeout(drawDetailCharts, 0);
   $("rows").innerHTML = rows.length ? rows.map(row).join("") : `<tr><td colspan="8" class="empty">Ingen handler matcher filteret.</td></tr>`;
   document.querySelectorAll("th").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortKey));
