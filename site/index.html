@@ -109,16 +109,25 @@
                   padding: 3px 9px; cursor: pointer; }
   .range button:first-child { border-left: 0; }
   .range button.on { background: var(--soft); color: var(--text); font-weight: 600; }
-  dialog.sheet { width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 40px); padding: 0; border: 1px solid var(--line);
-                 border-radius: 12px; background: var(--panel); color: var(--text); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
-  dialog.sheet::backdrop { background: rgba(0,0,0,.35); }
-  .sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 0; }
-  .sheet-head h2 { margin: 0; font-size: 18px; }
-  .sheet-head button:focus:not(:focus-visible) { outline: none; }
-  .sheet-head button { font: inherit; font-size: 20px; line-height: 1; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 4px 6px; }
-  .sheet-body { padding: 4px 20px 20px; line-height: 1.55; }
-  .sheet-body h3 { margin: 18px 0 6px; font-size: 14px; }
-  .sheet-body p { margin: 6px 0; }
+  .panel { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+           padding: 14px 18px 16px; margin-bottom: 14px; line-height: 1.55; max-width: 760px; }
+  .panel.open { display: block; }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .panel-head h2 { margin: 0; font-size: 16px; }
+  .panel h3 { margin: 16px 0 6px; font-size: 14px; }
+  .panel p { margin: 6px 0; }
+  .panel details { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }
+  .panel summary { cursor: pointer; font-weight: 600; }
+  .panel details[open] summary { margin-bottom: 6px; }
+  .panel ul, .panel ol { margin: 4px 0; padding-left: 20px; } .panel li { margin-bottom: 3px; }
+  .sigs { margin-top: 8px; }
+  .sigrow { display: grid; grid-template-columns: 150px 1fr 80px; grid-template-areas: "nm txt eff"; gap: 4px 14px;
+         align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .sigrow .nm { grid-area: nm; } .sigrow p { grid-area: txt; margin: 0; color: var(--muted); }
+  .sigrow .eff { grid-area: eff; font-size: 12px; font-weight: 600; white-space: nowrap; text-align: right; }
+  .sigrow .eff.zero { color: var(--muted); font-weight: 400; }
+  @media (max-width: 560px) { .sigrow { grid-template-columns: 1fr auto; grid-template-areas: "nm eff" "txt txt"; } }
+  .small { font-size: 12px; }
   .scale { display: grid; grid-template-columns: 5fr 2fr 2fr; gap: 3px; margin: 10px 0 2px; }
   .scale div { padding: 6px 8px; border-radius: 6px; background: var(--soft); font-size: 12px; }
   .scale div b { display: block; font-size: 13px; color: var(--text); }
@@ -141,79 +150,85 @@
 <header>
   <h1>Innsidehandel på Oslo Børs</h1>
   <div class="sub">Meldepliktige handler fra Newsweb, filtrert og scoret. <span id="updated"></span>
-    <button class="link" id="help-btn">Hvordan leser jeg tabellen?</button> · <button class="link" data-score-help>Slik virker scoren</button></div>
+    <button class="link" id="help-btn">Hvordan leser jeg tabellen?</button> · <button class="link" data-open="score-panel">Slik virker scoren</button> · <button class="link" data-open="sig-panel">Signalene</button></div>
   <nav class="tabs">
     <button data-tab="trades" class="on">Innsidehandler</button>
     <button data-tab="pf">Innsideporteføljen</button>
   </nav>
 </header>
-<dialog class="sheet" id="score-dlg" aria-labelledby="score-dlg-title">
-  <div class="sheet-head"><h2 id="score-dlg-title" tabindex="-1" autofocus style="outline:none">Slik virker scoren</h2><button aria-label="Lukk" data-close>×</button></div>
-  <div class="sheet-body">
-    <p>Hvert innsidekjøp får en score fra 0 til 8. Jo høyere, desto mer lovende så slike kjøp ut i tre års historikk fra Oslo Børs.</p>
-    <div class="scale">
-      <div><b>5 eller lavere</b>Svakt. Et vanlig kjøp uten noe ekstra, eller med varseltegn.</div>
-      <div class="mid"><b>5,5–6,5</b>Middels.</div>
-      <div class="top"><b>7–8</b>Sterkt. Porteføljen kjøper disse.</div>
-    </div>
-    <p class="muted" style="font-size:12px">Omtrent hvert tiende kjøp får 7 eller mer.</p>
-
-    <h3>Slik regnes den</h3>
-    <p>Alle kjøp på minst 100 000 kr starter på 5. Så legges det til eller trekkes fra:</p>
-    <table class="pts"><tbody>
-      <tr class="start"><td>Kjøp på minst 100 000 kr</td><td class="num">5</td></tr>
-      <tr><td>Daglig leder kjøper</td><td class="num pos">+1,5</td></tr>
-      <tr><td>Annen leder i selskapet kjøper (finansdirektør o.l.)</td><td class="num pos">+1</td></tr>
-      <tr><td>Flere innsidere kjøper innen 30 dager (2 / 3 eller flere)</td><td class="num pos">+0,5 / +1</td></tr>
-      <tr><td>Kjøpet er stort i forhold til omsetningen i aksjen (over 10 % av en vanlig handelsdag)</td><td class="num pos">+0,5</td></tr>
-      <tr><td>Aksjen hadde falt mye før kjøpet</td><td class="num neg">−0,5</td></tr>
-      <tr><td>Rutinekjøp: personen kjøper i samme måned hvert år</td><td class="num neg">−0,5</td></tr>
-      <tr><td>Kjøpt rett etter en rapport som fikk kursen til å falle</td><td class="num neg">−1</td></tr>
-    </tbody></table>
-    <p class="muted" style="font-size:12px">Styremedlemmer og storeiere får ingen rollepoeng. Kjøp under 100 000 kr, opsjoner, aksjeprogram,
-      emisjoner og handler langt fra børskursen får 0. Salg får minus halvparten av det et like stort kjøp ville fått fra rolle og størrelse.
-      Trykk på en rad i tabellen for å se hvordan akkurat det kjøpet fikk sin score.</p>
-
-    <h3>To eksempler</h3>
-    <div class="ex">
-      <div>Daglig leder kjøper for 2 mill. kr i et lite selskap, der det er mer enn 10 % av en vanlig handelsdag.<br>
-        <b>5 + 1,5 + 0,5 = 7</b> <span class="pos">sterkt</span></div>
-      <div>Et styremedlem kjøper for 300 000 kr dagen etter en rapport som sendte kursen ned 8 %.<br>
-        <b>5 − 1 = 4</b> <span class="muted">svakt</span></div>
-    </div>
-
-    <h3>Hvorfor akkurat disse poengene?</h3>
-    <p>De er satt ut fra hvordan aksjene gjorde det mot hovedindeksen 3 og 6 måneder etter rundt 1 000 innsidekjøp
-      (des. 2023 – nov. 2026). Det som holdt seg år etter år:</p>
-    <ul style="margin:4px 0;padding-left:20px">
-      <li>Kjøp fra ledelsen gjorde det bedre enn kjøp fra styret.</li>
-      <li>Kjøp i aksjer som hadde falt, særlig rett etter en svak rapport, gjorde det <i>dårligere</i>. Fallet fortsatte ofte.</li>
-      <li>Hvor mange kroner kjøpet var på, betydde nesten ingenting. Derfor teller størrelsen bare i forhold til hvor mye aksjen omsettes for.</li>
-    </ul>
-    <div class="caveat"><b>Hvor sikkert er dette?</b> Ikke veldig. Forskjellene var små, og et gjennomsnittlig innsidekjøp
-      slo ikke hovedindeksen i perioden. Bruk scoren til å sortere og finne kjøp verdt en nærmere titt, ikke som en kjøpsanbefaling.
-      <a href="https://github.com/Aksel2003/Innsidehandel/blob/main/backtest/RESULTAT.md" target="_blank" rel="noopener">Hele testen</a></div>
-  </div>
-</dialog>
 <main>
 <section id="tab-trades">
   <p class="stats" id="stats"></p>
 
   <div class="help" id="help">
-    Trykk på en rad for å se detaljene, inkludert hvordan akkurat det kjøpet fikk sin score.
-    <h3>Score</h3>
-    <p>Scoren går fra 0 til 8 og rangerer hvor lovende et innsidekjøp ser ut. 7 eller mer er de beste kjøpene.
-      <button class="link" data-score-help>Slik virker scoren</button></p>
-    <h3>Signalene</h3>
-    <dl>
-      <dt>Klynge</dt><dd>Flere ulike innsidere har kjøpt i samme selskap innen 30 dager.</dd>
-      <dt>Mot strømmen</dt><dd>Aksjen hadde falt minst 15 % de siste 3 månedene (eller 10 % siste måned) før kjøpet. I testen fortsatte slike aksjer oftere ned enn opp, så det gir et lite fradrag.</dd>
-      <dt>Beholdning</dt><dd>Hvor mye kjøpet øker innsiderens egen posisjon. Vises for informasjon, men ga ingen forskjell i testen.</dd>
-      <dt>Sjelden / Rutine</dt><dd>Sjelden: personen har ikke kjøpt i selskapet på over et år. Ga ingen forskjell i testen. Rutine: personen har kjøpt i samme måned i minst to av de tre siste årene. Forskning fra USA tyder på at slike kjøp sier lite; for få tilfeller til å teste her.</dd>
-      <dt>Etter rapport</dt><dd>Dager siden siste kvartalsrapport. Kjøp innen 14 dager etter en rapport kursen falt minst 5 % på gjorde det dårligere alle tre årene, og gir fradrag.</dd>
-      <dt>Lite selskap</dt><dd>Under 5 mill. kr i snittlig daglig omsetning. Vises for informasjon; resultatet varierte fra år til år.</dd>
-      <dt>Nær innsiderkurs</dt><dd>Kursen er nå innenfor ±3 % av det innsideren betalte, minst en uke etter kjøpet.</dd>
-    </dl>
+    Hver rad er én innsidehandel. Trykk på en rad for å se detaljene, kursgrafen og hvordan akkurat det kjøpet fikk sin score.
+    Kolonnene kan sorteres ved å trykke på overskriften.
+    <p style="margin:8px 0 0"><button class="link" data-open="score-panel">Slik virker scoren</button> ·
+      <button class="link" data-open="sig-panel">Hva betyr signalene?</button></p>
+  </div>
+
+  <div class="panel" id="score-panel">
+    <div class="panel-head"><h2>Slik virker scoren</h2><button class="link" data-close>Skjul</button></div>
+    <p>Hvert innsidekjøp får en score fra 0 til 8. Jo høyere, desto bedre gjorde slike kjøp det historisk.</p>
+    <div class="scale">
+      <div><b>5 eller lavere</b>Svakt</div>
+      <div class="mid"><b>5,5–6,5</b>Middels</div>
+      <div class="top"><b>7–8</b>Sterkt, porteføljen kjøper</div>
+    </div>
+    <p class="muted small">Omtrent hvert tiende kjøp får 7 eller mer.</p>
+
+    <h3>Slik regnes den</h3>
+    <table class="pts"><tbody>
+      <tr class="start"><td>Alle kjøp på minst 100 000 kr starter på</td><td class="num">5</td></tr>
+      <tr><td>Daglig leder kjøper</td><td class="num pos">+1,5</td></tr>
+      <tr><td>Annen leder kjøper (finansdirektør o.l.)</td><td class="num pos">+1</td></tr>
+      <tr><td>Flere innsidere kjøper innen 30 dager (2 / 3+)</td><td class="num pos">+0,5 / +1</td></tr>
+      <tr><td>Stort kjøp i forhold til omsetningen i aksjen</td><td class="num pos">+0,5</td></tr>
+      <tr><td>Aksjen hadde falt mye før kjøpet</td><td class="num neg">−0,5</td></tr>
+      <tr><td>Rutinekjøp (samme måned hvert år)</td><td class="num neg">−0,5</td></tr>
+      <tr><td>Kjøpt rett etter en rapport kursen falt på</td><td class="num neg">−1</td></tr>
+    </tbody></table>
+    <p class="muted small">Styremedlemmer og storeiere får ingen rollepoeng. Salg får negativ score. Kjøp under 100 000 kr,
+      opsjoner, aksjeprogram, emisjoner og handler langt fra børskursen får 0.
+      <button class="link" data-open="sig-panel">Hva betyr signalene?</button></p>
+
+    <h3>Eksempler</h3>
+    <div class="ex">
+      <div>Daglig leder kjøper for 2 mill. kr i et lite selskap.<br><b>5 + 1,5 + 0,5 = 7</b> <span class="pos">sterkt</span></div>
+      <div>Styremedlem kjøper dagen etter en rapport som sendte kursen ned 8 %.<br><b>5 − 1 = 4</b> <span class="muted">svakt</span></div>
+    </div>
+
+    <details>
+      <summary>Slik testet jeg poengene historisk</summary>
+      <ol>
+        <li><b>Data:</b> alle meldepliktige handler på Newsweb fra desember 2023 til november 2026, tolket på samme måte som i tabellen.
+          Det ga 1 014 innsidekjøp på minst 100 000 kr med kursdata.</li>
+        <li><b>Ingen fasit på forhånd:</b> signalene ble regnet ut med bare det som var kjent den dagen meldingen kom.</li>
+        <li><b>Utfall:</b> hvordan aksjen gjorde det mot hovedindeksen (OSEBX) 3 og 6 måneder etter kjøpet, kjøpt til sluttkurs samme eller neste dag.</li>
+        <li><b>Utvelgelse:</b> poengene ble satt ut fra 2023–2025 og sjekket på 2026. Bare kjennetegn som pekte samme vei flere år fikk poeng.</li>
+      </ol>
+      <p><b>Det som holdt seg:</b> kjøp fra ledelsen gjorde det bedre enn kjøp fra styret. Kjøp i aksjer som hadde falt, særlig rett
+        etter en svak rapport, gjorde det <i>dårligere</i>. Kronebeløpet betydde nesten ingenting, så størrelse måles mot omsetningen.</p>
+      <p><b>Hvor sikkert er det?</b> Ikke veldig. Forskjellene var små, og et gjennomsnittlig innsidekjøp slo ikke indeksen i perioden.
+        Den gamle scoren skilte ikke gode fra dårlige kjøp. Den nye gjør det litt bedre, men bruk den til å sortere, ikke som kjøpsråd.
+        <a href="https://github.com/Aksel2003/Innsidehandel/blob/main/backtest/RESULTAT.md" target="_blank" rel="noopener">Alle tallene</a></p>
+    </details>
+  </div>
+
+  <div class="panel" id="sig-panel">
+    <div class="panel-head"><h2>Signalene</h2><button class="link" data-close>Skjul</button></div>
+    <p>Merkene i Signaler-kolonnen. Til høyre står hva hvert signal gjør med scoren.</p>
+    <div class="sigs">
+      <div class="sigrow"><span class="nm"><span class="b up">Klynge</span></span><span class="eff pos">+0,5 / +1</span><p>Flere ulike innsidere har kjøpt i samme selskap innen 30 dager.</p></div>
+      <div class="sigrow"><span class="nm"><span class="b down">Mot strømmen</span></span><span class="eff neg">−0,5</span><p>Aksjen hadde falt minst 15 % siste 3 måneder (eller 10 % siste måned). Slike aksjer fortsatte oftere ned.</p></div>
+      <div class="sigrow"><span class="nm"><span class="b down">Etter rapport</span></span><span class="eff neg">−1</span><p>Kjøpt innen 14 dager etter en kvartalsrapport. Har kursen falt minst 5 % siden, gir det fradrag.</p></div>
+      <div class="sigrow"><span class="nm"><span class="b down">Rutine</span></span><span class="eff neg">−0,5</span><p>Personen har kjøpt i samme måned minst to av de tre siste årene.</p></div>
+      <div class="sigrow"><span class="nm"><span class="b">Sjelden</span></span><span class="eff zero">bare info</span><p>Personen har ikke kjøpt i selskapet på over et år. Ga ingen forskjell i testen.</p></div>
+      <div class="sigrow"><span class="nm"><span class="b">Lite selskap</span></span><span class="eff zero">bare info</span><p>Under 5 mill. kr i snittlig daglig omsetning. Varierte fra år til år.</p></div>
+      <div class="sigrow"><span class="nm">Beholdning</span><span class="eff zero">bare info</span><p>Hvor mye kjøpet økte innsiderens egen posisjon (egen kolonne). Ga ingen forskjell i testen.</p></div>
+      <div class="sigrow"><span class="nm"><span class="b hot">Nær innsiderkurs</span></span><span class="eff zero">bare info</span><p>Kursen er nå innenfor ±3 % av det innsideren betalte, minst en uke etter kjøpet. En mulighet til å kjøpe på samme nivå.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px"><button class="link" data-open="score-panel">Se hvordan scoren regnes →</button></p>
   </div>
 
   <div class="filters">
@@ -259,9 +274,9 @@
         <th data-k="role">Hvem</th>
         <th data-k="value_nok" class="num">Beløp</th>
         <th data-k="holding_change_pct" title="Hvor mye handelen endret innsiderens egen beholdning">Beholdning</th>
-        <th data-k="nsig">Signaler</th>
+        <th data-k="nsig">Signaler<span class="qi" data-open="sig-panel" title="Hva betyr signalene?">?</span></th>
         <th data-k="since" class="num" title="Kursutvikling fra innsiderens kurs til siste sluttkurs">Siden kjøp</th>
-        <th data-k="score" class="num">Score<span class="qi" id="score-q" title="Slik regnes scoren">?</span></th>
+        <th data-k="score" class="num">Score<span class="qi" data-open="score-panel" title="Slik virker scoren">?</span></th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -469,7 +484,7 @@ function detail(t) {
     s.etter_kjop ? `<span class="${s.etter_kjop.chg >= 0 ? "pos" : "neg"}">${pct(s.etter_kjop.chg)}</span> fra innsiderens kurs` : null,
   ]);
   const parts = t.score_parts || [];
-  if (parts.length) sec.push(`<div><h4>Score <button class="link" data-score-help style="font-size:12px;text-transform:none;letter-spacing:0">Hva betyr dette?</button></h4><table class="parts">${parts.map(([n, v]) =>
+  if (parts.length) sec.push(`<div><h4>Score <button class="link" data-open="score-panel" style="font-size:12px;text-transform:none;letter-spacing:0">Hva betyr dette?</button></h4><table class="parts">${parts.map(([n, v]) =>
       `<tr><td>${esc(n)}</td><td class="num ${v < 0 ? "neg" : ""}">${v > 0 && n !== parts[0][0] ? "+" : ""}${fmt2.format(v)}</td></tr>`).join("")}
       <tr class="sum"><td>Sum</td><td class="num">${fmt2.format(t.score)}</td></tr></table></div>`);
   const day = (t.trade_date && /^\d{4}-\d{2}-\d{2}$/.test(t.trade_date)) ? t.trade_date : t.published.slice(0, 10);
@@ -557,12 +572,17 @@ document.querySelectorAll("th").forEach(th => th.addEventListener("click", () =>
 }));
 document.querySelectorAll(".filters select, .filters input").forEach(el => el.addEventListener("input", render));
 $("help-btn").addEventListener("click", () => $("help").classList.toggle("open"));
-const scoreDlg = $("score-dlg");
-$("score-q").addEventListener("click", e => { e.stopPropagation(); scoreDlg.showModal(); });
+// Forklaringspanelene: ? og lenker åpner, samme ? eller «Skjul» lukker igjen. Bare ett panel åpent om gangen.
+function togglePanel(id) {
+  const el = $(id), opening = !el.classList.contains("open");
+  document.querySelectorAll(".panel.open").forEach(p => p.classList.remove("open"));
+  if (opening) { el.classList.add("open"); el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+}
 document.addEventListener("click", e => {
-  if (e.target.closest("[data-score-help]")) { e.stopPropagation(); scoreDlg.showModal(); }
-});
-scoreDlg.addEventListener("click", e => { if (e.target === scoreDlg || e.target.closest("[data-close]")) scoreDlg.close(); });
+  const open = e.target.closest("[data-open]"), close = e.target.closest(".panel [data-close]");
+  if (open) { e.stopPropagation(); togglePanel(open.dataset.open); }
+  else if (close) close.closest(".panel").classList.remove("open");
+}, true);
 
 function renderPF() {
   const p = PF; if (!p) return;
