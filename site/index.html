@@ -249,13 +249,17 @@ function holding(t) {
 
 let PRICES = null, PF = null;
 
-function lineChart(el, { series, refs = [], marks = [], height = 200, yFmt = v => fmt2.format(v) }) {
+function lineChart(el, opts) {
+  const { series, refs = [], marks = [], height = 200, yFmt = v => fmt2.format(v) } = opts;
   const W = el.clientWidth || 600, H = height, m = { l: 52, r: 74, t: 10, b: 22 };
   const all = series.flatMap(s => s.points);
-  if (all.length < 2) { el.innerHTML = `<p class="muted">For lite data til graf ennå.</p>`; return; }
+  if (series[0].points.length < 2) { el.innerHTML = `<p class="muted">${opts.empty || "For lite data til graf ennå."}</p>`; return; }
   const xs = all.map(p => +new Date(p[0])), ys = all.map(p => p[1]).concat(refs.map(r => r.y));
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
-  let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * 0.08 || y1 * 0.02; y0 -= pad; y1 += pad;
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const minSpan = Math.abs(y1) * 0.02;  // minst 2 % høyde, så små endringer ikke ser dramatiske ut
+  if (y1 - y0 < minSpan) { const mid = (y0 + y1) / 2; y0 = mid - minSpan / 2; y1 = mid + minSpan / 2; }
+  const pad = (y1 - y0) * 0.08; y0 -= pad; y1 += pad;
   const X = d => m.l + (W - m.l - m.r) * ((+new Date(d) - x0) / ((x1 - x0) || 1));
   const Y = v => m.t + (H - m.t - m.b) * (1 - (v - y0) / (y1 - y0));
   const ticks = [0, 1, 2, 3].map(i => y0 + (y1 - y0) * (i + 0.5) / 4);
@@ -273,12 +277,15 @@ function lineChart(el, { series, refs = [], marks = [], height = 200, yFmt = v =
     `<text x="${W - m.r + 6}" y="${Y(r.y) + 4}" font-size="11" fill="var(--text)">${esc(r.label)}</text>`);
   marks.forEach(k => svg += `<line x1="${X(k.x)}" x2="${X(k.x)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)" stroke-width="1"/>` +
     `<text x="${X(k.x) + 4}" y="${m.t + 10}" font-size="11" fill="var(--muted)">${esc(k.label)}</text>`);
+  // Endeetiketter: høyest verdi øverst, og minst 14 px mellom dem så de aldri overlapper
+  const labels = series.filter(se => se.label).map(se => { const l = se.points[se.points.length - 1]; return { se, x: X(l[0]), y: Y(l[1]), v: l[1] }; })
+    .sort((a, b) => b.v - a.v || series.indexOf(a.se) - series.indexOf(b.se));
+  labels.forEach((l, i) => { if (i && l.y < labels[i - 1].y + 14) l.y = labels[i - 1].y + 14; });
   series.forEach(se => {
     const d = se.points.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
     svg += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2" ${se.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
-    const last = se.points[se.points.length - 1];
-    if (se.label) svg += `<text x="${X(last[0]) + 6}" y="${Y(last[1]) + 4}" font-size="11" fill="var(--text)">${esc(se.label)}</text>`;
   });
+  labels.forEach(l => svg += `<text x="${l.x + 6}" y="${l.y + 4}" font-size="11" fill="var(--text)">${esc(l.se.label)}</text>`);
   svg += `<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--text)" stroke-width="1" opacity="0"/>`;
   series.forEach((se, i) => svg += `<circle class="dot${i}" r="4" fill="${se.color}" stroke="var(--panel)" stroke-width="2" opacity="0"/>`);
   svg += `<rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
@@ -455,7 +462,8 @@ function renderPF() {
   lineChart($("pf-chart"), {
     series: [{ name: "Innsideporteføljen", label: "Portefølje", points: eq.map(e => [e[0], e[1]]), color: "var(--accent)" },
              { name: "OSEBX", label: "OSEBX", points: eq.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }],
-    height: 240, yFmt: v => fmt.format(v / 1000) + "k" });
+    height: 240, yFmt: v => fmt1.format(v / 1000) + "k",
+    empty: "Grafen starter når den første børsdagen er over (etter kl. 17 i dag). Porteføljen og OSEBX starter begge på 100 000 kr." });
   const pos = (p.positions || []).slice().sort((a, b) => b.value_now - a.value_now);
   $("pf-pos").innerHTML = pos.length ? `<table class="plain"><thead><tr><th>Selskap</th><th>Kjøpt</th><th class="num">Kjøpskurs</th>
     <th class="num">Kurs nå</th><th class="num">Avkastning</th><th class="num">Verdi</th><th class="num">Andel</th><th>Selges senest</th><th>Signal</th></tr></thead><tbody>` +
