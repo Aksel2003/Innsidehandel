@@ -75,6 +75,11 @@ selskap), til sluttkurs samme dag (før kl. 16) eller neste handelsdag. Salg ett
 eller når en innsider i selskapet selger. 0,1 % kurtasje. Sammenlignes med OSEBX. Tilstand i
 `data/portfolio.json`, kursgrafer fra `data/prices.json`.
 
+## Helsesjekk
+
+`python health.py` sjekker at Newsweb og Yahoo svarer i forventet format, at nye meldinger fortsatt tolkes, og at dataene
+oppdateres. Avslutter med kode 1 ved problemer. Kjøres daglig.
+
 ## Neste steg
 
 * Kursdata etter kjøpet og markering når kursen er tilbake nær innsiderens kurs
