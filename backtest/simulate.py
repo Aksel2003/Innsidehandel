@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Historisk test av Innsideporteføljen: hva hadde skjedd om porteføljen hadde fulgt dagens
-regler (portfolio.py) og dagens score (signals.py) fra desember 2023?
+"""Historisk test av innsidekjøpene, vist på fanen «Historisk test».
 
-Bruker hendelsestabellen fra build.py, så signalene er regnet med bare det som var kjent da
-meldingen kom. Kurser er justert for utbytte, og sammenligningen er OBX Total Return Index.
-Resultatet lagres i data/backtest_portfolio.json og vises på porteføljefanen.
+To strategier, med de samme salgsreglene som Innsideporteføljen (etter 3 måneder, ved 20 %
+fall eller når en innsider i selskapet selger), 0,1 % kurtasje og kurser med utbytte:
 
-Merk: poengene i scoren ble valgt ut fra de samme årene, så resultatet er nok bedre enn
-man kan regne med framover.
+  * alle:  kjøper hvert innsidekjøp på minst 100 000 kr. Ingen utvelgelse, så ingen skjevhet.
+  * score: kjøper bare kjøp med høy score, der scoren for hvert år er satt UTELUKKENDE ut fra
+           tidligere år (walk-forward). For 2025 brukes kjøp fra des. 2023 – sep. 2024, for 2026
+           kjøp fram til sep. 2025 (3-månedersutfallet må være kjent før året starter).
+           Dermed er testårene ukjente da poengene ble satt. Første testår er 2025.
+
+Avkastningen er ren: hver handel er like stor (ingen kontanter), og indeksen følger verdien av
+aksjene som eies fra dag til dag. OBX Total Return regnes over de samme dagene.
+Resultatet lagres i data/backtest_portfolio.json.
 """
 from __future__ import annotations
 
@@ -17,17 +22,33 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import portfolio as P  # noqa: E402
-import signals  # noqa: E402
-from backtest.evaluate import as_trade  # noqa: E402
 
 D = ROOT / "backtest" / "data"
 OUT = ROOT / "data" / "backtest_portfolio.json"
 BENCH = "OBX"
+TOP_SHARE = 0.15      # andel av kjøpene i treningsdataene som regnes som «høy score»
+SHRINK = 0.5          # halverer de anslåtte effektene, siden de er usikre
+
+# Kjennetegnene modellen får velge mellom (samme som ble vurdert for scoren på nettsiden)
+FEATURES = {
+    "Daglig leder": lambda e: e.role == "CEO",
+    "Annen leder": lambda e: e.role == "Leder",
+    "Klynge 2": lambda e: e.cluster == 1,
+    "Klynge 3+": lambda e: e.cluster >= 2,
+    "Stort mot omsetning": lambda e: e.pct_adv >= 0.1,
+    "Mot strømmen": lambda e: (e.r60 <= -0.15) | (e.r20 <= -0.10),
+    "Etter svak rapport": lambda e: (e.days_after_report <= 14) & (e.r_since_report <= -0.05),
+    "Lite selskap": lambda e: e.adv < 5e6,
+    "Sjelden": lambda e: e.rare == 1,
+    "Stor økning i beholdning": lambda e: e.holding.isin(["stor", "første"]),
+    "Over 10 mill. kr": lambda e: e.value_nok > 1e7,
+}
 
 
 class Series:
@@ -40,72 +61,71 @@ class Series:
         return self.a[i] if i >= 0 else None
 
 
-def main() -> None:
-    raw = json.loads((D / "prices.json").read_text())
-    px = {k: Series(v["rows"]) for k, v in raw.items()}
-    bench = px[BENCH]
-    e = pd.read_csv(D / "events.csv")
-    e = e[e.value_nok >= 100_000]
-    buys, sells = [], {}
-    for r in e.itertuples():
-        t = as_trade(r)
-        sc = signals.score(t)[0]
-        if r.side == "BUY" and sc >= P.MIN_SCORE:
-            buys.append({"ticker": r.ticker, "day": r.entry, "score": sc, "role": r.role, "messageId": int(r.messageId)})
-        elif r.side == "SELL" and sc <= -2:
-            sells.setdefault(r.ticker, []).append(r.entry)
-    start = min(b["day"] for b in buys)
+def features(e: pd.DataFrame) -> pd.DataFrame:
+    return pd.DataFrame({k: f(e).fillna(False).astype(float) for k, f in FEATURES.items()}, index=e.index)
+
+
+def walk_forward(buys: pd.DataFrame) -> tuple[pd.Series, list[dict]]:
+    """Velger kjøp for hvert testår med en modell som bare har sett tidligere år."""
+    lo, hi = buys.ex_3m.quantile([0.01, 0.99])
+    y_all = buys.ex_3m.clip(lo, hi)
+    X_all = features(buys)
+    chosen = pd.Series(False, index=buys.index)
+    models = []
+    for year in sorted({p[:4] for p in buys.published if p[:4] >= "2025"}):
+        train = (buys.entry <= f"{int(year) - 1}-09-30") & y_all.notna()
+        test = buys.published.str[:4] == year
+        X, y = X_all[train].values, y_all[train].values
+        X1 = np.column_stack([np.ones(len(X)), X])
+        # Ridge-regresjon: drar effektene mot null, så tilfeldige utslag i små grupper betyr mindre
+        lam = 5.0 * len(X) ** 0.5
+        reg = np.eye(X1.shape[1]) * lam
+        reg[0, 0] = 0
+        beta = np.linalg.solve(X1.T @ X1 + reg, X1.T @ y) * SHRINK
+        pred_train = X1 @ beta
+        cut = np.quantile(pred_train, 1 - TOP_SHARE)
+        pred_test = np.column_stack([np.ones(test.sum()), X_all[test].values]) @ beta
+        chosen[test] = pred_test >= cut - 1e-12
+        models.append({"year": year, "trained_on": int(train.sum()), "chosen": int(chosen[test].sum()),
+                       "of": int(test.sum()),
+                       "weights": {k: round(100 * b, 2) for k, b in zip(FEATURES, beta[1:]) if abs(b) >= 0.0005}})
+    return chosen, models
+
+
+def run(orders: list[dict], sells: dict, px: dict, bench: Series, start: str) -> dict:
+    """Like store kjøp, ingen kontantgrense. Returnerer ren avkastningsindeks og OBX samme dager."""
     days = [d for d in bench.d if d >= start]
-    cash, positions, closed, equity = P.START_CASH, [], [], []
-    b0 = bench.at(days[0])
-    pending = sorted(buys, key=lambda b: (b["day"], -b["score"]))
-    pi = 0
-    pure, pure_b, prev_day, invested_days = 1.0, 1.0, None, 0
+    orders = sorted((o for o in orders if o["day"] >= start), key=lambda o: o["day"])
+    positions, closed, equity = [], [], []
+    idx, bidx, prev, oi = 1.0, 1.0, None, 0
     for day in days:
-        # Ren avkastning: bare aksjene som var eid fra i går til i dag, og OBX de samme dagene
-        if positions and prev_day:
-            v0 = sum(x["shares"] * px[x["ticker"]].at(prev_day) for x in positions)
+        if positions and prev:
+            v0 = sum(x["shares"] * px[x["ticker"]].at(prev) for x in positions)
             v1 = sum(x["shares"] * px[x["ticker"]].at(day) for x in positions)
-            pure *= v1 / v0
-            pure_b *= bench.at(day) / bench.at(prev_day)
-            invested_days += 1
-        prev_day = day
-        # Salg
+            idx *= v1 / v0
+            bidx *= bench.at(day) / bench.at(prev)
+        prev = day
         keep = []
         for pos in positions:
             c = px[pos["ticker"]].at(day)
-            reason = None
-            if any(pos["entry_date"] < s <= day for s in sells.get(pos["ticker"], [])):
-                reason = "innsider solgte"
-            elif c / pos["entry_price"] - 1 <= P.STOP:
-                reason = "stopp-tap"
-            elif (date.fromisoformat(day) - date.fromisoformat(pos["entry_date"])).days >= P.HOLD_DAYS:
-                reason = "3 måneder"
-            if reason:
-                proceeds = pos["shares"] * c * (1 - P.FEE)
-                cash += proceeds
-                closed.append({**pos, "exit_date": day, "return": round(100 * (proceeds / pos["cost"] - 1), 1),
-                               "reason": reason, "bench_return": round(100 * (bench.at(day) / bench.at(pos["entry_date"]) - 1), 1)})
+            sold = any(pos["entry_date"] < s <= day for s in sells.get(pos["ticker"], []))
+            if sold or c / pos["entry_price"] - 1 <= P.STOP or \
+                    (date.fromisoformat(day) - date.fromisoformat(pos["entry_date"])).days >= P.HOLD_DAYS:
+                ret = (1 - P.FEE) * c / pos["entry_price"] / (1 + P.FEE) - 1
+                closed.append({"ticker": pos["ticker"], "entry_date": pos["entry_date"], "exit_date": day,
+                               "return": round(100 * ret, 1),
+                               "bench_return": round(100 * (bench.at(day) / bench.at(pos["entry_date"]) - 1), 1)})
             else:
                 keep.append(pos)
         positions = keep
-        # Kjøp
-        while pi < len(pending) and pending[pi]["day"] <= day:
-            o = pending[pi]; pi += 1
+        while oi < len(orders) and orders[oi]["day"] <= day:
+            o = orders[oi]; oi += 1
             c = px[o["ticker"]].at(day)
-            if c is None:
-                continue
-            value = cash + sum(x["shares"] * px[x["ticker"]].at(day) for x in positions)
-            held = sum(x["shares"] * c for x in positions if x["ticker"] == o["ticker"])
-            amount = min(P.target_weight(o["score"]) * value, P.MAX_PER_COMPANY * value - held, cash / (1 + P.FEE))
-            if amount < P.MIN_TRADE:
-                continue
-            cash -= amount * (1 + P.FEE)
-            positions.append({"ticker": o["ticker"], "score": o["score"], "role": o["role"], "messageId": o["messageId"],
-                              "entry_date": day, "entry_price": c, "shares": amount / c, "cost": amount * (1 + P.FEE)})
-        value = cash + sum(x["shares"] * px[x["ticker"]].at(day) for x in positions)
-        equity.append([day, round(value), round(P.START_CASH * bench.at(day) / b0), round(100 * (1 - cash / value), 1),
-                       round(100_000 * pure), round(100_000 * pure_b)])
+            if c:
+                # Kurtasjen trekkes ved kjøp: litt færre aksjer for samme beløp
+                positions.append({"ticker": o["ticker"], "entry_date": day, "entry_price": c,
+                                  "shares": 1000 / (1 + P.FEE) / c})
+        equity.append([day, round(100_000 * idx), round(100_000 * bidx)])
 
     def stats(col: int) -> dict:
         v = [x[col] for x in equity]
@@ -116,25 +136,42 @@ def main() -> None:
         return {"total": round(100 * (v[-1] / v[0] - 1), 1), "annual": round(100 * ((v[-1] / v[0]) ** (1 / yrs) - 1), 1),
                 "max_drawdown": round(100 * dd, 1)}
 
+    ex = sorted(c["return"] - c["bench_return"] for c in closed)
+    return {"start": equity[0][0], "end": equity[-1][0], "pf": stats(1), "bench": stats(2),
+            "trades": oi, "beat_bench_pct": round(100 * sum(x > 0 for x in ex) / max(1, len(ex))),
+            "median_trade_vs_bench": round(ex[len(ex) // 2], 1) if ex else None,
+            "top": [{"ticker": c["ticker"], "return": c["return"]} for c in sorted(closed, key=lambda c: -c["return"])[:3]],
+            "equity": equity}
+
+
+def main() -> None:
+    raw = json.loads((D / "prices.json").read_text())
+    px = {k: Series(v["rows"]) for k, v in raw.items()}
+    bench = px[BENCH]
+    e = pd.read_csv(D / "events.csv")
+    e = e[e.value_nok >= 100_000]
+    sells = {}
+    for r in e[e.side == "SELL"].itertuples():
+        sells.setdefault(r.ticker, []).append(r.entry)
+    buys = e[e.side == "BUY"].copy()
+    chosen, models = walk_forward(buys)
+    order = lambda df: [{"ticker": r.ticker, "day": r.entry} for r in df.itertuples()]
+    start_all = buys.entry.min()
+    # Første år scoren kan settes uten å ha sett utfallet er 2025; testen starter ved første kjøp det året
+    start_wf = min(buys[chosen].entry)
     out = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "start": equity[0][0], "end": equity[-1][0], "benchmark": "OBX",
-        "portfolio": stats(1), "bench": stats(2), "pure": stats(4), "pure_bench": stats(5),
-        "invested_days_pct": round(100 * invested_days / len(equity)),
-        "trades": len(closed) + len(positions), "closed": len(closed),
-        "winners_pct": round(100 * sum(c["return"] > 0 for c in closed) / max(1, len(closed))),
-        "beat_bench_pct": round(100 * sum(c["return"] > c["bench_return"] for c in closed) / max(1, len(closed))),
-        "avg_trade_pct": round(sum(c["return"] for c in closed) / max(1, len(closed)), 1),
-        "avg_trade_bench_pct": round(sum(c["bench_return"] for c in closed) / max(1, len(closed)), 1),
-        "avg_invested_pct": round(sum(x[3] for x in equity) / len(equity)),
-        "signals": len(buys),
-        "median_trade_vs_bench": round(sorted(c["return"] - c["bench_return"] for c in closed)[len(closed) // 2], 1),
-        "top": [{"ticker": c["ticker"], "date": c["entry_date"], "return": c["return"]}
-                for c in sorted(closed, key=lambda c: -c["return"])[:3]],
-        "equity": [[x[0], x[4], x[5]] for x in equity],  # ren avkastning: innsidekjøpene og OBX samme dager
+        "benchmark": "OBX",
+        "all": run(order(buys), sells, px, bench, start_all),
+        "all_same_period": run(order(buys), sells, px, bench, start_wf),
+        "score": run(order(buys[chosen]), sells, px, bench, start_wf),
+        "models": models,
     }
+    out["all_same_period"].pop("top")
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print({k: v for k, v in out.items() if k != "equity"})
+    for k in ("all", "all_same_period", "score"):
+        print(k, {x: v for x, v in out[k].items() if x != "equity"})
+    print(json.dumps(models, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

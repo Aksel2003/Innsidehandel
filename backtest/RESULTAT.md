@@ -74,3 +74,22 @@ Den nye scoren rangerer litt bedre alle år, men korrelasjonene er små (0,02–
 de 15 kjøpene med score ≥ 7 det dårligere enn resten. Terskelen 7 er beholdt for porteføljen fordi
 den plukker omtrent hvert tiende kjøp, som før. Porteføljestørrelsen er skalert om: 3 % for score 7,
 4,5 % for 7,5 og 6 % for 8.
+
+## Tillegg: test uten å ha sett fasiten (walk-forward)
+
+Poengene over ble valgt på de samme årene de ble testet på. For å fjerne den skjevheten lærer
+`backtest/simulate.py` en enkel ridge-modell for hvert år bare på kjøp fra årene før (2025: kjøp
+des. 2023 – sep. 2024, 2026: kjøp fram til sep. 2025) og kjøper de ca. 15 % beste. Ren avkastning,
+like store handler, samme salgsregler som porteføljen.
+
+| 6. feb. 2025 – 1. des. 2026 | Avkastning |
+|---|---|
+| Høy score (walk-forward, 102 kjøp) | +28,9 % |
+| Alle innsidekjøp (667 kjøp) | +32,2 % |
+| OBX samme dager | +42,4 % |
+
+Alle innsidekjøp des. 2023 – des. 2026 (1 014 kjøp): +75,1 % mot OBX +70,3 %, men det typiske kjøpet
+var 1,5 prosentpoeng svakere enn OBX, og resultatet hviler på noen få store vinnere.
+
+**Konklusjon:** Utenfor utvalget plukket scoren ikke bedre kjøp enn å kjøpe alt, og verken høy score
+eller alle innsidekjøp slo OBX i 2025–2026.

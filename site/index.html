@@ -215,7 +215,8 @@
       <p><b>Det som holdt seg:</b> kjøp fra ledelsen gjorde det bedre enn kjøp fra styret. Kjøp i aksjer som hadde falt, særlig rett
         etter en svak rapport, gjorde det <i>dårligere</i>. Kronebeløpet betydde nesten ingenting, så størrelse måles mot omsetningen.</p>
       <p><b>Hvor sikkert er det?</b> Ikke veldig. Forskjellene var små, og et gjennomsnittlig innsidekjøp slo ikke indeksen i perioden.
-        Scoren skiller bedre fra dårligere kjøp, men bare litt. Bruk den til å sortere, ikke som kjøpsråd.
+        Da scoren ble testet på år den ikke hadde sett, plukket den ikke bedre kjøp enn å kjøpe alle innsidekjøp
+        (se fanen Historisk test). Bruk den til å sortere, ikke som kjøpsråd.
         <a href="https://github.com/Aksel2003/Innsidehandel/blob/main/backtest/RESULTAT.md" target="_blank" rel="noopener">Se alle testresultatene</a></p>
     </details>
   </div>
@@ -290,30 +291,39 @@
 </section>
 
 <section id="tab-bt" hidden>
-  <p class="stats">Hvordan ville det gått å følge innsidekjøpene de siste tre årene? En simulering med de samme reglene og den
-    samme scoren som Innsideporteføljen, sammenlignet med OBX-indeksen.</p>
+  <p class="stats">Hvordan ville det gått å følge innsidekjøpene? To simuleringer, begge med de samme salgsreglene som
+    Innsideporteføljen og sammenlignet med OBX-indeksen.</p>
   <div class="card">
-    <div class="kpis" id="bt-kpis"></div>
-    <div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Innsidekjøpene</span>
+    <h3 style="margin-bottom:2px">Bare kjøp med høy score</h3>
+    <p class="muted" style="margin:0 0 10px">Scoren for hvert år er satt bare ut fra årene før, så testen har ikke sett fasiten.
+      Derfor starter den <span id="bt-s-start"></span>: det trengs ett års data før den første scoren kan settes.</p>
+    <div class="kpis" id="bt-s-kpis"></div>
+    <div class="chart-head"><div class="legend"><span><i style="border-color:var(--accent)"></i>Høy score</span>
+      <span><i style="border-color:var(--buy)"></i>Alle innsidekjøp</span>
       <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OBX</span></div></div>
-    <div id="bt-chart" class="chart"></div>
-    <p class="muted small" style="margin:6px 0 0">Verdien av 100 000 kr, fra <span id="bt-start"></span>. Grafen viser ren avkastning:
-      bare pengene som var investert i innsideaksjene teller, ikke kontanter. OBX regnes over de samme dagene.</p>
+    <div id="bt-s-chart" class="chart"></div>
+    <p id="bt-s-text" style="margin:10px 0 0"></p>
   </div>
   <div class="card">
-    <h3>Hva betyr det?</h3>
-    <p id="bt-text" style="margin:0"></p>
-    <details style="margin-top:12px">
-      <summary style="cursor:pointer;font-weight:600">Slik er testen gjort</summary>
-      <ul style="margin:6px 0;padding-left:20px">
-        <li>Alle innsidekjøp på Oslo Børs fra desember 2023, med score regnet ut fra det som var kjent den dagen meldingen kom.</li>
-        <li>Kjøper ved score 7 eller mer, til sluttkurs samme dag (eller neste dag hvis meldingen kom etter kl. 16).</li>
-        <li>Selger etter 3 måneder, ved 20 % fall eller når en innsider i selskapet selger. Samme regler som Innsideporteføljen.</li>
-        <li>Kursene er inkludert utbytte. 0,1 % kurtasje per handel, ingen skatt.</li>
-      </ul>
-    </details>
-    <p class="muted small" style="margin:10px 0 0">Dette er en simulering i ettertid, ikke handler som faktisk ble gjort. Poengene i scoren
-      ble valgt ut fra de samme årene, så framtiden blir trolig dårligere enn dette. Selskaper som er tatt av børs mangler i kursdataene.</p>
+    <h3 style="margin-bottom:2px">Alle innsidekjøp, siste tre år</h3>
+    <p class="muted" style="margin:0 0 10px">Kjøper hvert innsidekjøp på minst 100 000 kr fra <span id="bt-a-start"></span>, uten noen utvelgelse.</p>
+    <div class="kpis" id="bt-a-kpis"></div>
+    <div class="chart-head"><div class="legend"><span><i style="border-color:var(--buy)"></i>Alle innsidekjøp</span>
+      <span><i style="border-color:var(--muted);border-top-style:dashed"></i>OBX</span></div></div>
+    <div id="bt-a-chart" class="chart"></div>
+    <p id="bt-a-text" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card">
+    <h3>Slik er testen gjort</h3>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>Ren avkastning:</b> hver handel er like stor, og bare pengene som er investert i aksjer teller, ikke kontanter. OBX regnes over de samme dagene. Begge starter på 100 000 kr.</li>
+      <li><b>Kjøp:</b> til sluttkurs samme dag som meldingen (neste dag hvis den kom etter kl. 16). Opsjoner, aksjeprogram, emisjoner og handler langt fra børskursen er tatt bort.</li>
+      <li><b>Salg:</b> etter 3 måneder, ved 20 % fall eller når en innsider i selskapet selger. 0,1 % kurtasje per handel, ingen skatt. Kursene er inkludert utbytte.</li>
+      <li><b>Høy score:</b> hvert år lærer en enkel modell av årene før hvilke kjennetegn som hang sammen med god avkastning (rolle, klynger, kursfall,
+        rapporttidspunkt, størrelse). Den kjøper de rundt 15 % beste kjøpene etter det. Testårene har den aldri sett.</li>
+    </ul>
+    <p class="muted small" style="margin:10px 0 0">Dette er simuleringer i ettertid, ikke handler som faktisk ble gjort. Selskaper som er tatt av børs
+      mangler i kursdataene, noe som trolig gjør resultatene litt for gode.</p>
   </div>
 </section>
 
@@ -664,25 +674,36 @@ function renderPF() {
 
 let BT = null;
 function renderBT() {
-  const b = BT; if (!b || !b.equity?.length || $("tab-bt").hidden) return;
-  $("bt-start").textContent = dato(b.start);
-  const cls = v => v >= 0 ? "pos" : "neg", vs = v => ` <span class="muted" style="font-size:13px;font-weight:400">mot ${pct(v)}</span>`;
-  $("bt-kpis").innerHTML = [
-    ["Innsidekjøpene", `<span class="${cls(b.pure.total)}">${pct(b.pure.total)}</span>`],
-    ["OBX", `<span class="${cls(b.pure_bench.total)}">${pct(b.pure_bench.total)}</span>`],
-    ["Per år", pct(b.pure.annual) + vs(b.pure_bench.annual)],
-    ["Største fall", pct(b.pure.max_drawdown) + vs(b.pure_bench.max_drawdown)],
-    ["Antall kjøp", b.trades],
-  ].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
-  lineChart($("bt-chart"), {
-    series: [{ name: "Innsidekjøpene", label: "Innsidekjøp", points: b.equity.map(e => [e[0], e[1]]), color: "var(--accent)" },
-             { name: "OBX", label: "OBX", points: b.equity.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }],
-    height: 260, yFmt: v => fmt1.format(v / 1000) + "k" });
-  const diff = b.pure.total - b.pure_bench.total;
-  $("bt-text").innerHTML = `Innsidekjøpene endte ${fmt1.format(Math.abs(diff))} prosentpoeng ${diff >= 0 ? "over" : "under"} OBX over tre år.
-    Men resultatet hviler på noen få store vinnere (${b.top.map(t => `${esc(t.ticker)} ${pct(t.return)}`).join(", ")}).
-    Det typiske kjøpet gjorde det litt dårligere enn OBX, og bare ${b.beat_bench_pct} % av kjøpene slo indeksen.
-    Strategien er altså ujevn: noen få treff betyr mye.`;
+  const b = BT; if (!b?.all || $("tab-bt").hidden) return;
+  const cls = v => v >= 0 ? "pos" : "neg", big = v => `<span class="${cls(v)}">${pct(v)}</span>`;
+  const vs = v => ` <span class="muted" style="font-size:13px;font-weight:400">mot ${pct(v)}</span>`;
+  const kpis = rows => rows.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("");
+  const yFmt = v => fmt1.format(v / 1000) + "k";
+  const S = b.score, A = b.all_same_period, ALL = b.all;
+  $("bt-s-start").textContent = dato(S.start);
+  $("bt-s-kpis").innerHTML = kpis([["Høy score", big(S.pf.total)], ["Alle innsidekjøp", big(A.pf.total)], ["OBX", big(S.bench.total)],
+    ["Per år", pct(S.pf.annual) + vs(S.bench.annual)], ["Antall kjøp", S.trades]]);
+  lineChart($("bt-s-chart"), { height: 240, yFmt, series: [
+    { name: "Høy score", label: "Høy score", points: S.equity.map(e => [e[0], e[1]]), color: "var(--accent)" },
+    { name: "Alle innsidekjøp", label: "Alle", points: A.equity.map(e => [e[0], e[1]]), color: "var(--buy)" },
+    { name: "OBX", label: "OBX", points: S.equity.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }] });
+  const better = S.pf.total > A.pf.total;
+  $("bt-s-text").innerHTML = `I årene scoren ikke hadde sett, ga kjøpene med høy score ${pct(S.pf.total)}, mot ${pct(A.pf.total)} for alle
+    innsidekjøp og ${pct(S.bench.total)} for OBX. ${better ? "Scoren plukket litt bedre enn å kjøpe alt" :
+    "Scoren klarte altså ikke å plukke ut bedre kjøp enn å kjøpe alt"}, og ${S.beat_bench_pct} % av kjøpene slo OBX.
+    Så langt er det ikke bevis for at scoren gir meravkastning.`;
+  $("bt-a-start").textContent = dato(ALL.start);
+  $("bt-a-kpis").innerHTML = kpis([["Alle innsidekjøp", big(ALL.pf.total)], ["OBX", big(ALL.bench.total)],
+    ["Per år", pct(ALL.pf.annual) + vs(ALL.bench.annual)], ["Største fall", pct(ALL.pf.max_drawdown) + vs(ALL.bench.max_drawdown)],
+    ["Antall kjøp", fmt.format(ALL.trades)]]);
+  lineChart($("bt-a-chart"), { height: 240, yFmt, series: [
+    { name: "Alle innsidekjøp", label: "Alle", points: ALL.equity.map(e => [e[0], e[1]]), color: "var(--buy)" },
+    { name: "OBX", label: "OBX", points: ALL.equity.map(e => [e[0], e[2]]), color: "var(--muted)", dash: true }] });
+  const d = ALL.pf.total - ALL.bench.total;
+  $("bt-a-text").innerHTML = `Over tre år endte alle innsidekjøp ${fmt1.format(Math.abs(d))} prosentpoeng ${d >= 0 ? "over" : "under"} OBX.
+    Men resultatet hviler på noen få store vinnere (${ALL.top.map(t => `${esc(t.ticker)} ${pct(t.return)}`).join(", ")}).
+    Det typiske kjøpet gjorde det ${fmt1.format(Math.abs(ALL.median_trade_vs_bench))} prosentpoeng ${ALL.median_trade_vs_bench < 0 ? "dårligere" : "bedre"} enn OBX,
+    og ${ALL.beat_bench_pct} % av kjøpene slo indeksen. Siden 2025 har det gått dårligere enn OBX, som vist over.`;
 }
 
 function showTab(name) {
