@@ -6,59 +6,99 @@
 <title>Innsidehandel – Oslo Børs</title>
 <style>
   :root {
-    --bg: #f7f7f5; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #e4e4df;
+    --bg: #f7f7f5; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #e4e4df; --soft: #f1f1ed;
     --buy: #1a7f4b; --buy-bg: #e3f4ea; --sell: #b3402f; --sell-bg: #fbe9e6; --accent: #2d5bd7;
+    --warn: #8a5a00; --warn-bg: #fbf0d9;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #151514; --panel: #1e1e1c; --text: #ecece8; --muted: #9a9a93; --line: #31312e;
-            --buy: #5fd394; --buy-bg: #17321f; --sell: #f08a78; --sell-bg: #3a1d18; --accent: #7fa2ff; }
+    :root { --bg: #151514; --panel: #1e1e1c; --text: #ecece8; --muted: #9a9a93; --line: #31312e; --soft: #262624;
+            --buy: #5fd394; --buy-bg: #17321f; --sell: #f08a78; --sell-bg: #3a1d18; --accent: #7fa2ff;
+            --warn: #f0c060; --warn-bg: #3a2e14; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
-  header { padding: 24px 24px 8px; max-width: 1300px; margin: 0 auto; }
+  header, main { max-width: 1340px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  header { padding-top: 24px; }
   h1 { margin: 0 0 4px; font-size: 22px; }
-  .sub { color: var(--muted); }
-  main { max-width: 1300px; margin: 0 auto; padding: 8px 24px 40px; }
+  .muted, .sub { color: var(--muted); }
   .stats { margin: 6px 0 14px; color: var(--muted); }
-  .muted { color: var(--muted); }
-  .BUY-txt { color: var(--buy); font-weight: 600; } .SELL-txt { color: var(--sell); font-weight: 600; }
-  .tag { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 4px; }
-  .tag.BUY { color: var(--buy); background: var(--buy-bg); } .tag.SELL { color: var(--sell); background: var(--sell-bg); }
-  .chg { display: inline-block; min-width: 54px; font-variant-numeric: tabular-nums; font-weight: 600; }
-  .chg.BUY { color: var(--buy); } .chg.SELL { color: var(--sell); }
-  .track { display: inline-block; width: 60px; height: 6px; background: var(--line); border-radius: 3px; vertical-align: middle; }
-  .fill { display: block; height: 6px; border-radius: 3px; } .fill.BUY { background: var(--buy); } .fill.SELL { background: var(--sell); }
-  .note a { color: inherit; text-decoration: none; } .note a:hover { color: var(--accent); text-decoration: underline; }
+  button.link { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+
   .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--panel);
              border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
   .filters label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
   select, input[type=search], input[type=number] { font: inherit; color: var(--text); background: var(--bg);
              border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
-  input[type=search] { width: 200px; }
-  input[type=number] { width: 110px; }
+  input[type=search] { width: 190px; } input[type=number] { width: 105px; }
+
+  .help { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          padding: 14px 18px; margin-bottom: 14px; line-height: 1.55; }
+  .help.open { display: block; }
+  .help dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 8px 0 0; }
+  .help dt { font-weight: 600; } .help dd { margin: 0; color: var(--muted); }
+
   .tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-  th { position: sticky; top: 0; background: var(--panel); font-weight: 600; cursor: pointer; user-select: none; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; vertical-align: top; }
+  th { background: var(--panel); font-weight: 600; cursor: pointer; user-select: none; color: var(--muted);
+       font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
   th.sorted { color: var(--text); }
   th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr:last-child td { border-bottom: 0; }
+  tbody tr.trade { cursor: pointer; }
+  tbody tr.trade:hover td { background: var(--soft); }
   tr.dim td { opacity: .55; }
-  td.title { white-space: normal; min-width: 260px; max-width: 420px; }
-  .score { font-weight: 700; }
-  .score.pos { color: var(--buy); } .score.neg { color: var(--sell); }
+  td.title { white-space: normal; min-width: 230px; max-width: 360px; }
   .note { color: var(--muted); font-size: 12px; white-space: normal; }
-  footer { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.6; }
+  .note a { color: inherit; text-decoration: none; } .note a:hover { color: var(--accent); text-decoration: underline; }
+  .BUY-txt { color: var(--buy); font-weight: 600; } .SELL-txt { color: var(--sell); font-weight: 600; }
+  .pos { color: var(--buy); } .neg { color: var(--sell); }
+  .score { font-weight: 700; }
+
+  .chg { display: inline-block; min-width: 50px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .track { display: inline-block; width: 50px; height: 6px; background: var(--line); border-radius: 3px; vertical-align: middle; }
+  .fill { display: block; height: 6px; border-radius: 3px; } .fill.BUY { background: var(--buy); } .fill.SELL { background: var(--sell); }
+
+  td.sig { white-space: normal; min-width: 180px; max-width: 280px; }
+  .b { display: inline-block; font-size: 12px; padding: 1px 7px; margin: 0 4px 3px 0; border-radius: 4px;
+       background: var(--soft); color: var(--text); border: 1px solid var(--line); }
+  .b.up { background: var(--buy-bg); color: var(--buy); border-color: transparent; font-weight: 600; }
+  .b.down { color: var(--muted); }
+  .b.hot { background: var(--warn-bg); color: var(--warn); border-color: transparent; font-weight: 600; }
+
+  tr.detail td { background: var(--soft); white-space: normal; padding: 14px 18px 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 28px; }
+  .grid h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  .grid p { margin: 0 0 3px; }
+  .parts { border-collapse: collapse; width: auto; }
+  tr.detail .parts td { border: 0; padding: 1px 14px 1px 0; background: none; white-space: nowrap; }
+  .parts tr.sum td { border-top: 1px solid var(--line); font-weight: 700; padding-top: 3px; }
+
+  footer { color: var(--muted); font-size: 12px; margin: 18px 0 40px; line-height: 1.6; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
 </style>
 </head>
 <body>
 <header>
   <h1>Innsidehandel på Oslo Børs</h1>
-  <div class="sub">Meldepliktige handler fra Newsweb, filtrert og scoret. <span id="updated"></span></div>
+  <div class="sub">Meldepliktige handler fra Newsweb, filtrert og scoret. <span id="updated"></span>
+    <button class="link" id="help-btn">Hvordan leser jeg tabellen?</button></div>
 </header>
 <main>
   <p class="stats" id="stats"></p>
+
+  <div class="help" id="help">
+    Trykk på en rad for å se detaljene. Scoren er rolle og beløp pluss tillegg for signalene under. Kjøp under
+    minstebeløpet og forkastede meldinger får 0.
+    <dl>
+      <dt>Klynge</dt><dd>Flere ulike innsidere har kjøpt i samme selskap innen 30 dager. Et av de sterkeste signalene.</dd>
+      <dt>Mot strømmen</dt><dd>Aksjen hadde falt minst 15 % de siste 3 månedene (eller 10 % siste måned) før kjøpet.</dd>
+      <dt>Beholdning</dt><dd>Hvor mye kjøpet øker innsiderens egen posisjon. Et kjøp som dobler beholdningen betyr mer enn et som øker den med 1 %.</dd>
+      <dt>Sjelden / Rutine</dt><dd>Sjelden: personen har ikke kjøpt i selskapet på over et år (opportunistisk). Rutine: personen har kjøpt i samme måned i minst to av de tre siste årene, og slike kjøp sier lite.</dd>
+      <dt>Etter rapport</dt><dd>Dager siden siste kvartalsrapport. Ekstra poeng hvis kursen har falt siden rapporten.</dd>
+      <dt>Lite selskap</dt><dd>Under 5 mill. kr i snittlig daglig omsetning. Innsidekjøp i små selskaper har historisk vært mer informative.</dd>
+      <dt>Nær innsiderkurs</dt><dd>Kursen er nå innenfor ±3 % av det innsideren betalte, minst en uke etter kjøpet.</dd>
+    </dl>
+  </div>
 
   <div class="filters">
     <label>Vis
@@ -66,6 +106,15 @@
         <option value="BUY">Kjøp</option>
         <option value="SELL">Salg</option>
         <option value="ALL">Kjøp og salg</option>
+      </select>
+    </label>
+    <label>Signal
+      <select id="f-sig">
+        <option value="">Alle</option>
+        <option value="klynge">Klynge</option>
+        <option value="mot">Mot strømmen</option>
+        <option value="sjelden">Sjeldent kjøp</option>
+        <option value="near">Nær innsiderkurs</option>
       </select>
     </label>
     <label>Rolle
@@ -82,8 +131,8 @@
         <option value="90">90 dager</option><option value="100000">Alt</option>
       </select>
     </label>
-    <label><input type="search" id="f-q" placeholder="Søk selskap eller ticker"></label>
-    <label><input type="checkbox" id="f-all"> Vis også forkastede og uklare</label>
+    <label><input type="search" id="f-q" placeholder="Søk selskap eller person"></label>
+    <label><input type="checkbox" id="f-all"> Vis forkastede og uklare</label>
   </div>
 
   <div class="tablewrap">
@@ -93,117 +142,183 @@
         <th data-k="ticker">Selskap</th>
         <th data-k="role">Hvem</th>
         <th data-k="value_nok" class="num">Beløp</th>
-        <th data-k="holding_change_pct" title="Hvor mye handelen endret innsiderens beholdning">Endring i beholdning</th>
-        <th data-k="score" class="num" title="Rollevekt × størrelse. Salg teller negativt.">Score</th>
+        <th data-k="holding_change_pct" title="Hvor mye handelen endret innsiderens egen beholdning">Beholdning</th>
+        <th data-k="nsig">Signaler</th>
+        <th data-k="since" class="num" title="Kursutvikling fra innsiderens kurs til siste sluttkurs">Siden kjøp</th>
+        <th data-k="score" class="num">Score</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
 
   <footer>
-    Score = rollevekt × (1 + log10(beløp / 100 000)). Vekter: daglig leder 3, andre ledere 2, styreleder 1,75,
-    styremedlem 1,5, storeier/annen 1. Salg teller −0,5 × score. Forkastet: opsjoner, RSU, aksjeprogram, bonus,
-    tildelinger, emisjoner, aksjelån, obligasjoner og bud. Beløp i utenlandsk valuta er omregnet med faste kurser.
-    Tolkingen er automatisk (regex, ev. LLM) og kan ta feil – sjekk alltid meldingen før du handler.
+    Data: Newsweb (Oslo Børs) og kurser fra Yahoo Finance. Forkastet: opsjoner, RSU, aksjeprogram, bonus, tildelinger,
+    emisjoner, aksjelån, obligasjoner og bud. Utenlandsk valuta er omregnet med faste kurser. Tolkingen er automatisk
+    og kan ta feil, så sjekk alltid meldingen før du handler. Ikke investeringsråd.
   </footer>
 </main>
 
 <script>
 const fmt = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
+const fmt1 = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
 const fmt2 = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const $ = id => document.getElementById(id);
-let trades = [], sortKey = "score", sortDir = -1;
-
-const state = () => ({
-  side: $("f-side").value, role: $("f-role").value, min: +$("f-min").value || 0,
-  days: +$("f-days").value, q: $("f-q").value.trim().toLowerCase(), all: $("f-all").checked,
-});
-
-function filtered() {
-  const s = state();
-  const since = Date.now() - s.days * 864e5;
-  return trades.filter(t => {
-    if (t.duplicate_of) return false;
-    if (new Date(t.published).getTime() < since) return false;
-    if (s.q && !(`${t.ticker} ${t.issuer} ${t.title}`.toLowerCase().includes(s.q))) return false;
-    if (s.all) return true;
-    if (!t.score) return false;
-    if (s.side !== "ALL" && t.side !== s.side) return false;
-    if (s.role && t.role !== s.role) return false;
-    if ((t.value_nok || 0) < s.min) return false;
-    return true;
-  });
-}
-
-function cmp(a, b) {
-  const val = t => sortKey === "holding_change_pct" && t.holding_after != null && t.holding_change_pct == null
-    ? (t.side === "BUY" ? Infinity : null) : t[sortKey];
-  let x = val(a), y = val(b);
-  if (sortKey === "score") { x = Math.abs(x || 0); y = Math.abs(y || 0); }
-  if (x == null) return 1; if (y == null) return -1;
-  return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
-}
-
-function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
-
 const ROLE = { CEO: "Daglig leder", Leder: "Annen leder", "Ansattrepr.": "Ansattrepresentant", "Storeier/annen": "Storeier / annen" };
+let trades = [], sortKey = "score", sortDir = -1, open = new Set();
+
 const kr = v => v >= 1e9 ? fmt2.format(v / 1e9) + " mrd." : v >= 1e6 ? fmt2.format(v / 1e6).replace(/,00$/, "") + " mill." : fmt.format(v);
+const pct = (v, plus = true) => (v > 0 && plus ? "+" : v < 0 ? "−" : "") + fmt1.format(Math.abs(v)) + " %";
+const dato = d => new Date(d).toLocaleDateString("nb-NO", { day: "numeric", month: "short", year: "numeric" });
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function badges(t) {
+  const s = t.signals || {}, out = [];
+  const b = (cls, text, tip) => out.push(`<span class="b ${cls}" title="${esc(tip)}">${text}</span>`);
+  if (s.klynge) b("up", `Klynge · ${s.klynge.n}`, `${s.klynge.n} ulike innsidere har kjøpt innen 30 dager: ${s.klynge.names.join(", ")}`);
+  if (s.mot_strommen?.mot) {
+    const m = s.mot_strommen, long = m.r60 <= -15;
+    b("up", `Mot strømmen ${pct(long ? m.r60 : m.r20)}`, `Aksjen falt ${pct(long ? m.r60 : m.r20, false)} ${long ? "de siste 3 månedene" : "den siste måneden"} før kjøpet`);
+  }
+  if (s.avvik) b("", "Utenfor markedet", `Innsiderens kurs avviker ${pct(s.avvik.pct)} fra børskursen (${fmt2.format(s.avvik.market)}). Trolig internt salg eller avtalt pris, så kjøpet scores ikke.`);
+  if (s.rutine?.kind === "sjelden") b("up", "Sjelden", s.rutine.last_person ? `Personens forrige kjøp: ${dato(s.rutine.last_person)}` : "Ingen tidligere kjøp fra personen i selskapet de siste 3 årene");
+  if (s.rutine?.kind === "rutine") b("down", "Rutine", `Kjøpte også i samme måned i ${s.rutine.years_same_month.join(" og ")}`);
+  if (s.tidspunkt && s.tidspunkt.days_after <= 14) b("", `Etter rapport · ${s.tidspunkt.days_after} d`,
+      `Kjøpt ${s.tidspunkt.days_after} dager etter rapporten ${dato(s.tidspunkt.report)}` + (s.tidspunkt.r_since_report != null ? `, kurs ${pct(s.tidspunkt.r_since_report)} siden` : ""));
+  if (s.storrelse?.cat === "liten") b("", "Lite selskap", `Snittlig daglig omsetning ${kr(s.storrelse.adv_nok)} kr`);
+  if (s.etter_kjop?.near) b("hot", "Nær innsiderkurs", `Kurs nå ${fmt2.format(s.etter_kjop.price_now)}, innsider betalte ${fmt2.format(t.price)}`);
+  return out.join("");
+}
 
 function holding(t) {
   const h = t.holding_after, p = t.holding_change_pct;
   if (h == null || !t.shares) return `<span class="muted">–</span>`;
-  if (t.side === "BUY" && p == null) return `<span class="tag BUY">Første kjøp</span>`;
-  if (t.side === "SELL" && h === 0) return `<span class="tag SELL">Solgte alt</span>`;
-  const w = Math.min(100, p) * 0.6;
-  return `<span class="chg ${t.side}">${t.side === "BUY" ? "+" : "−"}${fmt.format(p)} %</span>` +
-         `<span class="track"><span class="fill ${t.side}" style="width:${w}px"></span></span>`;
+  if (t.side === "BUY" && p == null) return `<span class="b up">Første kjøp</span>`;
+  if (t.side === "SELL" && h === 0) return `<span class="b">Solgte alt</span>`;
+  return `<span class="chg ${t.side === "BUY" ? "pos" : "neg"}">${t.side === "BUY" ? "+" : "−"}${fmt.format(p)} %</span>` +
+         `<span class="track"><span class="fill ${t.side}" style="width:${Math.min(100, p) / 2}px"></span></span>`;
+}
+
+function detail(t) {
+  const s = t.signals || {}, sec = [];
+  const add = (h, lines) => lines.filter(Boolean).length && sec.push(`<div><h4>${h}</h4>${lines.filter(Boolean).map(l => `<p>${l}</p>`).join("")}</div>`);
+  add("Innsider", [
+    `<b>${esc(t.name || "Ukjent navn")}</b>`,
+    esc(t.position_text || ROLE[t.role] || t.role),
+    t.holding_after != null ? `Beholdning etter handelen: ${fmt.format(t.holding_after)} aksjer` : null,
+    s.rutine ? `Kjøp fra personen siste 3 år: ${s.rutine.person_buys_3y}` + (s.rutine.last_person ? ` (sist ${dato(s.rutine.last_person)})` : "") : null,
+  ]);
+  add("Størrelse", [
+    t.shares && t.price ? `${fmt.format(t.shares)} aksjer à ${fmt2.format(t.price)} ${t.currency !== "NOK" ? t.currency : "kr"}` : null,
+    t.value_nok ? `Totalt ${kr(t.value_nok)} kr` : null,
+    s.egen_okonomi && !s.egen_okonomi.first ? `Øker beholdningen med ${fmt1.format(s.egen_okonomi.pct)} %` : null,
+    s.egen_okonomi?.first ? "Første aksjer i selskapet" : null,
+    s.storrelse ? `${fmt1.format(s.storrelse.pct_of_adv)} % av en snittlig handelsdag (${kr(s.storrelse.adv_nok)} kr)` : null,
+  ]);
+  add("Kursen før kjøpet", [
+    s.mot_strommen ? `Siste måned: ${pct(s.mot_strommen.r20)}` : null,
+    s.mot_strommen ? `Siste 3 måneder: ${pct(s.mot_strommen.r60)}` : null,
+    s.mot_strommen ? `${pct(s.mot_strommen.fra_topp)} fra 52-ukers topp, ${pct(s.mot_strommen.fra_bunn)} over bunn` : null,
+  ]);
+  add("Tidspunkt", [
+    s.tidspunkt ? `${s.tidspunkt.days_after} dager etter rapporten ${dato(s.tidspunkt.report)}` : null,
+    s.tidspunkt?.r_since_report != null ? `Kurs siden rapporten: ${pct(s.tidspunkt.r_since_report)}` : null,
+    s.klynge ? `Andre som har kjøpt innen 30 dager: ${esc(s.klynge.names.join(", "))}` : null,
+  ]);
+  add("Etter kjøpet", [
+    s.etter_kjop ? `Kurs nå ${fmt2.format(s.etter_kjop.price_now)} (${dato(s.etter_kjop.date)})` : null,
+    s.etter_kjop ? `<span class="${s.etter_kjop.chg >= 0 ? "pos" : "neg"}">${pct(s.etter_kjop.chg)}</span> fra innsiderens kurs` : null,
+  ]);
+  const parts = t.score_parts || [];
+  if (parts.length) sec.push(`<div><h4>Score</h4><table class="parts">${parts.map(([n, v]) =>
+      `<tr><td>${esc(n)}</td><td class="num ${v < 0 ? "neg" : ""}">${v > 0 && n !== parts[0][0] ? "+" : ""}${fmt2.format(v)}</td></tr>`).join("")}
+      <tr class="sum"><td>Sum</td><td class="num">${fmt2.format(t.score)}</td></tr></table></div>`);
+  return `<tr class="detail"><td colspan="8"><div class="grid">${sec.join("")}</div></td></tr>`;
 }
 
 function row(t) {
-  const note = t.excluded?.length ? `Forkastet: ${t.excluded.join(", ")}` :
-               t.needs_llm ? `Uklar: ${(t.unclear || []).join(", ")}` : "";
-  const sc = t.score || 0;
+  const note = t.excluded?.length ? `Forkastet: ${t.excluded.join(", ")}` : t.needs_llm ? `Uklar: ${(t.unclear || []).join(", ")}` : "";
+  const sc = t.score || 0, ek = t.signals?.etter_kjop;
   const url = t.url || "https://newsweb.oslobors.no/message/" + t.messageId;
-  const detail = t.shares && t.price ? `${fmt.format(t.shares)} aksjer à ${fmt2.format(t.price)}${t.currency !== "NOK" ? " " + t.currency : ""}` : "";
-  return `<tr class="${sc ? "" : "dim"}">
+  return `<tr class="trade ${sc ? "" : "dim"}" data-id="${t.messageId}">
     <td>${new Date(t.published).toLocaleDateString("nb-NO", { day: "numeric", month: "short" })}</td>
     <td class="title"><b>${esc(t.ticker)}</b> <span class="muted">${esc(t.issuer)}</span>
       <div class="note"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t.title)}</a>${note ? " · " + esc(note) : ""}</div></td>
-    <td>${esc(ROLE[t.role] || t.role)}</td>
-    <td class="num">${t.side ? `<span class="${t.side}-txt">${t.side === "BUY" ? "Kjøp" : "Salg"} ${t.value_nok ? kr(t.value_nok) : ""}</span>` : "–"}
-      ${detail ? `<div class="note">${detail}</div>` : ""}</td>
+    <td>${esc(ROLE[t.role] || t.role)}${t.name ? `<div class="note">${esc(t.name)}</div>` : ""}</td>
+    <td class="num">${t.side ? `<span class="${t.side}-txt">${t.side === "BUY" ? "Kjøp" : "Salg"} ${t.value_nok ? kr(t.value_nok) : ""}</span>` : "–"}</td>
     <td>${holding(t)}</td>
+    <td class="sig">${badges(t)}</td>
+    <td class="num">${ek ? `<span class="${ek.chg >= 0 ? "pos" : "neg"}">${pct(ek.chg)}</span>` : `<span class="muted">–</span>`}</td>
     <td class="num"><span class="score ${sc > 0 ? "pos" : sc < 0 ? "neg" : ""}">${sc ? fmt2.format(sc) : "–"}</span></td>
-  </tr>`;
+  </tr>` + (open.has(t.messageId) ? detail(t) : "");
+}
+
+const state = () => ({
+  side: $("f-side").value, sig: $("f-sig").value, role: $("f-role").value, min: +$("f-min").value || 0,
+  days: +$("f-days").value, q: $("f-q").value.trim().toLowerCase(), all: $("f-all").checked,
+});
+
+function hasSig(t, k) {
+  const s = t.signals || {};
+  return k === "klynge" ? !!s.klynge : k === "mot" ? !!s.mot_strommen?.mot : k === "sjelden" ? s.rutine?.kind === "sjelden" : k === "near" ? !!s.etter_kjop?.near : true;
+}
+
+function filtered() {
+  const s = state(), since = Date.now() - s.days * 864e5;
+  return trades.filter(t => {
+    if (t.duplicate_of || new Date(t.published).getTime() < since) return false;
+    if (s.q && !`${t.ticker} ${t.issuer} ${t.title} ${t.name || ""}`.toLowerCase().includes(s.q)) return false;
+    if (s.all) return true;
+    if (!t.score) return false;
+    if (s.side !== "ALL" && t.side !== s.side) return false;
+    if (s.role && t.role !== s.role) return false;
+    if (s.sig && !hasSig(t, s.sig)) return false;
+    return (t.value_nok || 0) >= s.min;
+  });
+}
+
+function val(t) {
+  if (sortKey === "score") return Math.abs(t.score || 0);
+  if (sortKey === "nsig") return (t.score_parts || []).length;
+  if (sortKey === "since") return t.signals?.etter_kjop?.chg ?? null;
+  if (sortKey === "holding_change_pct" && t.holding_after != null && t.holding_change_pct == null) return t.side === "BUY" ? Infinity : null;
+  return t[sortKey];
+}
+function cmp(a, b) {
+  const x = val(a), y = val(b);
+  if (x == null) return 1; if (y == null) return -1;
+  return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
 }
 
 function render() {
   const rows = filtered().sort(cmp);
-  $("rows").innerHTML = rows.length ? rows.map(row).join("") :
-    `<tr><td colspan="6" class="empty">Ingen handler matcher filteret.</td></tr>`;
-
+  $("rows").innerHTML = rows.length ? rows.map(row).join("") : `<tr><td colspan="8" class="empty">Ingen handler matcher filteret.</td></tr>`;
   document.querySelectorAll("th").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortKey));
   const p = state(), since = Date.now() - p.days * 864e5;
-  const inPeriod = trades.filter(t => !t.duplicate_of && new Date(t.published).getTime() >= since);
-  const buys = inPeriod.filter(t => t.score > 0), sells = inPeriod.filter(t => t.score < 0);
-  const sum = a => a.reduce((s, t) => s + (t.value_nok || 0), 0);
-  $("stats").textContent = `Siste ${p.days >= 100000 ? "periode" : p.days + " dager"}: ${buys.length} innsidekjøp for ${kr(sum(buys))} kr ` +
-    `(${buys.filter(t => t.role === "CEO").length} fra daglig leder), ${sells.length} salg, ` +
-    `${inPeriod.filter(t => t.excluded?.length).length} forkastet som opsjoner, program eller emisjon.`;
+  const inP = trades.filter(t => !t.duplicate_of && new Date(t.published).getTime() >= since);
+  const buys = inP.filter(t => t.score > 0);
+  const n = k => buys.filter(t => hasSig(t, k)).length;
+  $("stats").textContent = `Siste ${p.days >= 100000 ? "periode" : p.days + " dager"}: ${buys.length} innsidekjøp for ${kr(buys.reduce((s, t) => s + t.value_nok, 0))} kr. ` +
+    `${n("klynge")} i klynger, ${n("mot")} mot strømmen, ${n("sjelden")} sjeldne, ${n("near")} er nå nær innsiderens kurs.`;
 }
 
+$("rows").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const tr = e.target.closest("tr.trade"); if (!tr) return;
+  const id = +tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render();
+});
 document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
   const k = th.dataset.k;
-  sortDir = k === sortKey ? -sortDir : (["score", "published", "value_nok", "holding_change_pct"].includes(k) ? -1 : 1);
+  sortDir = k === sortKey ? -sortDir : (["score", "published", "value_nok", "holding_change_pct", "nsig", "since"].includes(k) ? -1 : 1);
   sortKey = k; render();
 }));
 document.querySelectorAll(".filters select, .filters input").forEach(el => el.addEventListener("input", render));
+$("help-btn").addEventListener("click", () => $("help").classList.toggle("open"));
 
 fetch("trades.json", { cache: "no-store" }).then(r => r.json()).then(d => {
   trades = d.trades;
   $("updated").textContent = "Sist oppdatert " + new Date(d.updated).toLocaleString("nb-NO", { dateStyle: "short", timeStyle: "short" }) + ".";
   render();
-}).catch(e => { $("rows").innerHTML = `<tr><td colspan="6" class="empty">Klarte ikke å laste data (${esc(e.message)}).</td></tr>`; });
+}).catch(e => { $("rows").innerHTML = `<tr><td colspan="8" class="empty">Klarte ikke å laste data (${esc(e.message)}).</td></tr>`; });
 </script>
 </body>
 </html>

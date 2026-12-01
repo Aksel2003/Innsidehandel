@@ -1,8 +1,10 @@
 {
- "updated": "2026-12-01T10:50:09+00:00",
+ "updated": "2026-12-01T11:15:26+00:00",
  "trades": [
   {
    "messageId": 687882,
+   "name": "Simon Mackenzie Smith",
+   "name_key": "simon smith",
    "published": "2026-12-01T10:32:04.861Z",
    "issuer": "TORM plc",
    "ticker": "TORM",
@@ -28,10 +30,37 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687882",
    "duplicate_of": null,
-   "score": 3.52
+   "signals": {
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-04-07",
+     "company_buys_3y": 1,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-02-26",
+     "days_after": 278,
+     "r_since_report": null
+    }
+   },
+   "score": 4.52,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.52
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687880,
+   "name": "Aina Eltervåg",
+   "name_key": "aina eltervåg",
    "published": "2026-12-01T10:23:34.265Z",
    "issuer": "Vår Energi ASA",
    "ticker": "VAR",
@@ -57,10 +86,57 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687880",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Trond Myklebust"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -25.5,
+     "r60": -12.1,
+     "fra_bunn": 40.5,
+     "fra_topp": -25.5,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 7.1,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-09-03",
+     "last_company": "2026-11-25",
+     "company_buys_3y": 44,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-10-21",
+     "days_after": 37,
+     "r_since_report": -21.7
+    },
+    "storrelse": {
+     "adv_nok": 285512288,
+     "cat": "stor",
+     "pct_of_adv": 0.0
+    },
+    "etter_kjop": {
+     "price_now": 44.39,
+     "date": "2026-12-01",
+     "chg": 0.2,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687879,
+   "name": "Krister A. Pedersen",
+   "name_key": "krister pedersen",
    "published": "2026-12-01T10:22:31.244Z",
    "issuer": "Bohus ASA",
    "ticker": "BOHUS",
@@ -86,10 +162,74 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687879",
    "duplicate_of": null,
-   "score": 4.15
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "John Thomasgaard"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 0.9,
+     "r60": 16.3,
+     "fra_bunn": 26.9,
+     "fra_topp": -5.2,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 16.6,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-23",
+     "last_company": "2026-11-23",
+     "company_buys_3y": 4,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-10-29",
+     "days_after": 33,
+     "r_since_report": -5.2
+    },
+    "storrelse": {
+     "adv_nok": 3896562,
+     "cat": "liten",
+     "pct_of_adv": 30.4
+    },
+    "etter_kjop": {
+     "price_now": 40.75,
+     "date": "2026-12-01",
+     "chg": 3.2,
+     "near": false
+    }
+   },
+   "score": 6.15,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.15
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687871,
+   "name": "Bjørn Kjos",
+   "name_key": "bjørn kjos",
    "published": "2026-12-01T08:30:33.489Z",
    "issuer": "Norwegian Block Exchange AS",
    "ticker": "NBX",
@@ -120,10 +260,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687871",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687835,
+   "name": "T. Under",
+   "name_key": null,
    "published": "2026-11-30T20:22:58.501Z",
    "issuer": "Thor Medical ASA",
    "ticker": "TRMED",
@@ -154,10 +297,13 @@
    "correction_for": 687831,
    "url": "https://newsweb.oslobors.no/message/687835",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687831,
+   "name": "T. Under",
+   "name_key": null,
    "published": "2026-11-30T19:20:10.502Z",
    "issuer": "Thor Medical ASA",
    "ticker": "TRMED",
@@ -188,10 +334,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687831",
    "duplicate_of": "rettet av ny melding",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687828,
+   "name": "Sigurd Stray",
+   "name_key": "sigurd stray",
    "published": "2026-11-30T18:28:22.152Z",
    "issuer": "Eiendomsspar AS",
    "ticker": "EISP",
@@ -222,10 +371,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687828",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687818,
+   "name": "Svend Egil Larsen",
+   "name_key": "svend larsen",
    "published": "2026-11-30T16:50:00.000Z",
    "issuer": "Nordic Financials ASA",
    "ticker": "NOFIN",
@@ -251,10 +403,61 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687818",
    "duplicate_of": null,
-   "score": 2.1
+   "signals": {
+    "mot_strommen": {
+     "r20": -16.4,
+     "r60": -19.3,
+     "fra_bunn": 8.3,
+     "fra_topp": -43.2,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [
+      "2025"
+     ],
+     "last_person": "2026-10-23",
+     "last_company": "2026-10-23",
+     "company_buys_3y": 48,
+     "person_buys_3y": 45
+    },
+    "tidspunkt": {
+     "report": "2026-08-28",
+     "days_after": 94,
+     "r_since_report": -22.0
+    },
+    "storrelse": {
+     "adv_nok": 86840,
+     "cat": "liten",
+     "pct_of_adv": 129.1
+    },
+    "etter_kjop": {
+     "price_now": 1.19,
+     "date": "2026-12-01",
+     "chg": 5.3,
+     "near": false
+    }
+   },
+   "score": 3.6,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.1
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687817,
+   "name": "Svend Egil Larsen",
+   "name_key": "svend larsen",
    "published": "2026-11-30T16:50:00.000Z",
    "issuer": "Nordic Financials ASA",
    "ticker": "NOFIN",
@@ -280,10 +483,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687817",
    "duplicate_of": "687818",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687811,
+   "name": "Arve Ree",
+   "name_key": "arve ree",
    "published": "2026-11-30T15:38:06.112Z",
    "issuer": "Protector Forsikring ASA",
    "ticker": "PROT",
@@ -309,10 +515,72 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687811",
    "duplicate_of": null,
-   "score": 5.43
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Jostein Sørvoll"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 9.6,
+     "r60": 4.5,
+     "fra_bunn": 23.1,
+     "fra_topp": -11.5,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.5,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [
+      "2025"
+     ],
+     "last_person": "2026-11-05",
+     "last_company": "2026-11-06",
+     "company_buys_3y": 25,
+     "person_buys_3y": 14
+    },
+    "tidspunkt": {
+     "report": "2026-10-21",
+     "days_after": 40,
+     "r_since_report": 13.9
+    },
+    "storrelse": {
+     "adv_nok": 43588895,
+     "cat": "mellomstor",
+     "pct_of_adv": 96.3
+    },
+    "etter_kjop": {
+     "price_now": 497.6,
+     "date": "2026-12-01",
+     "chg": 1.9,
+     "near": false
+    }
+   },
+   "score": 5.93,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     5.43
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ]
+   ]
   },
   {
    "messageId": 687792,
+   "name": "Regin Jacobsen",
+   "name_key": "regin jacobsen",
    "published": "2026-11-30T12:58:32.232Z",
    "issuer": "Bakkafrost P/f",
    "ticker": "BAKKA",
@@ -343,10 +611,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687792",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687720,
+   "name": "Tor Olav Trøim",
+   "name_key": "tor trøim",
    "published": "2026-11-30T06:12:59.133Z",
    "issuer": "Borr Drilling Limited",
    "ticker": "BORR",
@@ -372,10 +643,45 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687720",
    "duplicate_of": null,
-   "score": 3.33
+   "signals": {
+    "mot_strommen": {
+     "r20": 15.2,
+     "r60": -2.7,
+     "fra_bunn": 37.6,
+     "fra_topp": -30.9,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-25",
+     "last_company": "2026-11-25",
+     "company_buys_3y": 16,
+     "person_buys_3y": 15
+    },
+    "tidspunkt": {
+     "report": "2026-08-11",
+     "days_after": 111,
+     "r_since_report": 6.3
+    },
+    "storrelse": {
+     "adv_nok": 15579779,
+     "cat": "mellomstor",
+     "pct_of_adv": 136.8
+    }
+   },
+   "score": 3.33,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.33
+    ]
+   ]
   },
   {
    "messageId": 687702,
+   "name": "Liv Ragnhild Heier",
+   "name_key": "liv heier",
    "published": "2026-11-28T14:43:35.583Z",
    "issuer": "SpareBank 1 Ringerike Hadeland",
    "ticker": "RING",
@@ -401,10 +707,68 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687702",
    "duplicate_of": null,
-   "score": 2.98
+   "signals": {
+    "mot_strommen": {
+     "r20": -0.7,
+     "r60": 0.0,
+     "fra_bunn": 15.8,
+     "fra_topp": -9.3,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": null,
+     "first": true,
+     "level": "første"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-08-21",
+     "company_buys_3y": 2,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-08-13",
+     "days_after": 107,
+     "r_since_report": 2.3
+    },
+    "storrelse": {
+     "adv_nok": 810486,
+     "cat": "liten",
+     "pct_of_adv": 119.4
+    },
+    "etter_kjop": {
+     "price_now": 451.0,
+     "date": "2026-12-01",
+     "chg": 2.5,
+     "near": false
+    }
+   },
+   "score": 5.23,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.98
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.75
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687698,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-27T21:14:15.361Z",
    "issuer": "Ocean Sun AS",
    "ticker": "OSUN",
@@ -437,10 +801,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687698",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687691,
+   "name": "Morten Eivindssøn Astrup",
+   "name_key": "morten astrup",
    "published": "2026-11-27T16:12:21.504Z",
    "issuer": "Hunter Group ASA",
    "ticker": "HUNT",
@@ -466,10 +833,71 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687691",
    "duplicate_of": null,
-   "score": 4.52
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Anders Åkerstrøm",
+      "Bertel Otto Bryde Steen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 18.5,
+     "r60": 51.6,
+     "fra_bunn": 1145.5,
+     "fra_topp": -1.4,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 1.0,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-23",
+     "last_company": "2026-11-23",
+     "company_buys_3y": 6,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-02-26",
+     "days_after": 274,
+     "r_since_report": 415.6
+    },
+    "storrelse": {
+     "adv_nok": 93215347,
+     "cat": "mellomstor",
+     "pct_of_adv": 4.1
+    },
+    "etter_kjop": {
+     "price_now": 22.1,
+     "date": "2026-12-01",
+     "chg": 6.1,
+     "near": false
+    }
+   },
+   "score": 5.52,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.52
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ]
+   ]
   },
   {
    "messageId": 687684,
+   "name": "Ole Kristian Sørlie",
+   "name_key": "ole sørlie",
    "published": "2026-11-27T15:13:20.164Z",
    "issuer": "Thor Medical ASA",
    "ticker": "TRMED",
@@ -495,10 +923,59 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687684",
    "duplicate_of": null,
-   "score": 1.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -25.9,
+     "r60": -39.0,
+     "fra_bunn": 0.2,
+     "fra_topp": -57.4,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-06-12",
+     "company_buys_3y": 4,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-08-28",
+     "days_after": 91,
+     "r_since_report": -56.2
+    },
+    "storrelse": {
+     "adv_nok": 20619683,
+     "cat": "mellomstor",
+     "pct_of_adv": 0.5
+    },
+    "etter_kjop": {
+     "price_now": 2.98,
+     "date": "2026-12-01",
+     "chg": 1.2,
+     "near": false
+    }
+   },
+   "score": 3.5,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687681,
+   "name": "Vidar Hasund",
+   "name_key": "vidar hasund",
    "published": "2026-11-27T14:02:05.875Z",
    "issuer": "2020 Bulkers Ltd.",
    "ticker": "2020",
@@ -524,10 +1001,52 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687681",
    "duplicate_of": null,
-   "score": -2.17
+   "signals": {
+    "mot_strommen": {
+     "r20": 289.1,
+     "r60": 733.1,
+     "fra_bunn": 1122.9,
+     "fra_topp": -76.8,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 2.9,
+     "first": false,
+     "level": "minimal"
+    },
+    "tidspunkt": {
+     "report": "2026-08-26",
+     "days_after": 93,
+     "r_since_report": 578.0
+    },
+    "storrelse": {
+     "adv_nok": 14388153,
+     "cat": "mellomstor",
+     "pct_of_adv": 10.3
+    },
+    "etter_kjop": {
+     "price_now": 29.58,
+     "date": "2026-12-01",
+     "chg": 27.9,
+     "near": false
+    },
+    "avvik": {
+     "pct": -32.5,
+     "market": 34.24
+    }
+   },
+   "score": 0.0,
+   "score_parts": [
+    [
+     "Kurs -32 % fra børskurs (34.24), trolig handel utenfor markedet",
+     0.0
+    ]
+   ]
   },
   {
    "messageId": 687674,
+   "name": "Øyvin A. Brøymer",
+   "name_key": "øyvin brøymer",
    "published": "2026-11-27T13:18:20.315Z",
    "issuer": "Medistim ASA",
    "ticker": "MEDI",
@@ -553,10 +1072,66 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687674",
    "duplicate_of": null,
-   "score": 6.16
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Intertrade Shipping"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 13.4,
+     "r60": 38.4,
+     "fra_bunn": 84.0,
+     "fra_topp": 0.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 8.4,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-03-18",
+     "last_company": "2026-11-18",
+     "company_buys_3y": 18,
+     "person_buys_3y": 5
+    },
+    "tidspunkt": {
+     "report": "2026-10-23",
+     "days_after": 35,
+     "r_since_report": 23.1
+    },
+    "storrelse": {
+     "adv_nok": 5722638,
+     "cat": "mellomstor",
+     "pct_of_adv": 581.9
+    },
+    "etter_kjop": {
+     "price_now": 345.0,
+     "date": "2026-12-01",
+     "chg": 3.6,
+     "near": false
+    }
+   },
+   "score": 7.16,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     6.16
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687634,
+   "name": "Christian Salbu Aasland",
+   "name_key": "christian aasland",
    "published": "2026-11-27T11:40:23.947Z",
    "issuer": "Norconsult ASA",
    "ticker": "NORCO",
@@ -582,10 +1157,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687634",
    "duplicate_of": null,
-   "score": -2.71
+   "signals": {
+    "mot_strommen": {
+     "r20": -5.6,
+     "r60": -9.7,
+     "fra_bunn": 7.2,
+     "fra_topp": -21.5,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 90.7,
+     "first": false,
+     "level": "stor"
+    },
+    "tidspunkt": {
+     "report": "2026-11-03",
+     "days_after": 24,
+     "r_since_report": -6.1
+    },
+    "storrelse": {
+     "adv_nok": 11973455,
+     "cat": "mellomstor",
+     "pct_of_adv": 42.4
+    },
+    "etter_kjop": {
+     "price_now": 35.9,
+     "date": "2026-12-01",
+     "chg": -0.7,
+     "near": false
+    }
+   },
+   "score": -2.71,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -2.71
+    ]
+   ]
   },
   {
    "messageId": 687579,
+   "name": "Jon Asbjørn Bø",
+   "name_key": "jon bø",
    "published": "2026-11-26T14:11:49.346Z",
    "issuer": "Fjord Defence Group ASA",
    "ticker": "DFENS",
@@ -611,10 +1224,78 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687579",
    "duplicate_of": null,
-   "score": 5.91
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Peter Bjørn Bertelsen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -8.5,
+     "r60": -18.8,
+     "fra_bunn": 0.8,
+     "fra_topp": -41.4,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 2.3,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-09-16",
+     "last_company": "2026-09-16",
+     "company_buys_3y": 6,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 91,
+     "r_since_report": -28.7
+    },
+    "storrelse": {
+     "adv_nok": 3182574,
+     "cat": "liten",
+     "pct_of_adv": 29.4
+    },
+    "etter_kjop": {
+     "price_now": 13.6,
+     "date": "2026-12-01",
+     "chg": 14.8,
+     "near": false
+    }
+   },
+   "score": 7.91,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     5.91
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687571,
+   "name": "Peter Bjørn Bertelsen",
+   "name_key": "peter bertelsen",
    "published": "2026-11-26T12:48:58.295Z",
    "issuer": "Fjord Defence Group ASA",
    "ticker": "DFENS",
@@ -640,10 +1321,82 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687571",
    "duplicate_of": null,
-   "score": 6.5
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Jon Asbjørn Bø"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -8.5,
+     "r60": -18.8,
+     "fra_bunn": 0.8,
+     "fra_topp": -41.4,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": null,
+     "first": true,
+     "level": "første"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-09-16",
+     "company_buys_3y": 6,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 91,
+     "r_since_report": -28.7
+    },
+    "storrelse": {
+     "adv_nok": 3182574,
+     "cat": "liten",
+     "pct_of_adv": 46.3
+    },
+    "etter_kjop": {
+     "price_now": 13.6,
+     "date": "2026-12-01",
+     "chg": 12.2,
+     "near": false
+    }
+   },
+   "score": 10.75,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     6.5
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.75
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687495,
+   "name": "Hans Krist",
+   "name_key": "hans krist",
    "published": "2026-11-26T12:07:12.748Z",
    "issuer": "AKVA group ASA",
    "ticker": "AKVA",
@@ -674,10 +1427,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687495",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687483,
+   "name": "Audhild Andersen Randa",
+   "name_key": "audhild randa",
    "published": "2026-11-26T10:10:57.296Z",
    "issuer": "Pexip Holding ASA",
    "ticker": "PEXIP",
@@ -703,10 +1459,75 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687483",
    "duplicate_of": null,
-   "score": 2.07
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "B. After",
+      "Trond K. Johannessen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 3.5,
+     "r60": -1.3,
+     "fra_bunn": 26.9,
+     "fra_topp": -12.9,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 1.0,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-13",
+     "company_buys_3y": 42,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 21,
+     "r_since_report": 0.5
+    },
+    "storrelse": {
+     "adv_nok": 11616710,
+     "cat": "mellomstor",
+     "pct_of_adv": 0.9
+    },
+    "etter_kjop": {
+     "price_now": 73.8,
+     "date": "2026-12-01",
+     "chg": 5.9,
+     "near": false
+    }
+   },
+   "score": 4.07,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.07
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687482,
+   "name": "Helios Nordic Energy",
+   "name_key": "helios energy",
    "published": "2026-11-26T10:01:28.919Z",
    "issuer": "Magnora ASA",
    "ticker": "MGN",
@@ -732,10 +1553,55 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687482",
    "duplicate_of": null,
-   "score": 2.23
+   "signals": {
+    "mot_strommen": {
+     "r20": -6.9,
+     "r60": -17.0,
+     "fra_bunn": 0.0,
+     "fra_topp": -45.7,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-09-23",
+     "last_company": "2026-09-23",
+     "company_buys_3y": 18,
+     "person_buys_3y": 16
+    },
+    "tidspunkt": {
+     "report": "2026-08-26",
+     "days_after": 92,
+     "r_since_report": -21.8
+    },
+    "storrelse": {
+     "adv_nok": 9088251,
+     "cat": "mellomstor",
+     "pct_of_adv": 1.4
+    },
+    "etter_kjop": {
+     "price_now": 20.2,
+     "date": "2026-12-01",
+     "chg": 8.0,
+     "near": false
+    }
+   },
+   "score": 3.23,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.23
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687474,
+   "name": "Christian Gjerde",
+   "name_key": "christian gjerde",
    "published": "2026-11-26T09:51:06.107Z",
    "issuer": "Elopak ASA",
    "ticker": "ELO",
@@ -763,10 +1629,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687474",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687471,
+   "name": "Kathleen Offman Mathisen",
+   "name_key": "kathleen mathisen",
    "published": "2026-11-26T09:42:05.701Z",
    "issuer": "Grieg Seafood ASA",
    "ticker": "GSF",
@@ -792,10 +1661,53 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687471",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Magnus Johannesen",
+      "Piotr C. Wingaard"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -5.9,
+     "r60": -21.3,
+     "fra_bunn": 2.4,
+     "fra_topp": -72.3,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-25",
+     "company_buys_3y": 7,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 91,
+     "r_since_report": -29.3
+    },
+    "storrelse": {
+     "adv_nok": 8599232,
+     "cat": "mellomstor",
+     "pct_of_adv": 1.1
+    },
+    "etter_kjop": {
+     "price_now": 21.36,
+     "date": "2026-12-01",
+     "chg": -0.8,
+     "near": true
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687457,
+   "name": "Artem Volynets",
+   "name_key": "artem volynets",
    "published": "2026-11-26T07:00:00.000Z",
    "issuer": "ACG HoldCo 1 Limited",
    "ticker": "ACGHO",
@@ -821,10 +1733,28 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687457",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": null,
+     "company_buys_3y": 0,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-09-17",
+     "days_after": 70,
+     "r_since_report": null
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687451,
+   "name": "Jon Are Gummedal",
+   "name_key": "jon gummedal",
    "published": "2026-11-26T06:00:09.707Z",
    "issuer": "Pelican Aqua Holding PLC",
    "ticker": "PLCAN",
@@ -856,10 +1786,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687451",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687443,
+   "name": "Trond Myklebust",
+   "name_key": "trond myklebust",
    "published": "2026-11-25T19:14:42.174Z",
    "issuer": "Vår Energi ASA",
    "ticker": "VAR",
@@ -885,10 +1818,82 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687443",
    "duplicate_of": null,
-   "score": 1.41
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Aina Eltervåg"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -25.4,
+     "r60": -13.5,
+     "fra_bunn": 39.2,
+     "fra_topp": -26.4,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 138.6,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-09-03",
+     "company_buys_3y": 43,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-21",
+     "days_after": 35,
+     "r_since_report": -22.6
+    },
+    "storrelse": {
+     "adv_nok": 271663954,
+     "cat": "stor",
+     "pct_of_adv": 0.1
+    },
+    "etter_kjop": {
+     "price_now": 44.39,
+     "date": "2026-12-01",
+     "chg": 3.7,
+     "near": false
+    }
+   },
+   "score": 4.91,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.41
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Stort, likvid selskap",
+     -0.5
+    ]
+   ]
   },
   {
    "messageId": 687441,
+   "name": "Canada West",
+   "name_key": "canada west",
    "published": "2026-11-25T17:29:37.662Z",
    "issuer": "Mowi ASA",
    "ticker": "MOWI",
@@ -917,10 +1922,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687441",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687436,
+   "name": "Jan Ragnar Herud",
+   "name_key": "jan herud",
    "published": "2026-11-25T16:17:04.932Z",
    "issuer": "Induct AS",
    "ticker": "INDCT",
@@ -946,10 +1954,51 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687436",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -23.6,
+     "r60": -34.8,
+     "fra_bunn": 5.3,
+     "fra_topp": -91.2,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 0.6,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-18",
+     "last_company": "2026-11-18",
+     "company_buys_3y": 7,
+     "person_buys_3y": 4
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 13,
+     "r_since_report": -18.3
+    },
+    "storrelse": {
+     "adv_nok": 95657,
+     "cat": "liten",
+     "pct_of_adv": 19.6
+    },
+    "etter_kjop": {
+     "price_now": 0.42,
+     "date": "2026-12-01",
+     "chg": -1.0,
+     "near": true
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687433,
+   "name": "Erik Bergöö",
+   "name_key": "erik bergöö",
    "published": "2026-11-25T16:02:17.208Z",
    "issuer": "DOF Group ASA",
    "ticker": "DOFG",
@@ -975,10 +2024,51 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687433",
    "duplicate_of": null,
-   "score": 7.03
+   "signals": {
+    "mot_strommen": {
+     "r20": -5.2,
+     "r60": -1.9,
+     "fra_bunn": 40.0,
+     "fra_topp": -11.4,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-24",
+     "last_company": "2026-11-24",
+     "company_buys_3y": 9,
+     "person_buys_3y": 4
+    },
+    "tidspunkt": {
+     "report": "2026-08-19",
+     "days_after": 98,
+     "r_since_report": -8.6
+    },
+    "storrelse": {
+     "adv_nok": 59835050,
+     "cat": "mellomstor",
+     "pct_of_adv": 174.0
+    },
+    "etter_kjop": {
+     "price_now": 141.7,
+     "date": "2026-12-01",
+     "chg": 11.5,
+     "near": false
+    }
+   },
+   "score": 7.03,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     7.03
+    ]
+   ]
   },
   {
    "messageId": 687430,
+   "name": "Lars-Petter Nesvåg",
+   "name_key": "lars-petter nesvåg",
    "published": "2026-11-25T15:59:46.945Z",
    "issuer": "Norconsult ASA",
    "ticker": "NORCO",
@@ -1004,10 +2094,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687430",
    "duplicate_of": null,
-   "score": -1.86
+   "signals": {
+    "mot_strommen": {
+     "r20": -9.5,
+     "r60": -10.6,
+     "fra_bunn": 4.3,
+     "fra_topp": -23.7,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 12.6,
+     "first": false,
+     "level": "liten"
+    },
+    "tidspunkt": {
+     "report": "2026-11-03",
+     "days_after": 22,
+     "r_since_report": -8.7
+    },
+    "storrelse": {
+     "adv_nok": 11921529,
+     "cat": "mellomstor",
+     "pct_of_adv": 25.1
+    },
+    "etter_kjop": {
+     "price_now": 35.9,
+     "date": "2026-12-01",
+     "chg": 1.9,
+     "near": true
+    }
+   },
+   "score": -1.86,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.86
+    ]
+   ]
   },
   {
    "messageId": 687426,
+   "name": "Piotr C. Wingaard",
+   "name_key": "piotr wingaard",
    "published": "2026-11-25T15:36:05.367Z",
    "issuer": "Grieg Seafood ASA",
    "ticker": "GSF",
@@ -1033,10 +2161,58 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687426",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Kathleen Offman Mathisen",
+      "Magnus Johannesen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -7.3,
+     "r60": -26.2,
+     "fra_bunn": 0.6,
+     "fra_topp": -72.7,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 43.9,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-09-06",
+     "last_company": "2026-11-13",
+     "company_buys_3y": 6,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 90,
+     "r_since_report": -30.6
+    },
+    "storrelse": {
+     "adv_nok": 8560752,
+     "cat": "mellomstor",
+     "pct_of_adv": 1.2
+    },
+    "etter_kjop": {
+     "price_now": 21.36,
+     "date": "2026-12-01",
+     "chg": 4.2,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687418,
+   "name": "A. For",
+   "name_key": null,
    "published": "2026-11-25T14:20:00.000Z",
    "issuer": "Nordic Semiconductor ASA",
    "ticker": "NOD",
@@ -1062,10 +2238,68 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687418",
    "duplicate_of": null,
-   "score": 5.45
+   "signals": {
+    "mot_strommen": {
+     "r20": -7.6,
+     "r60": -0.1,
+     "fra_bunn": 32.2,
+     "fra_topp": -20.4,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 2.5,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-10-22",
+     "company_buys_3y": 18,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-22",
+     "days_after": 34,
+     "r_since_report": -6.2
+    },
+    "storrelse": {
+     "adv_nok": 150132189,
+     "cat": "stor",
+     "pct_of_adv": 0.4
+    },
+    "etter_kjop": {
+     "price_now": 176.2,
+     "date": "2026-12-01",
+     "chg": 7.5,
+     "near": false
+    }
+   },
+   "score": 5.45,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     5.45
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Stort, likvid selskap",
+     -0.5
+    ]
+   ]
   },
   {
    "messageId": 687409,
+   "name": "Brynjar Forbergskog",
+   "name_key": "brynjar forbergskog",
    "published": "2026-11-25T13:13:14.800Z",
    "issuer": "Lytix Biopharma ASA",
    "ticker": "LYTIX",
@@ -1098,10 +2332,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687409",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687347,
+   "name": "Rs Paolo",
+   "name_key": "rs paolo",
    "published": "2026-11-25T07:00:10.423Z",
    "issuer": "Vår Energi ASA",
    "ticker": "VAR",
@@ -1132,10 +2369,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687347",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687330,
+   "name": "Tor Olav Trøim",
+   "name_key": "tor trøim",
    "published": "2026-11-25T05:45:38.603Z",
    "issuer": "Borr Drilling Limited",
    "ticker": "BORR",
@@ -1161,10 +2401,45 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687330",
    "duplicate_of": null,
-   "score": 3.6
+   "signals": {
+    "mot_strommen": {
+     "r20": -1.2,
+     "r60": -10.9,
+     "fra_bunn": 30.1,
+     "fra_topp": -34.6,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-23",
+     "last_company": "2026-11-23",
+     "company_buys_3y": 15,
+     "person_buys_3y": 14
+    },
+    "tidspunkt": {
+     "report": "2026-08-11",
+     "days_after": 106,
+     "r_since_report": 0.6
+    },
+    "storrelse": {
+     "adv_nok": 15239674,
+     "cat": "mellomstor",
+     "pct_of_adv": 263.7
+    }
+   },
+   "score": 3.6,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.6
+    ]
+   ]
   },
   {
    "messageId": 687321,
+   "name": "Erik Bergöö",
+   "name_key": "erik bergöö",
    "published": "2026-11-24T16:11:40.446Z",
    "issuer": "DOF Group ASA",
    "ticker": "DOFG",
@@ -1190,10 +2465,51 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687321",
    "duplicate_of": null,
-   "score": 6.83
+   "signals": {
+    "mot_strommen": {
+     "r20": -6.2,
+     "r60": -4.4,
+     "fra_bunn": 38.9,
+     "fra_topp": -12.1,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-20",
+     "last_company": "2026-11-20",
+     "company_buys_3y": 8,
+     "person_buys_3y": 3
+    },
+    "tidspunkt": {
+     "report": "2026-08-19",
+     "days_after": 97,
+     "r_since_report": -9.3
+    },
+    "storrelse": {
+     "adv_nok": 59503363,
+     "cat": "mellomstor",
+     "pct_of_adv": 134.8
+    },
+    "etter_kjop": {
+     "price_now": 141.7,
+     "date": "2026-12-01",
+     "chg": 12.6,
+     "near": false
+    }
+   },
+   "score": 6.83,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     6.83
+    ]
+   ]
   },
   {
    "messageId": 687280,
+   "name": "Maurice Bouri",
+   "name_key": "maurice bouri",
    "published": "2026-11-24T12:43:10.540Z",
    "issuer": "Envipco Holding N.V.",
    "ticker": "ENVIP",
@@ -1225,10 +2541,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687280",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687243,
+   "name": "Øystein Soug",
+   "name_key": "øystein soug",
    "published": "2026-11-23T21:55:34.395Z",
    "issuer": "Oncoinvent ASA",
    "ticker": "ONCIN",
@@ -1259,10 +2578,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687243",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687240,
+   "name": "Pål Feen Larsen",
+   "name_key": "pål larsen",
    "published": "2026-11-23T20:37:39.721Z",
    "issuer": "Borgestad ASA",
    "ticker": "BOR",
@@ -1288,10 +2610,59 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687240",
    "duplicate_of": null,
-   "score": 1.25
+   "signals": {
+    "mot_strommen": {
+     "r20": -8.0,
+     "r60": -5.5,
+     "fra_bunn": 3.7,
+     "fra_topp": -20.0,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": "2025-06-20",
+     "last_company": "2026-04-01",
+     "company_buys_3y": 14,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 24,
+     "r_since_report": -9.3
+    },
+    "storrelse": {
+     "adv_nok": 329031,
+     "cat": "liten",
+     "pct_of_adv": 54.2
+    },
+    "etter_kjop": {
+     "price_now": 15.7,
+     "date": "2026-12-01",
+     "chg": -0.8,
+     "near": true
+    }
+   },
+   "score": 2.75,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.25
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687232,
+   "name": "Morten Evindssøn Astrup",
+   "name_key": "morten astrup",
    "published": "2026-11-23T17:33:37.261Z",
    "issuer": "Hunter Group ASA",
    "ticker": "HUNT",
@@ -1317,10 +2688,71 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687232",
    "duplicate_of": null,
-   "score": 6.36
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Anders Åkerstrøm",
+      "Bertel Otto Bryde Steen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 5.3,
+     "r60": 57.9,
+     "fra_bunn": 1052.0,
+     "fra_topp": -8.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 14.1,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-12-23",
+     "company_buys_3y": 3,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-02-26",
+     "days_after": 270,
+     "r_since_report": 376.9
+    },
+    "storrelse": {
+     "adv_nok": 85661638,
+     "cat": "mellomstor",
+     "pct_of_adv": 50.3
+    },
+    "etter_kjop": {
+     "price_now": 22.1,
+     "date": "2026-12-01",
+     "chg": 19.4,
+     "near": false
+    }
+   },
+   "score": 8.86,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     6.36
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687231,
+   "name": "Anders Åkerstrøm",
+   "name_key": "anders åkerstrøm",
    "published": "2026-11-23T17:30:23.758Z",
    "issuer": "Hunter Group ASA",
    "ticker": "HUNT",
@@ -1346,10 +2778,71 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687231",
    "duplicate_of": null,
-   "score": 5.19
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Bertel Otto Bryde Steen",
+      "Morten Evindssøn Astrup"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 5.3,
+     "r60": 57.9,
+     "fra_bunn": 1052.0,
+     "fra_topp": -8.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 9.3,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-12-23",
+     "company_buys_3y": 3,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-02-26",
+     "days_after": 270,
+     "r_since_report": 376.9
+    },
+    "storrelse": {
+     "adv_nok": 85661638,
+     "cat": "mellomstor",
+     "pct_of_adv": 33.9
+    },
+    "etter_kjop": {
+     "price_now": 22.1,
+     "date": "2026-12-01",
+     "chg": 20.3,
+     "near": false
+    }
+   },
+   "score": 7.69,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     5.19
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687230,
+   "name": "Ashkan Senobari",
+   "name_key": "ashkan senobari",
    "published": "2026-11-23T17:28:49.609Z",
    "issuer": "Lumi Education Group AS",
    "ticker": "LUMI",
@@ -1375,10 +2868,64 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687230",
    "duplicate_of": null,
-   "score": 5.36
+   "signals": {
+    "mot_strommen": {
+     "r20": 5.6,
+     "r60": -7.6,
+     "fra_bunn": 27.6,
+     "fra_topp": -16.2,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 6.2,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": "2025-07-09",
+     "last_company": "2025-07-09",
+     "company_buys_3y": 6,
+     "person_buys_3y": 6
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 88,
+     "r_since_report": -10.9
+    },
+    "storrelse": {
+     "adv_nok": 100445,
+     "cat": "liten",
+     "pct_of_adv": 37004.5
+    },
+    "etter_kjop": {
+     "price_now": 17.4,
+     "date": "2026-11-30",
+     "chg": 2.1,
+     "near": true
+    }
+   },
+   "score": 6.86,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     5.36
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687229,
+   "name": "Bertel Otto Bryde Steen",
+   "name_key": "bertel steen",
    "published": "2026-11-23T17:21:38.290Z",
    "issuer": "Hunter Group ASA",
    "ticker": "HUNT",
@@ -1404,10 +2951,75 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687229",
    "duplicate_of": null,
-   "score": 4.06
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Anders Åkerstrøm",
+      "Morten Evindssøn Astrup"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 5.3,
+     "r60": 57.9,
+     "fra_bunn": 1052.0,
+     "fra_topp": -8.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 1.7,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-12-23",
+     "company_buys_3y": 3,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-02-26",
+     "days_after": 270,
+     "r_since_report": 376.9
+    },
+    "storrelse": {
+     "adv_nok": 85661638,
+     "cat": "mellomstor",
+     "pct_of_adv": 5.9
+    },
+    "etter_kjop": {
+     "price_now": 22.1,
+     "date": "2026-12-01",
+     "chg": 19.9,
+     "near": false
+    }
+   },
+   "score": 6.06,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.06
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687228,
+   "name": "Lars-Christian Svensen",
+   "name_key": "lars-christian svensen",
    "published": "2026-11-23T17:15:05.435Z",
    "issuer": "Himalaya Shipping Ltd",
    "ticker": "HSHP",
@@ -1433,10 +3045,60 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687228",
    "duplicate_of": null,
-   "score": 6.01
+   "signals": {
+    "mot_strommen": {
+     "r20": -5.5,
+     "r60": -5.1,
+     "fra_bunn": 75.3,
+     "fra_topp": -18.2,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 29.3,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-05-22",
+     "last_company": "2026-06-18",
+     "company_buys_3y": 4,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-11-11",
+     "days_after": 12,
+     "r_since_report": -0.5
+    },
+    "storrelse": {
+     "adv_nok": 24461055,
+     "cat": "mellomstor",
+     "pct_of_adv": 4.1
+    },
+    "etter_kjop": {
+     "price_now": 156.8,
+     "date": "2026-12-01",
+     "chg": 6.1,
+     "near": false
+    }
+   },
+   "score": 6.51,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     6.01
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687227,
+   "name": "Maurice Bouri",
+   "name_key": "maurice bouri",
    "published": "2026-11-23T17:14:07.690Z",
    "issuer": "Envipco Holding N.V.",
    "ticker": "ENVIP",
@@ -1468,10 +3130,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687227",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687225,
+   "name": "Krister A. Pedersen",
+   "name_key": "krister pedersen",
    "published": "2026-11-23T16:18:53.166Z",
    "issuer": "Bohus ASA",
    "ticker": "BOHUS",
@@ -1497,10 +3162,65 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687225",
    "duplicate_of": null,
-   "score": 2.6
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "John Thomasgaard"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -6.6,
+     "r60": 5.8,
+     "fra_bunn": 21.5,
+     "fra_topp": -9.3,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-08-28",
+     "last_company": "2026-11-20",
+     "company_buys_3y": 3,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-10-29",
+     "days_after": 25,
+     "r_since_report": -9.3
+    },
+    "storrelse": {
+     "adv_nok": 3921342,
+     "cat": "liten",
+     "pct_of_adv": 5.1
+    },
+    "etter_kjop": {
+     "price_now": 40.75,
+     "date": "2026-12-01",
+     "chg": 4.3,
+     "near": false
+    }
+   },
+   "score": 4.1,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.6
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687223,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-23T15:35:00.000Z",
    "issuer": "Kongsberg Gruppen ASA",
    "ticker": "KOG",
@@ -1532,10 +3252,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687223",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687222,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-23T15:35:00.000Z",
    "issuer": "Kongsberg Gruppen ASA",
    "ticker": "KOG",
@@ -1567,10 +3290,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687222",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687216,
+   "name": "Michael Hansen",
+   "name_key": "michael hansen",
    "published": "2026-11-23T14:30:03.045Z",
    "issuer": "DFDS A/S",
    "ticker": "DFDS",
@@ -1596,10 +3322,37 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687216",
    "duplicate_of": null,
-   "score": 6.02
+   "signals": {
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-12-05",
+     "company_buys_3y": 3,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-08-13",
+     "days_after": 102,
+     "r_since_report": null
+    }
+   },
+   "score": 7.02,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     6.02
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687210,
+   "name": "Anne Bodil Tønnesen",
+   "name_key": "anne tønnesen",
    "published": "2026-11-23T13:00:00.000Z",
    "issuer": "Haugesund Sparebank",
    "ticker": "HGSB",
@@ -1625,10 +3378,46 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687210",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -0.9,
+     "r60": -0.6,
+     "fra_bunn": 3.9,
+     "fra_topp": -14.7,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-06-01",
+     "company_buys_3y": 1,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-13",
+     "days_after": 10,
+     "r_since_report": 1.9
+    },
+    "storrelse": {
+     "adv_nok": 163576,
+     "cat": "liten",
+     "pct_of_adv": 30.2
+    },
+    "etter_kjop": {
+     "price_now": 153.2,
+     "date": "2026-12-01",
+     "chg": -2.8,
+     "near": true
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687154,
+   "name": "Runar Bakken",
+   "name_key": "runar bakken",
    "published": "2026-11-23T07:47:06.832Z",
    "issuer": "Elopak ASA",
    "ticker": "ELO",
@@ -1661,10 +3450,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687154",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687147,
+   "name": "Rachid Bendriss",
+   "name_key": "rachid bendriss",
    "published": "2026-11-23T07:30:08.890Z",
    "issuer": "Goodtech ASA",
    "ticker": "GOD",
@@ -1690,10 +3482,82 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687147",
    "duplicate_of": null,
-   "score": 1.71
+   "signals": {
+    "klynge": {
+     "n": 6,
+     "names": [
+      "Frode Haugli",
+      "Margrethe Hauge",
+      "Mimi Berdal",
+      "Stefano Bardellotto",
+      "Åge Westbø"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -4.5,
+     "r60": -0.4,
+     "fra_bunn": 52.0,
+     "fra_topp": -22.9,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 39.2,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-13",
+     "company_buys_3y": 13,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 24,
+     "r_since_report": -12.7
+    },
+    "storrelse": {
+     "adv_nok": 2689252,
+     "cat": "liten",
+     "pct_of_adv": 5.1
+    },
+    "etter_kjop": {
+     "price_now": 15.35,
+     "date": "2026-12-01",
+     "chg": 11.2,
+     "near": false
+    }
+   },
+   "score": 5.71,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.71
+    ],
+    [
+     "Klynge (6 innsidere)",
+     2.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687137,
+   "name": "Harald Thorstein",
+   "name_key": "harald thorstein",
    "published": "2026-11-23T07:02:35.888Z",
    "issuer": "Jacktel AS",
    "ticker": "JACK",
@@ -1723,10 +3587,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687137",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687122,
+   "name": "Tor Olav Trøim",
+   "name_key": "tor trøim",
    "published": "2026-11-23T05:15:00.000Z",
    "issuer": "Borr Drilling Limited",
    "ticker": "BORR",
@@ -1752,10 +3619,45 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687122",
    "duplicate_of": null,
-   "score": 4.49
+   "signals": {
+    "mot_strommen": {
+     "r20": -4.8,
+     "r60": -14.4,
+     "fra_bunn": 21.1,
+     "fra_topp": -39.1,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-10-16",
+     "last_company": "2026-10-16",
+     "company_buys_3y": 14,
+     "person_buys_3y": 13
+    },
+    "tidspunkt": {
+     "report": "2026-08-11",
+     "days_after": 104,
+     "r_since_report": -6.4
+    },
+    "storrelse": {
+     "adv_nok": 14496903,
+     "cat": "mellomstor",
+     "pct_of_adv": 2140.3
+    }
+   },
+   "score": 4.49,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.49
+    ]
+   ]
   },
   {
    "messageId": 687119,
+   "name": "Private Placement",
+   "name_key": "private placement",
    "published": "2026-11-22T20:22:51.662Z",
    "issuer": "Nordic Halibut AS",
    "ticker": "NOHAL",
@@ -1787,10 +3689,13 @@
    "correction_for": 687118,
    "url": "https://newsweb.oslobors.no/message/687119",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687118,
+   "name": "Private Placement",
+   "name_key": "private placement",
    "published": "2026-11-22T17:34:25.854Z",
    "issuer": "Nordic Halibut AS",
    "ticker": "NOHAL",
@@ -1822,10 +3727,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687118",
    "duplicate_of": "rettet av ny melding",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687115,
+   "name": "Allan Troelsen",
+   "name_key": "allan troelsen",
    "published": "2026-11-20T21:50:00.000Z",
    "issuer": "SpareBank 1 Nordmøre",
    "ticker": "SNOR",
@@ -1855,10 +3763,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687115",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687113,
+   "name": "John Thomasgaard",
+   "name_key": "john thomasgaard",
    "published": "2026-11-20T21:03:22.272Z",
    "issuer": "Bohus ASA",
    "ticker": "BOHUS",
@@ -1884,10 +3795,78 @@
    "correction_for": 687109,
    "url": "https://newsweb.oslobors.no/message/687113",
    "duplicate_of": null,
-   "score": 3.64
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Krister A. Pedersen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -4.1,
+     "r60": 5.4,
+     "fra_bunn": 21.5,
+     "fra_topp": -9.3,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.6,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-08-28",
+     "company_buys_3y": 1,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-29",
+     "days_after": 22,
+     "r_since_report": -9.3
+    },
+    "storrelse": {
+     "adv_nok": 3921371,
+     "cat": "liten",
+     "pct_of_adv": 4.2
+    },
+    "etter_kjop": {
+     "price_now": 40.75,
+     "date": "2026-12-01",
+     "chg": 4.5,
+     "near": false
+    }
+   },
+   "score": 5.64,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.64
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687109,
+   "name": "John Thomasgaard",
+   "name_key": "john thomasgaard",
    "published": "2026-11-20T19:31:55.108Z",
    "issuer": "Bohus ASA",
    "ticker": "BOHUS",
@@ -1913,10 +3892,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687109",
    "duplicate_of": "rettet av ny melding",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687108,
+   "name": "Vegard Kristiansen",
+   "name_key": "vegard kristiansen",
    "published": "2026-11-20T17:42:05.928Z",
    "issuer": "Norwegian Block Exchange AS",
    "ticker": "NBX",
@@ -1945,10 +3927,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687108",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687106,
+   "name": "Erik Bergöö",
+   "name_key": "erik bergöö",
    "published": "2026-11-20T16:18:41.797Z",
    "issuer": "DOF Group ASA",
    "ticker": "DOFG",
@@ -1974,10 +3959,51 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687106",
    "duplicate_of": null,
-   "score": 6.83
+   "signals": {
+    "mot_strommen": {
+     "r20": -3.5,
+     "r60": -4.6,
+     "fra_bunn": 36.7,
+     "fra_topp": -13.5,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-19",
+     "last_company": "2026-11-19",
+     "company_buys_3y": 7,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-08-19",
+     "days_after": 93,
+     "r_since_report": -10.7
+    },
+    "storrelse": {
+     "adv_nok": 58876425,
+     "cat": "mellomstor",
+     "pct_of_adv": 136.2
+    },
+    "etter_kjop": {
+     "price_now": 141.7,
+     "date": "2026-12-01",
+     "chg": 14.8,
+     "near": false
+    }
+   },
+   "score": 6.83,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     6.83
+    ]
+   ]
   },
   {
    "messageId": 687100,
+   "name": "Lars Schedin",
+   "name_key": "lars schedin",
    "published": "2026-11-20T14:18:46.590Z",
    "issuer": "Magnora Data Center ASA",
    "ticker": "MDATA",
@@ -2003,10 +4029,56 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687100",
    "duplicate_of": null,
-   "score": 2.07
+   "signals": {
+    "mot_strommen": {
+     "r20": -1.0,
+     "r60": -12.1,
+     "fra_bunn": 8.6,
+     "fra_topp": -31.9,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 11.3,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-09-21",
+     "last_company": "2026-09-21",
+     "company_buys_3y": 9,
+     "person_buys_3y": 9
+    },
+    "tidspunkt": {
+     "report": "2026-08-26",
+     "days_after": 86,
+     "r_since_report": -15.3
+    },
+    "storrelse": {
+     "adv_nok": 6140526,
+     "cat": "mellomstor",
+     "pct_of_adv": 3.9
+    },
+    "etter_kjop": {
+     "price_now": 15.2,
+     "date": "2026-12-01",
+     "chg": 26.4,
+     "near": false
+    }
+   },
+   "score": 2.07,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.07
+    ]
+   ]
   },
   {
    "messageId": 687064,
+   "name": "Knut Stålen",
+   "name_key": "knut stålen",
    "published": "2026-11-20T10:30:06.440Z",
    "issuer": "Xplora Technologies AS",
    "ticker": "XPLRA",
@@ -2032,10 +4104,86 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687064",
    "duplicate_of": null,
-   "score": 2.56
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Sten Kirkbak"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 2.4,
+     "r60": -29.6,
+     "fra_bunn": 2.4,
+     "fra_topp": -63.6,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 32.1,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-16",
+     "company_buys_3y": 9,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 8,
+     "r_since_report": -10.8
+    },
+    "storrelse": {
+     "adv_nok": 4785439,
+     "cat": "liten",
+     "pct_of_adv": 4.0
+    },
+    "etter_kjop": {
+     "price_now": 24.4,
+     "date": "2026-12-01",
+     "chg": 15.6,
+     "near": false
+    }
+   },
+   "score": 7.06,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.56
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 687061,
+   "name": "Charlotte Dohm",
+   "name_key": "charlotte dohm",
    "published": "2026-11-20T09:42:53.505Z",
    "issuer": "Atea ASA",
    "ticker": "ATEA",
@@ -2061,10 +4209,64 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687061",
    "duplicate_of": null,
-   "score": 2.76
+   "signals": {
+    "mot_strommen": {
+     "r20": 1.3,
+     "r60": -6.8,
+     "fra_bunn": 21.4,
+     "fra_topp": -7.3,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": null,
+     "first": true,
+     "level": "første"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": null,
+     "company_buys_3y": 0,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-22",
+     "days_after": 29,
+     "r_since_report": 1.6
+    },
+    "storrelse": {
+     "adv_nok": 13113984,
+     "cat": "mellomstor",
+     "pct_of_adv": 5.3
+    },
+    "etter_kjop": {
+     "price_now": 166.2,
+     "date": "2026-12-01",
+     "chg": -2.2,
+     "near": true
+    }
+   },
+   "score": 4.51,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.76
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.75
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 687049,
+   "name": "Håkon Tanem",
+   "name_key": "håkon tanem",
    "published": "2026-11-20T07:30:00.000Z",
    "issuer": "Arendals Fossekompani ASA",
    "ticker": "AFK",
@@ -2093,10 +4295,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687049",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687022,
+   "name": "Erik Bergöö",
+   "name_key": "erik bergöö",
    "published": "2026-11-19T16:13:04.785Z",
    "issuer": "DOF Group ASA",
    "ticker": "DOFG",
@@ -2122,10 +4327,51 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687022",
    "duplicate_of": null,
-   "score": 7.33
+   "signals": {
+    "mot_strommen": {
+     "r20": 0.5,
+     "r60": -0.2,
+     "fra_bunn": 41.7,
+     "fra_topp": -10.4,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-18",
+     "last_company": "2026-11-18",
+     "company_buys_3y": 6,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-08-19",
+     "days_after": 92,
+     "r_since_report": -7.5
+    },
+    "storrelse": {
+     "adv_nok": 57889928,
+     "cat": "mellomstor",
+     "pct_of_adv": 267.5
+    },
+    "etter_kjop": {
+     "price_now": 141.7,
+     "date": "2026-12-01",
+     "chg": 9.8,
+     "near": false
+    }
+   },
+   "score": 7.33,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     7.33
+    ]
+   ]
   },
   {
    "messageId": 687017,
+   "name": "Annika Ekström",
+   "name_key": "annika ekström",
    "published": "2026-11-19T15:19:46.281Z",
    "issuer": "PPI Public Property Invest AB (publ)",
    "ticker": "PUBLI",
@@ -2151,10 +4397,40 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687017",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": 5.6,
+     "r60": -4.2,
+     "fra_bunn": 13.1,
+     "fra_topp": -29.8,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-10-28",
+     "company_buys_3y": 2,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-27",
+     "days_after": 23,
+     "r_since_report": 3.6
+    },
+    "storrelse": {
+     "adv_nok": 9589203,
+     "cat": "mellomstor",
+     "pct_of_adv": 1.0
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 687013,
+   "name": "Martha Kold Monclair",
+   "name_key": "martha monclair",
    "published": "2026-11-19T14:28:23.389Z",
    "issuer": "Reach Subsea ASA",
    "ticker": "REACH",
@@ -2180,10 +4456,82 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/687013",
    "duplicate_of": null,
-   "score": 2.57
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Arvid Ståle Pettersen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -28.1,
+     "r60": -28.8,
+     "fra_bunn": 3.6,
+     "fra_topp": -40.2,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 11.3,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-07-17",
+     "company_buys_3y": 6,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-17",
+     "days_after": 2,
+     "r_since_report": -23.9
+    },
+    "storrelse": {
+     "adv_nok": 1917508,
+     "cat": "liten",
+     "pct_of_adv": 26.8
+    },
+    "etter_kjop": {
+     "price_now": 4.93,
+     "date": "2026-12-01",
+     "chg": 9.6,
+     "near": false
+    }
+   },
+   "score": 6.57,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.57
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 686912,
+   "name": "Klara-Lise Aasen",
+   "name_key": "klara-lise aasen",
    "published": "2026-11-19T10:01:17.340Z",
    "issuer": "SpareBank 1 Østlandet",
    "ticker": "SPOL",
@@ -2212,10 +4560,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686912",
    "duplicate_of": "686911",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686911,
+   "name": "Klara-Lise Aasen",
+   "name_key": "klara-lise aasen",
    "published": "2026-11-19T10:01:17.295Z",
    "issuer": "SpareBank 1 Østlandet",
    "ticker": "SPOL",
@@ -2243,10 +4594,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686911",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686906,
+   "name": "Arvid Ståle Pettersen",
+   "name_key": "arvid pettersen",
    "published": "2026-11-19T09:43:53.854Z",
    "issuer": "Reach Subsea ASA",
    "ticker": "REACH",
@@ -2272,10 +4626,59 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686906",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Martha Kold Monclair"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -28.1,
+     "r60": -28.8,
+     "fra_bunn": 3.6,
+     "fra_topp": -40.2,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 25.0,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [
+      "2025"
+     ],
+     "last_person": "2026-07-17",
+     "last_company": "2026-07-17",
+     "company_buys_3y": 6,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-11-17",
+     "days_after": 2,
+     "r_since_report": -23.9
+    },
+    "storrelse": {
+     "adv_nok": 1917508,
+     "cat": "liten",
+     "pct_of_adv": 2.3
+    },
+    "etter_kjop": {
+     "price_now": 4.93,
+     "date": "2026-12-01",
+     "chg": 14.1,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686881,
+   "name": "Tor Olav Trøim",
+   "name_key": "tor trøim",
    "published": "2026-11-19T06:12:50.602Z",
    "issuer": "Borr Drilling Limited",
    "ticker": "BORR",
@@ -2307,10 +4710,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686881",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686878,
+   "name": "Kjell Lorentsen",
+   "name_key": "kjell lorentsen",
    "published": "2026-11-18T21:56:10.700Z",
    "issuer": "Gigante Salmon AS",
    "ticker": "GIGA",
@@ -2328,7 +4734,9 @@
    "nature_text": null,
    "isin": "NO0011013765",
    "trade_date": null,
-   "excluded": [],
+   "excluded": [
+    "ikke aksjer/lån/overføring/bud"
+   ],
    "amount_source": "body",
    "unclear": [],
    "needs_llm": false,
@@ -2336,10 +4744,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686878",
    "duplicate_of": "686877",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686877,
+   "name": "Kjell Lorentsen",
+   "name_key": "kjell lorentsen",
    "published": "2026-11-18T21:56:10.656Z",
    "issuer": "Gigante Salmon AS",
    "ticker": "GIGA",
@@ -2357,7 +4768,9 @@
    "nature_text": null,
    "isin": "NO0011013765",
    "trade_date": null,
-   "excluded": [],
+   "excluded": [
+    "ikke aksjer/lån/overføring/bud"
+   ],
    "amount_source": "body",
    "unclear": [],
    "needs_llm": false,
@@ -2365,10 +4778,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686877",
    "duplicate_of": null,
-   "score": 5.21
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686868,
+   "name": "Erik Bergöö",
+   "name_key": "erik bergöö",
    "published": "2026-11-18T16:32:41.351Z",
    "issuer": "DOF Group ASA",
    "ticker": "DOFG",
@@ -2394,10 +4810,55 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686868",
    "duplicate_of": null,
-   "score": 7.15
+   "signals": {
+    "mot_strommen": {
+     "r20": -2.4,
+     "r60": -3.8,
+     "fra_bunn": 41.5,
+     "fra_topp": -10.5,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-06-01",
+     "company_buys_3y": 5,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-08-19",
+     "days_after": 91,
+     "r_since_report": -7.6
+    },
+    "storrelse": {
+     "adv_nok": 56051260,
+     "cat": "mellomstor",
+     "pct_of_adv": 217.0
+    },
+    "etter_kjop": {
+     "price_now": 141.7,
+     "date": "2026-12-01",
+     "chg": 10.7,
+     "near": false
+    }
+   },
+   "score": 8.15,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     7.15
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 686867,
+   "name": "Jan Ragnar Herud",
+   "name_key": "jan herud",
    "published": "2026-11-18T16:21:48.302Z",
    "issuer": "Induct AS",
    "ticker": "INDCT",
@@ -2423,10 +4884,51 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686867",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -29.8,
+     "r60": -45.1,
+     "fra_bunn": 0.3,
+     "fra_topp": -91.6,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 1.3,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-17",
+     "last_company": "2026-11-17",
+     "company_buys_3y": 6,
+     "person_buys_3y": 3
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 6,
+     "r_since_report": -22.2
+    },
+    "storrelse": {
+     "adv_nok": 90385,
+     "cat": "liten",
+     "pct_of_adv": 49.8
+    },
+    "etter_kjop": {
+     "price_now": 0.42,
+     "date": "2026-12-01",
+     "chg": -7.6,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686820,
+   "name": "Martin Lein Staveli",
+   "name_key": "martin staveli",
    "published": "2026-11-18T12:31:06.000Z",
    "issuer": "Måsøval AS",
    "ticker": "MAS",
@@ -2454,10 +4956,32 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686820",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": 2.9,
+     "r60": 3.7,
+     "fra_bunn": 79.4,
+     "fra_topp": -0.8,
+     "mot": false
+    },
+    "tidspunkt": {
+     "report": "2026-11-17",
+     "days_after": 1,
+     "r_since_report": -0.8
+    },
+    "storrelse": {
+     "adv_nok": 1853306,
+     "cat": "liten",
+     "pct_of_adv": null
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686819,
+   "name": "Tove Raanes",
+   "name_key": "tove raanes",
    "published": "2026-11-18T12:26:58.498Z",
    "issuer": "Multiconsult ASA",
    "ticker": "MULTI",
@@ -2486,10 +5010,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686819",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686818,
+   "name": "Klara-Lise Aasen",
+   "name_key": "klara-lise aasen",
    "published": "2026-11-18T12:21:21.569Z",
    "issuer": "SpareBank 1 Østlandet",
    "ticker": "SPOL",
@@ -2517,10 +5044,13 @@
    "correction_for": 686803,
    "url": "https://newsweb.oslobors.no/message/686818",
    "duplicate_of": "686817",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686817,
+   "name": "Klara-Lise Aasen",
+   "name_key": "klara-lise aasen",
    "published": "2026-11-18T12:20:15.673Z",
    "issuer": "SpareBank 1 Østlandet",
    "ticker": "SPOL",
@@ -2549,10 +5079,13 @@
    "correction_for": 686804,
    "url": "https://newsweb.oslobors.no/message/686817",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686816,
+   "name": "Tove Raanes",
+   "name_key": "tove raanes",
    "published": "2026-11-18T12:14:59.896Z",
    "issuer": "Multiconsult ASA",
    "ticker": "MULTI",
@@ -2578,10 +5111,78 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686816",
    "duplicate_of": null,
-   "score": 2.23
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Hans-Jørgen Wibstad"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 0.8,
+     "r60": -7.7,
+     "fra_bunn": 4.1,
+     "fra_topp": -26.1,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 126.0,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-11",
+     "company_buys_3y": 7,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-03",
+     "days_after": 15,
+     "r_since_report": -4.2
+    },
+    "storrelse": {
+     "adv_nok": 3269904,
+     "cat": "liten",
+     "pct_of_adv": 9.4
+    },
+    "etter_kjop": {
+     "price_now": 133.8,
+     "date": "2026-12-01",
+     "chg": 0.4,
+     "near": true
+    }
+   },
+   "score": 5.73,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.23
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 686804,
+   "name": "Klara-Lise Aasen",
+   "name_key": "klara-lise aasen",
    "published": "2026-11-18T10:11:47.977Z",
    "issuer": "SpareBank 1 Østlandet",
    "ticker": "SPOL",
@@ -2610,10 +5211,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686804",
    "duplicate_of": "rettet av ny melding",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686803,
+   "name": "Klara-Lise Aasen",
+   "name_key": "klara-lise aasen",
    "published": "2026-11-18T10:11:47.906Z",
    "issuer": "SpareBank 1 Østlandet",
    "ticker": "SPOL",
@@ -2641,10 +5245,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686803",
    "duplicate_of": "rettet av ny melding",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686798,
+   "name": "Intertrade Shipping",
+   "name_key": "intertrade shipping",
    "published": "2026-11-18T07:56:03.195Z",
    "issuer": "Medistim ASA",
    "ticker": "MEDI",
@@ -2672,10 +5279,46 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686798",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Øyvin A. Brøymer"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 11.1,
+     "r60": 21.8,
+     "fra_bunn": 69.7,
+     "fra_topp": 0.0,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-03-18",
+     "company_buys_3y": 17,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-23",
+     "days_after": 26,
+     "r_since_report": 13.5
+    },
+    "storrelse": {
+     "adv_nok": 5121763,
+     "cat": "mellomstor",
+     "pct_of_adv": null
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686783,
+   "name": "Aksel Stenerud",
+   "name_key": "aksel stenerud",
    "published": "2026-11-18T07:00:13.772Z",
    "issuer": "Equinor ASA",
    "ticker": "EQNR",
@@ -2706,10 +5349,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686783",
    "duplicate_of": "686782",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686782,
+   "name": "Aksel Stenerud",
+   "name_key": "aksel stenerud",
    "published": "2026-11-18T07:00:13.700Z",
    "issuer": "Equinor ASA",
    "ticker": "EQNR",
@@ -2740,10 +5386,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686782",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686758,
+   "name": "Brynjar Forbergskog",
+   "name_key": "brynjar forbergskog",
    "published": "2026-11-18T00:54:22.367Z",
    "issuer": "Lytix Biopharma ASA",
    "ticker": "LYTIX",
@@ -2773,10 +5422,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686758",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686755,
+   "name": "Maurice Bouri",
+   "name_key": "maurice bouri",
    "published": "2026-11-17T23:51:11.614Z",
    "issuer": "Envipco Holding N.V.",
    "ticker": "ENVIP",
@@ -2809,10 +5461,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686755",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686753,
+   "name": "Sverre Olav Handeland",
+   "name_key": "sverre handeland",
    "published": "2026-11-17T18:27:33.164Z",
    "issuer": "Eqva ASA",
    "ticker": "EQVA",
@@ -2840,10 +5495,32 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686753",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -13.3,
+     "r60": -25.5,
+     "fra_bunn": 0.4,
+     "fra_topp": -48.6,
+     "mot": true
+    },
+    "tidspunkt": {
+     "report": "2026-08-26",
+     "days_after": 83,
+     "r_since_report": -25.5
+    },
+    "storrelse": {
+     "adv_nok": 251985,
+     "cat": "liten",
+     "pct_of_adv": null
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686752,
+   "name": "Jan Ragnar Herud",
+   "name_key": "jan herud",
    "published": "2026-11-17T18:26:46.880Z",
    "issuer": "Induct AS",
    "ticker": "INDCT",
@@ -2869,10 +5546,51 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686752",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -31.9,
+     "r60": -46.9,
+     "fra_bunn": 2.8,
+     "fra_topp": -91.4,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 3.4,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-09-06",
+     "last_company": "2026-09-06",
+     "company_buys_3y": 5,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 5,
+     "r_since_report": -20.2
+    },
+    "storrelse": {
+     "adv_nok": 87550,
+     "cat": "liten",
+     "pct_of_adv": 111.9
+    },
+    "etter_kjop": {
+     "price_now": 0.42,
+     "date": "2026-12-01",
+     "chg": 4.0,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686737,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-17T14:54:51.533Z",
    "issuer": "Gentian Diagnostics ASA",
    "ticker": "GENT",
@@ -2903,10 +5621,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686737",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686736,
+   "name": "Eirik Eide",
+   "name_key": "eirik eide",
    "published": "2026-11-17T14:16:47.698Z",
    "issuer": "Ocean Yield AS",
    "ticker": "OCY",
@@ -2934,10 +5655,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686736",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686735,
+   "name": "Benedicte Schilbred Fasmer",
+   "name_key": "benedicte fasmer",
    "published": "2026-11-17T14:00:00.000Z",
    "issuer": "Telenor ASA",
    "ticker": "TEL",
@@ -2967,10 +5691,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686735",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686734,
+   "name": "Salary Substitute",
+   "name_key": "salary substitute",
    "published": "2026-11-17T14:00:00.000Z",
    "issuer": "Telenor ASA",
    "ticker": "TEL",
@@ -2999,10 +5726,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686734",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686707,
+   "name": "Ole Henry Slorer",
+   "name_key": "ole slorer",
    "published": "2026-11-17T13:00:05.646Z",
    "issuer": "Moreld ASA",
    "ticker": "MORLD",
@@ -3028,10 +5758,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686707",
    "duplicate_of": null,
-   "score": -1.59
+   "signals": {
+    "mot_strommen": {
+     "r20": 13.4,
+     "r60": 9.7,
+     "fra_bunn": 70.4,
+     "fra_topp": -1.7,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 49.5,
+     "first": false,
+     "level": "middels"
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 12,
+     "r_since_report": 8.1
+    },
+    "storrelse": {
+     "adv_nok": 7307047,
+     "cat": "mellomstor",
+     "pct_of_adv": 18.3
+    },
+    "etter_kjop": {
+     "price_now": 29.05,
+     "date": "2026-12-01",
+     "chg": 7.4,
+     "near": false
+    }
+   },
+   "score": -1.59,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.59
+    ]
+   ]
   },
   {
    "messageId": 686704,
+   "name": "Eivind Dragesund Rørvik",
+   "name_key": "eivind rørvik",
    "published": "2026-11-17T12:56:47.381Z",
    "issuer": "Heder Bank ASA",
    "ticker": "HEDER",
@@ -3062,10 +5830,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686704",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686689,
+   "name": "Business Unit Director Oceans Peter",
+   "name_key": "business peter",
    "published": "2026-11-17T10:15:32.454Z",
    "issuer": "NORBIT ASA",
    "ticker": "NORBT",
@@ -3096,10 +5867,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686689",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686671,
+   "name": "Ole Henry Slorer",
+   "name_key": "ole slorer",
    "published": "2026-11-17T07:45:05.902Z",
    "issuer": "Moreld ASA",
    "ticker": "MORLD",
@@ -3125,10 +5899,43 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686671",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": 14.4,
+     "r60": 12.5,
+     "fra_bunn": 72.6,
+     "fra_topp": -0.4,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.7,
+     "first": false,
+     "level": "minimal"
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 11,
+     "r_since_report": 9.5
+    },
+    "storrelse": {
+     "adv_nok": 7339879,
+     "cat": "mellomstor",
+     "pct_of_adv": 0.2
+    },
+    "etter_kjop": {
+     "price_now": 29.05,
+     "date": "2026-12-01",
+     "chg": 7.4,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686633,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-16T17:00:09.281Z",
    "issuer": "Bouvet ASA",
    "ticker": "BOUV",
@@ -3161,10 +5968,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686633",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686632,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-16T17:00:04.888Z",
    "issuer": "Bouvet ASA",
    "ticker": "BOUV",
@@ -3194,10 +6004,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686632",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686624,
+   "name": "Nicholas John Robert Walker",
+   "name_key": "nicholas walker",
    "published": "2026-11-16T15:56:44.247Z",
    "issuer": "Vår Energi ASA",
    "ticker": "VAR",
@@ -3226,10 +6039,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686624",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686609,
+   "name": "Bartosz Leoszewski",
+   "name_key": "bartosz leoszewski",
    "published": "2026-11-16T13:49:05.788Z",
    "issuer": "Techstep ASA",
    "ticker": "TECH",
@@ -3259,10 +6075,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686609",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686601,
+   "name": "DAVID TORVIK TØNNE",
+   "name_key": "david tønne",
    "published": "2026-11-16T12:05:17.619Z",
    "issuer": "Aker BP ASA",
    "ticker": "AKRBP",
@@ -3294,10 +6113,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686601",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686600,
+   "name": "Christan Bekken",
+   "name_key": "christan bekken",
    "published": "2026-11-16T12:03:44.424Z",
    "issuer": "BEWi ASA",
    "ticker": "BEWI",
@@ -3329,10 +6151,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686600",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686599,
+   "name": "Management Team",
+   "name_key": "management team",
    "published": "2026-11-16T12:02:44.099Z",
    "issuer": "Aker BP ASA",
    "ticker": "AKRBP",
@@ -3365,10 +6190,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686599",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686566,
+   "name": "Sten Kirkbak",
+   "name_key": "sten kirkbak",
    "published": "2026-11-16T09:30:06.934Z",
    "issuer": "Xplora Technologies AS",
    "ticker": "XPLRA",
@@ -3394,10 +6222,72 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686566",
    "duplicate_of": null,
-   "score": 4.21
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Knut Stålen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 11.0,
+     "r60": -0.8,
+     "fra_bunn": 18.4,
+     "fra_topp": -58.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.7,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [
+      "2024"
+     ],
+     "last_person": "2026-08-19",
+     "last_company": "2026-08-20",
+     "company_buys_3y": 8,
+     "person_buys_3y": 5
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 4,
+     "r_since_report": 3.1
+    },
+    "storrelse": {
+     "adv_nok": 5259492,
+     "cat": "mellomstor",
+     "pct_of_adv": 4.8
+    },
+    "etter_kjop": {
+     "price_now": 24.4,
+     "date": "2026-12-01",
+     "chg": -7.8,
+     "near": false
+    }
+   },
+   "score": 4.71,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.21
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ]
+   ]
   },
   {
    "messageId": 686516,
+   "name": "Espen Lühr",
+   "name_key": "espen lühr",
    "published": "2026-11-13T16:00:00.000Z",
    "issuer": "Kongsberg Gruppen ASA",
    "ticker": "KOG",
@@ -3423,10 +6313,43 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686516",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": 7.7,
+     "r60": 7.8,
+     "fra_bunn": 48.2,
+     "fra_topp": -19.8,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 18.9,
+     "first": false,
+     "level": "middels"
+    },
+    "tidspunkt": {
+     "report": "2026-03-23",
+     "days_after": 235,
+     "r_since_report": -15.2
+    },
+    "storrelse": {
+     "adv_nok": 408314440,
+     "cat": "stor",
+     "pct_of_adv": 0.0
+    },
+    "etter_kjop": {
+     "price_now": 364.7,
+     "date": "2026-12-01",
+     "chg": 7.0,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686515,
+   "name": "Espen Lühr",
+   "name_key": "espen lühr",
    "published": "2026-11-13T16:00:00.000Z",
    "issuer": "Kongsberg Gruppen ASA",
    "ticker": "KOG",
@@ -3452,10 +6375,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686515",
    "duplicate_of": "686516",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686503,
+   "name": "Magnus Johannesen",
+   "name_key": "magnus johannesen",
    "published": "2026-11-13T14:02:04.799Z",
    "issuer": "Grieg Seafood ASA",
    "ticker": "GSF",
@@ -3481,10 +6407,66 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686503",
    "duplicate_of": null,
-   "score": 2.35
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Kathleen Offman Mathisen",
+      "Piotr C. Wingaard"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -0.9,
+     "r60": -21.8,
+     "fra_bunn": 3.0,
+     "fra_topp": -70.4,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-05-28",
+     "last_company": "2026-09-06",
+     "company_buys_3y": 4,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 78,
+     "r_since_report": -24.5
+    },
+    "storrelse": {
+     "adv_nok": 10590931,
+     "cat": "mellomstor",
+     "pct_of_adv": 1.4
+    },
+    "etter_kjop": {
+     "price_now": 21.36,
+     "date": "2026-12-01",
+     "chg": -8.4,
+     "near": false
+    }
+   },
+   "score": 4.85,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.35
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 686501,
+   "name": "Viveka Ekberg",
+   "name_key": "viveka ekberg",
    "published": "2026-11-13T13:52:56.428Z",
    "issuer": "AutoStore Holdings Ltd.",
    "ticker": "AUTO",
@@ -3510,10 +6492,43 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686501",
    "duplicate_of": null,
-   "score": -1.39
+   "signals": {
+    "mot_strommen": {
+     "r20": 4.4,
+     "r60": 1.2,
+     "fra_bunn": 74.5,
+     "fra_topp": -6.6,
+     "mot": false
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 8,
+     "r_since_report": 8.1
+    },
+    "storrelse": {
+     "adv_nok": 103392104,
+     "cat": "stor",
+     "pct_of_adv": 0.7
+    },
+    "etter_kjop": {
+     "price_now": 16.94,
+     "date": "2026-12-01",
+     "chg": 4.8,
+     "near": false
+    }
+   },
+   "score": -1.39,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.39
+    ]
+   ]
   },
   {
    "messageId": 686498,
+   "name": "Mimi Berdal",
+   "name_key": "mimi berdal",
    "published": "2026-11-13T13:15:05.680Z",
    "issuer": "Goodtech ASA",
    "ticker": "GOD",
@@ -3539,10 +6554,82 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686498",
    "duplicate_of": null,
-   "score": 1.76
+   "signals": {
+    "klynge": {
+     "n": 6,
+     "names": [
+      "Frode Haugli",
+      "Margrethe Hauge",
+      "Rachid Bendriss",
+      "Stefano Bardellotto",
+      "Åge Westbø"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -5.3,
+     "r60": 4.3,
+     "fra_bunn": 58.6,
+     "fra_topp": -19.6,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 13.7,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-03",
+     "company_buys_3y": 12,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 14,
+     "r_since_report": -8.9
+    },
+    "storrelse": {
+     "adv_nok": 2599670,
+     "cat": "liten",
+     "pct_of_adv": 3.9
+    },
+    "etter_kjop": {
+     "price_now": 15.35,
+     "date": "2026-12-01",
+     "chg": 6.6,
+     "near": false
+    }
+   },
+   "score": 5.76,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.76
+    ],
+    [
+     "Klynge (6 innsidere)",
+     2.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 686494,
+   "name": "Trond K. Johannessen",
+   "name_key": "trond johannessen",
    "published": "2026-11-13T12:29:03.365Z",
    "issuer": "Pexip Holding ASA",
    "ticker": "PEXIP",
@@ -3568,10 +6655,75 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686494",
    "duplicate_of": null,
-   "score": 4.63
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Audhild Andersen Randa",
+      "B. After"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -7.6,
+     "r60": -10.9,
+     "fra_bunn": 27.3,
+     "fra_topp": -16.8,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.7,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-09",
+     "company_buys_3y": 41,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 8,
+     "r_since_report": -4.0
+    },
+    "storrelse": {
+     "adv_nok": 11389831,
+     "cat": "mellomstor",
+     "pct_of_adv": 3.1
+    },
+    "etter_kjop": {
+     "price_now": 73.8,
+     "date": "2026-12-01",
+     "chg": 5.3,
+     "near": false
+    }
+   },
+   "score": 6.63,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.63
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 686477,
+   "name": "Magnus Johannesen",
+   "name_key": "magnus johannesen",
    "published": "2026-11-13T11:52:06.528Z",
    "issuer": "Grieg Seafood ASA",
    "ticker": "GSF",
@@ -3597,10 +6749,66 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686477",
    "duplicate_of": null,
-   "score": 2.8
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Kathleen Offman Mathisen",
+      "Piotr C. Wingaard"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -0.9,
+     "r60": -21.8,
+     "fra_bunn": 3.0,
+     "fra_topp": -70.4,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-05-28",
+     "last_company": "2026-09-06",
+     "company_buys_3y": 4,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 78,
+     "r_since_report": -24.5
+    },
+    "storrelse": {
+     "adv_nok": 10590931,
+     "cat": "mellomstor",
+     "pct_of_adv": 2.4
+    },
+    "etter_kjop": {
+     "price_now": 21.36,
+     "date": "2026-12-01",
+     "chg": -5.8,
+     "near": false
+    }
+   },
+   "score": 5.3,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.8
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 686476,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-13T11:41:17.652Z",
    "issuer": "Vend Marketplaces ASA",
    "ticker": "VEND",
@@ -3631,10 +6839,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686476",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686474,
+   "name": "Jane Kim Gravbråten",
+   "name_key": "jane gravbråten",
    "published": "2026-11-13T10:41:51.999Z",
    "issuer": "SpareBank 1 Ringerike Hadeland",
    "ticker": "RING",
@@ -3660,10 +6871,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686474",
    "duplicate_of": null,
-   "score": -2.24
+   "signals": {
+    "mot_strommen": {
+     "r20": 1.1,
+     "r60": 2.3,
+     "fra_bunn": 17.9,
+     "fra_topp": -7.6,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 100.0,
+     "first": false,
+     "level": "stor"
+    },
+    "tidspunkt": {
+     "report": "2026-08-13",
+     "days_after": 92,
+     "r_since_report": 4.2
+    },
+    "storrelse": {
+     "adv_nok": 678764,
+     "cat": "liten",
+     "pct_of_adv": 1413.0
+    },
+    "etter_kjop": {
+     "price_now": 451.0,
+     "date": "2026-12-01",
+     "chg": 1.1,
+     "near": true
+    }
+   },
+   "score": -2.24,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -2.24
+    ]
+   ]
   },
   {
    "messageId": 686463,
+   "name": "Håkon Astrup",
+   "name_key": "håkon astrup",
    "published": "2026-11-13T09:01:22.060Z",
    "issuer": "Pareto Bank ASA",
    "ticker": "PARB",
@@ -3689,10 +6938,74 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686463",
    "duplicate_of": null,
-   "score": 1.69
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Vegard Toverud"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -1.8,
+     "r60": -17.3,
+     "fra_bunn": 6.2,
+     "fra_topp": -45.3,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 148.1,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-07-17",
+     "last_company": "2026-11-10",
+     "company_buys_3y": 10,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-10-29",
+     "days_after": 15,
+     "r_since_report": -2.2
+    },
+    "storrelse": {
+     "adv_nok": 7495709,
+     "cat": "mellomstor",
+     "pct_of_adv": 6.6
+    },
+    "etter_kjop": {
+     "price_now": 47.05,
+     "date": "2026-12-01",
+     "chg": -4.9,
+     "near": false
+    }
+   },
+   "score": 4.69,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.69
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 686462,
+   "name": "Rosa Stensen",
+   "name_key": "rosa stensen",
    "published": "2026-11-13T08:43:49.880Z",
    "issuer": "Huddly AS",
    "ticker": "HDLY",
@@ -3718,10 +7031,52 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686462",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Stein Ove Eriksen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -53.9,
+     "r60": -63.0,
+     "fra_bunn": 0.0,
+     "fra_topp": -70.0,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-11",
+     "company_buys_3y": 23,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 8,
+     "r_since_report": -48.3
+    },
+    "storrelse": {
+     "adv_nok": 1855828,
+     "cat": "liten",
+     "pct_of_adv": 2.7
+    },
+    "etter_kjop": {
+     "price_now": 10.3,
+     "date": "2026-12-01",
+     "chg": -6.0,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686453,
+   "name": "Managing Director",
+   "name_key": "managing director",
    "published": "2026-11-13T07:27:54.514Z",
    "issuer": "Cetus Maritime Holdings Limited",
    "ticker": "CTUS",
@@ -3754,10 +7109,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686453",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686425,
+   "name": "Trygve Bruland",
+   "name_key": "trygve bruland",
    "published": "2026-11-12T20:15:05.629Z",
    "issuer": "Xplora Technologies AS",
    "ticker": "XPLRA",
@@ -3783,10 +7141,43 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686425",
    "duplicate_of": null,
-   "score": -2.42
+   "signals": {
+    "mot_strommen": {
+     "r20": 18.2,
+     "r60": 11.7,
+     "fra_bunn": 25.3,
+     "fra_topp": -55.5,
+     "mot": false
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 0,
+     "r_since_report": 9.1
+    },
+    "storrelse": {
+     "adv_nok": 5529707,
+     "cat": "mellomstor",
+     "pct_of_adv": 308.0
+    },
+    "etter_kjop": {
+     "price_now": 24.4,
+     "date": "2026-12-01",
+     "chg": -5.4,
+     "near": false
+    }
+   },
+   "score": -2.42,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -2.42
+    ]
+   ]
   },
   {
    "messageId": 686420,
+   "name": "Pierre Craen",
+   "name_key": "pierre craen",
    "published": "2026-11-12T17:16:05.219Z",
    "issuer": "poLight ASA",
    "ticker": "PLT",
@@ -3814,10 +7205,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686420",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686404,
+   "name": "Vegard Kristiansen",
+   "name_key": "vegard kristiansen",
    "published": "2026-11-12T13:56:03.859Z",
    "issuer": "Norwegian Block Exchange AS",
    "ticker": "NBX",
@@ -3846,10 +7240,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686404",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686311,
+   "name": "Thorodd Bakken",
+   "name_key": "thorodd bakken",
    "published": "2026-11-12T10:27:13.206Z",
    "issuer": "Pareto Bank ASA",
    "ticker": "PARB",
@@ -3875,10 +7272,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686311",
    "duplicate_of": null,
-   "score": -1.28
+   "signals": {
+    "mot_strommen": {
+     "r20": 0.6,
+     "r60": -15.8,
+     "fra_bunn": 7.9,
+     "fra_topp": -44.5,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 100.0,
+     "first": false,
+     "level": "stor"
+    },
+    "tidspunkt": {
+     "report": "2026-10-29",
+     "days_after": 13,
+     "r_since_report": -0.6
+    },
+    "storrelse": {
+     "adv_nok": 7532740,
+     "cat": "mellomstor",
+     "pct_of_adv": 6.7
+    },
+    "etter_kjop": {
+     "price_now": 47.05,
+     "date": "2026-12-01",
+     "chg": -7.4,
+     "near": false
+    }
+   },
+   "score": -1.28,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.28
+    ]
+   ]
   },
   {
    "messageId": 686251,
+   "name": "Stefan H.A. Meichsner",
+   "name_key": "stefan meichsner",
    "published": "2026-11-11T19:33:55.171Z",
    "issuer": "MPC Energy Solutions N.V.",
    "ticker": "MPCES",
@@ -3904,10 +7339,54 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686251",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -23.0,
+     "r60": -88.6,
+     "fra_bunn": 0.0,
+     "fra_topp": -89.6,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": null,
+     "first": true,
+     "level": "første"
+    },
+    "rutine": {
+     "kind": "rutine",
+     "years_same_month": [
+      "2024",
+      "2025"
+     ],
+     "last_person": "2025-11-10",
+     "last_company": "2026-08-20",
+     "company_buys_3y": 5,
+     "person_buys_3y": 4
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 6,
+     "r_since_report": -0.7
+    },
+    "storrelse": {
+     "adv_nok": 352931,
+     "cat": "liten",
+     "pct_of_adv": 21.4
+    },
+    "etter_kjop": {
+     "price_now": 1.48,
+     "date": "2026-12-01",
+     "chg": -2.0,
+     "near": true
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686231,
+   "name": "Torodd Gøystdal",
+   "name_key": "torodd gøystdal",
    "published": "2026-11-11T13:29:05.251Z",
    "issuer": "SATS ASA",
    "ticker": "SATS",
@@ -3933,10 +7412,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686231",
    "duplicate_of": null,
-   "score": -1.57
+   "signals": {
+    "mot_strommen": {
+     "r20": 9.8,
+     "r60": -3.3,
+     "fra_bunn": 28.2,
+     "fra_topp": -3.7,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 49.8,
+     "first": false,
+     "level": "middels"
+    },
+    "tidspunkt": {
+     "report": "2026-10-27",
+     "days_after": 15,
+     "r_since_report": 5.9
+    },
+    "storrelse": {
+     "adv_nok": 17623280,
+     "cat": "mellomstor",
+     "pct_of_adv": 79.7
+    },
+    "etter_kjop": {
+     "price_now": 45.7,
+     "date": "2026-12-01",
+     "chg": 0.8,
+     "near": true
+    }
+   },
+   "score": -1.57,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.57
+    ]
+   ]
   },
   {
    "messageId": 686208,
+   "name": "Hans-Jørgen Wibstad",
+   "name_key": "hans-jørgen wibstad",
    "published": "2026-11-11T10:31:17.572Z",
    "issuer": "Multiconsult ASA",
    "ticker": "MULTI",
@@ -3962,10 +7479,74 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686208",
    "duplicate_of": null,
-   "score": 2.6
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Tove Raanes"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 0.9,
+     "r60": -9.0,
+     "fra_bunn": 4.2,
+     "fra_topp": -26.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 57.7,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-11-06",
+     "last_company": "2026-11-06",
+     "company_buys_3y": 6,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-11-03",
+     "days_after": 8,
+     "r_since_report": -4.0
+    },
+    "storrelse": {
+     "adv_nok": 3172194,
+     "cat": "liten",
+     "pct_of_adv": 6.3
+    },
+    "etter_kjop": {
+     "price_now": 133.8,
+     "date": "2026-12-01",
+     "chg": 1.1,
+     "near": true
+    }
+   },
+   "score": 5.1,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.6
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 686200,
+   "name": "Stein Ove Eriksen",
+   "name_key": "stein eriksen",
    "published": "2026-11-11T09:15:28.103Z",
    "issuer": "Huddly AS",
    "ticker": "HDLY",
@@ -3991,10 +7572,86 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686200",
    "duplicate_of": null,
-   "score": 2.02
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Rosa Stensen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -48.9,
+     "r60": -59.6,
+     "fra_bunn": 5.6,
+     "fra_topp": -67.7,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 1.2,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-09-21",
+     "company_buys_3y": 22,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 6,
+     "r_since_report": -44.3
+    },
+    "storrelse": {
+     "adv_nok": 1628610,
+     "cat": "liten",
+     "pct_of_adv": 6.3
+    },
+    "etter_kjop": {
+     "price_now": 10.3,
+     "date": "2026-12-01",
+     "chg": 1.0,
+     "near": true
+    }
+   },
+   "score": 6.02,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.02
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.5
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 686142,
+   "name": "S. Carl-Johan Hultenheim",
+   "name_key": "carl-johan hultenheim",
    "published": "2026-11-10T17:05:56.514Z",
    "issuer": "Atea ASA",
    "ticker": "ATEA",
@@ -4024,10 +7681,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686142",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686139,
+   "name": "Jonas Edén",
+   "name_key": "jonas edén",
    "published": "2026-11-10T16:00:00.000Z",
    "issuer": "Telenor ASA",
    "ticker": "TEL",
@@ -4055,10 +7715,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686139",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686138,
+   "name": "Jonas Edén",
+   "name_key": "jonas edén",
    "published": "2026-11-10T16:00:00.000Z",
    "issuer": "Telenor ASA",
    "ticker": "TEL",
@@ -4086,10 +7749,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686138",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686137,
+   "name": "Håkon Volldal",
+   "name_key": "håkon volldal",
    "published": "2026-11-10T15:47:07.456Z",
    "issuer": "Elopak ASA",
    "ticker": "ELO",
@@ -4115,10 +7781,55 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686137",
    "duplicate_of": null,
-   "score": 5.98
+   "signals": {
+    "mot_strommen": {
+     "r20": 1.1,
+     "r60": 4.7,
+     "fra_bunn": 7.7,
+     "fra_topp": -35.9,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-08-19",
+     "company_buys_3y": 6,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-27",
+     "days_after": 14,
+     "r_since_report": 6.3
+    },
+    "storrelse": {
+     "adv_nok": 13436976,
+     "cat": "mellomstor",
+     "pct_of_adv": 7.3
+    },
+    "etter_kjop": {
+     "price_now": 37.85,
+     "date": "2026-12-01",
+     "chg": 5.7,
+     "near": false
+    }
+   },
+   "score": 6.98,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     5.98
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 686134,
+   "name": "Vegard Toverud",
+   "name_key": "vegard toverud",
    "published": "2026-11-10T14:13:22.724Z",
    "issuer": "Pareto Bank ASA",
    "ticker": "PARB",
@@ -4144,10 +7855,78 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686134",
    "duplicate_of": null,
-   "score": 1.69
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Håkon Astrup"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -4.6,
+     "r60": -16.9,
+     "fra_bunn": 6.6,
+     "fra_topp": -45.1,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 21.0,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": "2025-04-30",
+     "last_company": "2026-07-21",
+     "company_buys_3y": 9,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-10-29",
+     "days_after": 12,
+     "r_since_report": -1.8
+    },
+    "storrelse": {
+     "adv_nok": 7212157,
+     "cat": "mellomstor",
+     "pct_of_adv": 6.8
+    },
+    "etter_kjop": {
+     "price_now": 47.05,
+     "date": "2026-12-01",
+     "chg": -3.8,
+     "near": false
+    }
+   },
+   "score": 5.19,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.69
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 686098,
+   "name": "Senior Management",
+   "name_key": "senior management",
    "published": "2026-11-10T10:45:19.772Z",
    "issuer": "ArcticZymes Technologies ASA",
    "ticker": "AZT",
@@ -4180,10 +7959,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686098",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 686044,
+   "name": "Jane Kim Gravbråten",
+   "name_key": "jane gravbråten",
    "published": "2026-11-09T14:57:51.483Z",
    "issuer": "SpareBank 1 Ringerike Hadeland",
    "ticker": "RING",
@@ -4209,10 +7991,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686044",
    "duplicate_of": null,
-   "score": -2.21
+   "signals": {
+    "mot_strommen": {
+     "r20": -0.4,
+     "r60": 0.3,
+     "fra_bunn": 17.7,
+     "fra_topp": -8.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 48.2,
+     "first": false,
+     "level": "middels"
+    },
+    "tidspunkt": {
+     "report": "2026-08-13",
+     "days_after": 88,
+     "r_since_report": 3.7
+    },
+    "storrelse": {
+     "adv_nok": 571957,
+     "cat": "liten",
+     "pct_of_adv": 1554.3
+    },
+    "etter_kjop": {
+     "price_now": 451.0,
+     "date": "2026-12-01",
+     "chg": 1.5,
+     "near": true
+    }
+   },
+   "score": -2.21,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -2.21
+    ]
+   ]
   },
   {
    "messageId": 686028,
+   "name": "Viveka Ekberg",
+   "name_key": "viveka ekberg",
    "published": "2026-11-09T12:55:38.154Z",
    "issuer": "AutoStore Holdings Ltd.",
    "ticker": "AUTO",
@@ -4243,10 +8063,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/686028",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685982,
+   "name": "B. After",
+   "name_key": null,
    "published": "2026-11-09T07:30:45.974Z",
    "issuer": "Pexip Holding ASA",
    "ticker": "PEXIP",
@@ -4272,10 +8095,83 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685982",
    "duplicate_of": null,
-   "score": 2.99
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Audhild Andersen Randa",
+      "Trond K. Johannessen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -14.6,
+     "r60": -18.0,
+     "fra_bunn": 18.8,
+     "fra_topp": -22.3,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 0.4,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-08-31",
+     "company_buys_3y": 40,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 1,
+     "r_since_report": -10.4
+    },
+    "storrelse": {
+     "adv_nok": 10962305,
+     "cat": "mellomstor",
+     "pct_of_adv": 9.0
+    },
+    "etter_kjop": {
+     "price_now": 73.8,
+     "date": "2026-12-01",
+     "chg": 11.9,
+     "near": false
+    }
+   },
+   "score": 6.49,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.99
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.5
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 685942,
+   "name": "Kjersti Wiklund",
+   "name_key": "kjersti wiklund",
    "published": "2026-11-06T18:36:01.879Z",
    "issuer": "AutoStore Holdings Ltd.",
    "ticker": "AUTO",
@@ -4306,10 +8202,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685942",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685941,
+   "name": "Harald Arnet",
+   "name_key": "harald arnet",
    "published": "2026-11-06T18:18:16.360Z",
    "issuer": "Techstep ASA",
    "ticker": "TECH",
@@ -4339,10 +8238,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685941",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685887,
+   "name": "Hans-Jørgen Wibstad",
+   "name_key": "hans-jørgen wibstad",
    "published": "2026-11-06T10:42:09.623Z",
    "issuer": "Multiconsult ASA",
    "ticker": "MULTI",
@@ -4368,10 +8270,82 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685887",
    "duplicate_of": null,
-   "score": 2.97
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Tove Raanes"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -2.4,
+     "r60": -14.1,
+     "fra_bunn": 2.0,
+     "fra_topp": -27.5,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 883.5,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-02-11",
+     "company_buys_3y": 5,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-03",
+     "days_after": 3,
+     "r_since_report": -6.0
+    },
+    "storrelse": {
+     "adv_nok": 3202434,
+     "cat": "liten",
+     "pct_of_adv": 9.5
+    },
+    "etter_kjop": {
+     "price_now": 133.8,
+     "date": "2026-12-01",
+     "chg": 3.4,
+     "near": false
+    }
+   },
+   "score": 6.97,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.97
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 685882,
+   "name": "Pierre Craen",
+   "name_key": "pierre craen",
    "published": "2026-11-06T09:31:05.533Z",
    "issuer": "poLight ASA",
    "ticker": "PLT",
@@ -4400,10 +8374,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685882",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685879,
+   "name": "Njaal Kind",
+   "name_key": "njaal kind",
    "published": "2026-11-06T09:27:32.691Z",
    "issuer": "Gentian Diagnostics ASA",
    "ticker": "GENT",
@@ -4436,10 +8413,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685879",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685874,
+   "name": "Jostein Sørvoll",
+   "name_key": "jostein sørvoll",
    "published": "2026-11-06T08:26:05.198Z",
    "issuer": "Protector Forsikring ASA",
    "ticker": "PROT",
@@ -4465,10 +8445,57 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685874",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Arve Ree"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 13.6,
+     "r60": -6.9,
+     "fra_bunn": 18.1,
+     "fra_topp": -15.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.0,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-08-13",
+     "last_company": "2026-11-05",
+     "company_buys_3y": 24,
+     "person_buys_3y": 2
+    },
+    "tidspunkt": {
+     "report": "2026-10-21",
+     "days_after": 16,
+     "r_since_report": 9.4
+    },
+    "storrelse": {
+     "adv_nok": 45187657,
+     "cat": "mellomstor",
+     "pct_of_adv": 0.1
+    },
+    "etter_kjop": {
+     "price_now": 497.6,
+     "date": "2026-12-01",
+     "chg": 6.8,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685831,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-05T17:47:43.991Z",
    "issuer": "Hofseth BioCare ASA",
    "ticker": "HBC",
@@ -4501,10 +8528,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685831",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685830,
+   "name": "Torodd Gøystdal",
+   "name_key": "torodd gøystdal",
    "published": "2026-11-05T17:43:04.482Z",
    "issuer": "SATS ASA",
    "ticker": "SATS",
@@ -4530,10 +8560,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685830",
    "duplicate_of": null,
-   "score": -1.56
+   "signals": {
+    "mot_strommen": {
+     "r20": 8.9,
+     "r60": 9.3,
+     "fra_bunn": 25.5,
+     "fra_topp": -5.8,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 32.1,
+     "first": false,
+     "level": "middels"
+    },
+    "tidspunkt": {
+     "report": "2026-10-27",
+     "days_after": 9,
+     "r_since_report": 3.6
+    },
+    "storrelse": {
+     "adv_nok": 19285898,
+     "cat": "mellomstor",
+     "pct_of_adv": 69.8
+    },
+    "etter_kjop": {
+     "price_now": 45.7,
+     "date": "2026-12-01",
+     "chg": 3.0,
+     "near": true
+    }
+   },
+   "score": -1.56,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.56
+    ]
+   ]
   },
   {
    "messageId": 685825,
+   "name": "Gaute Kristian Gjelsten",
+   "name_key": "gaute gjelsten",
    "published": "2026-11-05T16:08:26.781Z",
    "issuer": "Bonheur ASA",
    "ticker": "BONHR",
@@ -4559,10 +8627,64 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685825",
    "duplicate_of": null,
-   "score": 4.01
+   "signals": {
+    "mot_strommen": {
+     "r20": -0.8,
+     "r60": 10.1,
+     "fra_bunn": 24.8,
+     "fra_topp": -5.2,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": null,
+     "first": true,
+     "level": "første"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-07-10",
+     "company_buys_3y": 2,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-07-09",
+     "days_after": 119,
+     "r_since_report": 19.1
+    },
+    "storrelse": {
+     "adv_nok": 6502861,
+     "cat": "mellomstor",
+     "pct_of_adv": 30.1
+    },
+    "etter_kjop": {
+     "price_now": 290.5,
+     "date": "2026-12-01",
+     "chg": 10.0,
+     "near": false
+    }
+   },
+   "score": 5.76,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.01
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.75
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 685824,
+   "name": "Arve Ree",
+   "name_key": "arve ree",
    "published": "2026-11-05T15:52:04.745Z",
    "issuer": "Protector Forsikring ASA",
    "ticker": "PROT",
@@ -4588,10 +8710,72 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685824",
    "duplicate_of": null,
-   "score": 5.06
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Jostein Sørvoll"
+     ]
+    },
+    "mot_strommen": {
+     "r20": 18.1,
+     "r60": -5.3,
+     "fra_bunn": 18.1,
+     "fra_topp": -15.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.3,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [
+      "2025"
+     ],
+     "last_person": "2026-06-04",
+     "last_company": "2026-09-02",
+     "company_buys_3y": 23,
+     "person_buys_3y": 13
+    },
+    "tidspunkt": {
+     "report": "2026-10-21",
+     "days_after": 15,
+     "r_since_report": 9.4
+    },
+    "storrelse": {
+     "adv_nok": 45009356,
+     "cat": "mellomstor",
+     "pct_of_adv": 52.5
+    },
+    "etter_kjop": {
+     "price_now": 497.6,
+     "date": "2026-12-01",
+     "chg": 5.3,
+     "near": false
+    }
+   },
+   "score": 5.56,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     5.06
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ]
+   ]
   },
   {
    "messageId": 685822,
+   "name": "Andreas Hansson",
+   "name_key": "andreas hansson",
    "published": "2026-11-05T15:20:00.272Z",
    "issuer": "AutoStore Holdings Ltd.",
    "ticker": "AUTO",
@@ -4624,10 +8808,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685822",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685808,
+   "name": "Andreas Hansson",
+   "name_key": "andreas hansson",
    "published": "2026-11-05T13:35:39.880Z",
    "issuer": "AutoStore Holdings Ltd.",
    "ticker": "AUTO",
@@ -4658,10 +8845,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685808",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685734,
+   "name": "Torodd Gøystdal",
+   "name_key": "torodd gøystdal",
    "published": "2026-11-05T10:39:05.023Z",
    "issuer": "SATS ASA",
    "ticker": "SATS",
@@ -4687,10 +8877,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685734",
    "duplicate_of": null,
-   "score": -1.38
+   "signals": {
+    "mot_strommen": {
+     "r20": 8.9,
+     "r60": 9.3,
+     "fra_bunn": 25.5,
+     "fra_topp": -5.8,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 11.7,
+     "first": false,
+     "level": "liten"
+    },
+    "tidspunkt": {
+     "report": "2026-10-27",
+     "days_after": 9,
+     "r_since_report": 3.6
+    },
+    "storrelse": {
+     "adv_nok": 19285898,
+     "cat": "mellomstor",
+     "pct_of_adv": 29.2
+    },
+    "etter_kjop": {
+     "price_now": 45.7,
+     "date": "2026-12-01",
+     "chg": 1.4,
+     "near": true
+    }
+   },
+   "score": -1.38,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.38
+    ]
+   ]
   },
   {
    "messageId": 685733,
+   "name": "Torgeir Nøkleby",
+   "name_key": "torgeir nøkleby",
    "published": "2026-11-05T10:15:00.000Z",
    "issuer": "Skue Sparebank",
    "ticker": "SKUE",
@@ -4716,10 +8944,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685733",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": 4.1,
+     "r60": 7.5,
+     "fra_bunn": 16.1,
+     "fra_topp": -1.4,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [
+      "2025"
+     ],
+     "last_person": "2025-11-14",
+     "last_company": "2026-09-29",
+     "company_buys_3y": 10,
+     "person_buys_3y": 3
+    },
+    "tidspunkt": {
+     "report": "2026-08-13",
+     "days_after": 84,
+     "r_since_report": 8.8
+    },
+    "storrelse": {
+     "adv_nok": 1110368,
+     "cat": "liten",
+     "pct_of_adv": 6.3
+    },
+    "etter_kjop": {
+     "price_now": 345.0,
+     "date": "2026-12-01",
+     "chg": -1.4,
+     "near": true
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685732,
+   "name": "Andreas Hansson",
+   "name_key": "andreas hansson",
    "published": "2026-11-05T10:07:30.261Z",
    "issuer": "AutoStore Holdings Ltd.",
    "ticker": "AUTO",
@@ -4745,10 +9011,63 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685732",
    "duplicate_of": null,
-   "score": 2.34
+   "signals": {
+    "mot_strommen": {
+     "r20": -11.2,
+     "r60": -14.4,
+     "fra_bunn": 55.1,
+     "fra_topp": -17.0,
+     "mot": true
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-08-27",
+     "company_buys_3y": 2,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 0,
+     "r_since_report": -3.9
+    },
+    "storrelse": {
+     "adv_nok": 116974377,
+     "cat": "stor",
+     "pct_of_adv": 0.3
+    },
+    "etter_kjop": {
+     "price_now": 16.94,
+     "date": "2026-12-01",
+     "chg": 16.0,
+     "near": false
+    }
+   },
+   "score": 3.84,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.34
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Stort, likvid selskap",
+     -0.5
+    ]
+   ]
   },
   {
    "messageId": 685647,
+   "name": "Norge's de",
+   "name_key": "norge's de",
    "published": "2026-11-04T21:46:33.410Z",
    "issuer": "Sparebanken Norge",
    "ticker": "SBNOR",
@@ -4779,10 +9098,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685647",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685646,
+   "name": null,
+   "name_key": null,
    "published": "2026-11-04T21:46:33.379Z",
    "issuer": "Sparebanken Norge",
    "ticker": "SBNOR",
@@ -4812,10 +9134,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685646",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685641,
+   "name": "Niki Invest Ap",
+   "name_key": "niki ap",
    "published": "2026-11-04T18:54:38.230Z",
    "issuer": "Cadeler plc",
    "ticker": "CDLR",
@@ -4846,10 +9171,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685641",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685638,
+   "name": "Anders Fjellheim",
+   "name_key": "anders fjellheim",
    "published": "2026-11-04T17:30:25.967Z",
    "issuer": "SalMar ASA",
    "ticker": "SALM",
@@ -4880,10 +9208,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685638",
    "duplicate_of": "685637",
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685637,
+   "name": "Anders Fjellheim",
+   "name_key": "anders fjellheim",
    "published": "2026-11-04T17:30:25.951Z",
    "issuer": "SalMar ASA",
    "ticker": "SALM",
@@ -4914,10 +9245,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685637",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685631,
+   "name": "Håkon Bakkevig",
+   "name_key": "håkon bakkevig",
    "published": "2026-11-04T16:55:51.650Z",
    "issuer": "Zaptec ASA",
    "ticker": "ZAP",
@@ -4943,10 +9277,64 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685631",
    "duplicate_of": null,
-   "score": 4.11
+   "signals": {
+    "mot_strommen": {
+     "r20": -11.7,
+     "r60": 13.2,
+     "fra_bunn": 146.5,
+     "fra_topp": -16.6,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 4.8,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-08-19",
+     "last_company": "2026-09-02",
+     "company_buys_3y": 7,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-11-04",
+     "days_after": 0,
+     "r_since_report": -11.8
+    },
+    "storrelse": {
+     "adv_nok": 29115527,
+     "cat": "mellomstor",
+     "pct_of_adv": 18.9
+    },
+    "etter_kjop": {
+     "price_now": 59.7,
+     "date": "2026-12-01",
+     "chg": 8.6,
+     "near": false
+    }
+   },
+   "score": 5.61,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     4.11
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 685628,
+   "name": "Mikkel Gleerup",
+   "name_key": "mikkel gleerup",
    "published": "2026-11-04T16:52:29.334Z",
    "issuer": "Cadeler plc",
    "ticker": "CDLR",
@@ -4975,10 +9363,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685628",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685623,
+   "name": "Jane Kim Gravbråten",
+   "name_key": "jane gravbråten",
    "published": "2026-11-04T15:49:10.270Z",
    "issuer": "SpareBank 1 Ringerike Hadeland",
    "ticker": "RING",
@@ -5004,10 +9395,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685623",
    "duplicate_of": null,
-   "score": -2.21
+   "signals": {
+    "mot_strommen": {
+     "r20": -1.7,
+     "r60": 2.8,
+     "fra_bunn": 16.6,
+     "fra_topp": -8.9,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 32.5,
+     "first": false,
+     "level": "middels"
+    },
+    "tidspunkt": {
+     "report": "2026-08-13",
+     "days_after": 83,
+     "r_since_report": 2.8
+    },
+    "storrelse": {
+     "adv_nok": 383935,
+     "cat": "liten",
+     "pct_of_adv": 2281.6
+    },
+    "etter_kjop": {
+     "price_now": 451.0,
+     "date": "2026-12-01",
+     "chg": 3.0,
+     "near": true
+    }
+   },
+   "score": -2.21,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -2.21
+    ]
+   ]
   },
   {
    "messageId": 685576,
+   "name": "Espen Gundersen",
+   "name_key": "espen gundersen",
    "published": "2026-11-04T10:21:06.651Z",
    "issuer": "Scatec ASA",
    "ticker": "SCATC",
@@ -5033,10 +9462,78 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685576",
    "duplicate_of": null,
-   "score": 2.47
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Finn Bjørn Ruyter"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -12.4,
+     "r60": -9.5,
+     "fra_bunn": 14.5,
+     "fra_topp": -35.2,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 50.0,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-02",
+     "company_buys_3y": 13,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 5,
+     "r_since_report": 4.8
+    },
+    "storrelse": {
+     "adv_nok": 68473034,
+     "cat": "mellomstor",
+     "pct_of_adv": 0.6
+    },
+    "etter_kjop": {
+     "price_now": 85.5,
+     "date": "2026-12-01",
+     "chg": -3.1,
+     "near": false
+    }
+   },
+   "score": 6.47,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     2.47
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 685574,
+   "name": "Vibecke Hverven",
+   "name_key": "vibecke hverven",
    "published": "2026-11-04T10:17:59.148Z",
    "issuer": "Cambi ASA",
    "ticker": "CAMBI",
@@ -5062,10 +9559,68 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685574",
    "duplicate_of": null,
-   "score": 1.99
+   "signals": {
+    "mot_strommen": {
+     "r20": 2.1,
+     "r60": 8.6,
+     "fra_bunn": 54.2,
+     "fra_topp": -2.4,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 105.0,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": null,
+     "company_buys_3y": 0,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-04-14",
+     "days_after": 204,
+     "r_since_report": 23.8
+    },
+    "storrelse": {
+     "adv_nok": 1103018,
+     "cat": "liten",
+     "pct_of_adv": 89.5
+    },
+    "etter_kjop": {
+     "price_now": 24.7,
+     "date": "2026-12-01",
+     "chg": 5.1,
+     "near": false
+    }
+   },
+   "score": 4.49,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.99
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 685567,
+   "name": "Nikolai Sigurd Lyngø",
+   "name_key": "nikolai lyngø",
    "published": "2026-11-04T08:06:18.514Z",
    "issuer": "OKEA ASA",
    "ticker": "OKEA",
@@ -5091,10 +9646,64 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685567",
    "duplicate_of": null,
-   "score": 3.97
+   "signals": {
+    "mot_strommen": {
+     "r20": 14.5,
+     "r60": 22.8,
+     "fra_bunn": 137.6,
+     "fra_topp": -6.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": null,
+     "first": true,
+     "level": "første"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-08-04",
+     "company_buys_3y": 18,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-03",
+     "days_after": 1,
+     "r_since_report": 0.5
+    },
+    "storrelse": {
+     "adv_nok": 12915253,
+     "cat": "mellomstor",
+     "pct_of_adv": 7.4
+    },
+    "etter_kjop": {
+     "price_now": 49.55,
+     "date": "2026-12-01",
+     "chg": 3.1,
+     "near": false
+    }
+   },
+   "score": 5.72,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.97
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.75
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 685519,
+   "name": "Henrik Heiberg",
+   "name_key": "henrik heiberg",
    "published": "2026-11-03T22:15:36.673Z",
    "issuer": "Bakkafrost P/f",
    "ticker": "BAKKA",
@@ -5123,10 +9732,40 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685519",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "mot_strommen": {
+     "r20": -2.4,
+     "r60": -8.9,
+     "fra_bunn": 7.9,
+     "fra_topp": -18.2,
+     "mot": false
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-08-28",
+     "company_buys_3y": 1,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-11-02",
+     "days_after": 1,
+     "r_since_report": -6.2
+    },
+    "storrelse": {
+     "adv_nok": 47760727,
+     "cat": "mellomstor",
+     "pct_of_adv": null
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685518,
+   "name": "Jane Kim Gravbråten",
+   "name_key": "jane gravbråten",
    "published": "2026-11-03T21:48:31.049Z",
    "issuer": "SpareBank 1 Ringerike Hadeland",
    "ticker": "RING",
@@ -5152,10 +9791,48 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685518",
    "duplicate_of": null,
-   "score": -1.53
+   "signals": {
+    "mot_strommen": {
+     "r20": -2.0,
+     "r60": 0.7,
+     "fra_bunn": 16.1,
+     "fra_topp": -9.3,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 3.9,
+     "first": false,
+     "level": "liten"
+    },
+    "tidspunkt": {
+     "report": "2026-08-13",
+     "days_after": 82,
+     "r_since_report": 2.3
+    },
+    "storrelse": {
+     "adv_nok": 328883,
+     "cat": "liten",
+     "pct_of_adv": 334.5
+    },
+    "etter_kjop": {
+     "price_now": 451.0,
+     "date": "2026-12-01",
+     "chg": 2.5,
+     "near": true
+    }
+   },
+   "score": -1.53,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -1.53
+    ]
+   ]
   },
   {
    "messageId": 685514,
+   "name": "Euan Shirlaw",
+   "name_key": "euan shirlaw",
    "published": "2026-11-03T16:49:33.887Z",
    "issuer": "BlueNord ASA",
    "ticker": "BNOR",
@@ -5181,10 +9858,43 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685514",
    "duplicate_of": null,
-   "score": -5.14
+   "signals": {
+    "mot_strommen": {
+     "r20": 1.9,
+     "r60": 9.7,
+     "fra_bunn": 44.8,
+     "fra_topp": -8.5,
+     "mot": false
+    },
+    "tidspunkt": {
+     "report": "2026-10-28",
+     "days_after": 6,
+     "r_since_report": -7.9
+    },
+    "storrelse": {
+     "adv_nok": 77692951,
+     "cat": "mellomstor",
+     "pct_of_adv": 34.6
+    },
+    "etter_kjop": {
+     "price_now": 512.0,
+     "date": "2026-12-01",
+     "chg": -14.1,
+     "near": false
+    }
+   },
+   "score": -5.14,
+   "score_parts": [
+    [
+     "Salg (svakere signal)",
+     -5.14
+    ]
+   ]
   },
   {
    "messageId": 685504,
+   "name": "Frode Haugli",
+   "name_key": "frode haugli",
    "published": "2026-11-03T15:15:04.264Z",
    "issuer": "Goodtech ASA",
    "ticker": "GOD",
@@ -5210,10 +9920,61 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685504",
    "duplicate_of": null,
-   "score": 0.0
+   "signals": {
+    "klynge": {
+     "n": 6,
+     "names": [
+      "Margrethe Hauge",
+      "Mimi Berdal",
+      "Rachid Bendriss",
+      "Stefano Bardellotto",
+      "Åge Westbø"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -9.2,
+     "r60": 2.1,
+     "fra_bunn": 58.9,
+     "fra_topp": -20.1,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 22.2,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-02",
+     "company_buys_3y": 9,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 4,
+     "r_since_report": -9.5
+    },
+    "storrelse": {
+     "adv_nok": 2377655,
+     "cat": "liten",
+     "pct_of_adv": 4.1
+    },
+    "etter_kjop": {
+     "price_now": 15.35,
+     "date": "2026-12-01",
+     "chg": 8.9,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685466,
+   "name": "John Matthews",
+   "name_key": "john matthews",
    "published": "2026-11-03T11:30:00.000Z",
    "issuer": "AirX Group Holdings Ltd.",
    "ticker": "AIRX",
@@ -5243,10 +10004,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685466",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685463,
+   "name": "Rights Issue",
+   "name_key": "rights issue",
    "published": "2026-11-03T11:13:48.955Z",
    "issuer": "Techstep ASA",
    "ticker": "TECH",
@@ -5277,10 +10041,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685463",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685454,
+   "name": "Stefano Bardellotto",
+   "name_key": "stefano bardellotto",
    "published": "2026-11-03T09:00:07.568Z",
    "issuer": "Goodtech ASA",
    "ticker": "GOD",
@@ -5306,10 +10073,82 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685454",
    "duplicate_of": null,
-   "score": 1.32
+   "signals": {
+    "klynge": {
+     "n": 6,
+     "names": [
+      "Frode Haugli",
+      "Margrethe Hauge",
+      "Mimi Berdal",
+      "Rachid Bendriss",
+      "Åge Westbø"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -9.2,
+     "r60": 2.1,
+     "fra_bunn": 58.9,
+     "fra_topp": -20.1,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 9.4,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": "2025-03-04",
+     "last_company": "2026-11-02",
+     "company_buys_3y": 9,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 4,
+     "r_since_report": -9.5
+    },
+    "storrelse": {
+     "adv_nok": 2377655,
+     "cat": "liten",
+     "pct_of_adv": 8.8
+    },
+    "etter_kjop": {
+     "price_now": 15.35,
+     "date": "2026-12-01",
+     "chg": 10.4,
+     "near": false
+    }
+   },
+   "score": 5.32,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.32
+    ],
+    [
+     "Klynge (6 innsidere)",
+     2.0
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 685438,
+   "name": "Åge Westbø",
+   "name_key": "åge westbø",
    "published": "2026-11-03T07:30:06.859Z",
    "issuer": "Goodtech ASA",
    "ticker": "GOD",
@@ -5335,10 +10174,86 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685438",
    "duplicate_of": null,
-   "score": 1.65
+   "signals": {
+    "klynge": {
+     "n": 6,
+     "names": [
+      "Frode Haugli",
+      "Margrethe Hauge",
+      "Mimi Berdal",
+      "Rachid Bendriss",
+      "Stefano Bardellotto"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -9.2,
+     "r60": 2.1,
+     "fra_bunn": 58.9,
+     "fra_topp": -20.1,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 0.3,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-02",
+     "company_buys_3y": 9,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 4,
+     "r_since_report": -9.5
+    },
+    "storrelse": {
+     "adv_nok": 2377655,
+     "cat": "liten",
+     "pct_of_adv": 5.3
+    },
+    "etter_kjop": {
+     "price_now": 15.35,
+     "date": "2026-12-01",
+     "chg": 10.4,
+     "near": false
+    }
+   },
+   "score": 5.15,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.65
+    ],
+    [
+     "Klynge (6 innsidere)",
+     2.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 685401,
+   "name": "Bjørn Isaksen",
+   "name_key": "bjørn isaksen",
    "published": "2026-11-02T22:45:05.678Z",
    "issuer": "Bruton Limited",
    "ticker": "BRUT",
@@ -5370,10 +10285,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685401",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685397,
+   "name": "Arne Græe",
+   "name_key": "arne græe",
    "published": "2026-11-02T20:20:06.180Z",
    "issuer": "Appear ASA",
    "ticker": "APR",
@@ -5399,10 +10317,70 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685397",
    "duplicate_of": null,
-   "score": 3.56
+   "signals": {
+    "mot_strommen": {
+     "r20": 8.6,
+     "r60": -23.0,
+     "fra_bunn": 20.9,
+     "fra_topp": -58.6,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 0.4,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [
+      "2025"
+     ],
+     "last_person": "2025-11-06",
+     "last_company": "2025-11-06",
+     "company_buys_3y": 1,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-10-29",
+     "days_after": 4,
+     "r_since_report": 1.4
+    },
+    "storrelse": {
+     "adv_nok": 2514115,
+     "cat": "liten",
+     "pct_of_adv": 94.2
+    },
+    "etter_kjop": {
+     "price_now": 36.2,
+     "date": "2026-12-01",
+     "chg": 6.5,
+     "near": false
+    }
+   },
+   "score": 4.56,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.56
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   },
   {
    "messageId": 685391,
+   "name": "Andreas Sohmen-Pao",
+   "name_key": "andreas sohmen-pao",
    "published": "2026-11-02T18:11:39.982Z",
    "issuer": "Cadeler A/S",
    "ticker": "CADLR",
@@ -5433,10 +10411,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685391",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685390,
+   "name": "Vegard Kristiansen",
+   "name_key": "vegard kristiansen",
    "published": "2026-11-02T17:43:56.244Z",
    "issuer": "Norwegian Block Exchange AS",
    "ticker": "NBX",
@@ -5465,10 +10446,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685390",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685377,
+   "name": "Finn Bjørn Ruyter",
+   "name_key": "finn ruyter",
    "published": "2026-11-02T13:33:06.473Z",
    "issuer": "Scatec ASA",
    "ticker": "SCATC",
@@ -5494,10 +10478,78 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685377",
    "duplicate_of": null,
-   "score": 3.34
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Espen Gundersen"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -17.7,
+     "r60": -9.7,
+     "fra_bunn": 9.4,
+     "fra_topp": -38.0,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": null,
+     "first": true,
+     "level": "første"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-10-30",
+     "company_buys_3y": 12,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 3,
+     "r_since_report": 0.2
+    },
+    "storrelse": {
+     "adv_nok": 65919587,
+     "cat": "mellomstor",
+     "pct_of_adv": 2.6
+    },
+    "etter_kjop": {
+     "price_now": 85.5,
+     "date": "2026-12-01",
+     "chg": 1.5,
+     "near": true
+    }
+   },
+   "score": 7.09,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.34
+    ],
+    [
+     "Klynge (2 innsidere)",
+     1.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     0.75
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 685370,
+   "name": "Kristin Helene Holth",
+   "name_key": "kristin holth",
    "published": "2026-11-02T13:16:04.156Z",
    "issuer": "Kongsberg Maritime ASA",
    "ticker": "KMAR",
@@ -5523,10 +10575,60 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685370",
    "duplicate_of": null,
-   "score": 1.23
+   "signals": {
+    "mot_strommen": {
+     "r20": -7.4,
+     "r60": 1.0,
+     "fra_bunn": 12.9,
+     "fra_topp": -10.6,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 75.0,
+     "first": false,
+     "level": "stor"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-05-07",
+     "last_company": "2026-10-30",
+     "company_buys_3y": 17,
+     "person_buys_3y": 1
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 3,
+     "r_since_report": -1.8
+    },
+    "storrelse": {
+     "adv_nok": 70411830,
+     "cat": "mellomstor",
+     "pct_of_adv": 0.2
+    },
+    "etter_kjop": {
+     "price_now": 58.06,
+     "date": "2026-12-01",
+     "chg": 1.6,
+     "near": true
+    }
+   },
+   "score": 2.23,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     1.23
+    ],
+    [
+     "I forhold til egen beholdning",
+     1.0
+    ]
+   ]
   },
   {
    "messageId": 685336,
+   "name": "Håkon Rypern Volldal",
+   "name_key": "håkon volldal",
    "published": "2026-11-02T12:46:06.692Z",
    "issuer": "Elopak ASA",
    "ticker": "ELO",
@@ -5559,10 +10661,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685336",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685330,
+   "name": "Chris Spencer",
+   "name_key": "chris spencer",
    "published": "2026-11-02T11:41:29.696Z",
    "issuer": "DNO ASA",
    "ticker": "DNO",
@@ -5593,10 +10698,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685330",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685325,
+   "name": "Trond K. Johannessen",
+   "name_key": "trond johannessen",
    "published": "2026-11-02T09:37:30.666Z",
    "issuer": "StrongPoint ASA",
    "ticker": "STRO",
@@ -5625,10 +10733,13 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685325",
    "duplicate_of": null,
-   "score": 0.0
+   "score": 0.0,
+   "score_parts": []
   },
   {
    "messageId": 685291,
+   "name": "Margrethe Hauge",
+   "name_key": "margrethe hauge",
    "published": "2026-11-02T07:00:07.476Z",
    "issuer": "Goodtech ASA",
    "ticker": "GOD",
@@ -5654,7 +10765,85 @@
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/685291",
    "duplicate_of": null,
-   "score": 3.48
+   "signals": {
+    "klynge": {
+     "n": 6,
+     "names": [
+      "Frode Haugli",
+      "Mimi Berdal",
+      "Rachid Bendriss",
+      "Stefano Bardellotto",
+      "Åge Westbø"
+     ]
+    },
+    "mot_strommen": {
+     "r20": -12.1,
+     "r60": -1.4,
+     "fra_bunn": 53.3,
+     "fra_topp": -22.9,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 2.7,
+     "first": false,
+     "level": "minimal"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2025-11-25",
+     "company_buys_3y": 8,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-30",
+     "days_after": 3,
+     "r_since_report": -12.7
+    },
+    "storrelse": {
+     "adv_nok": 2292096,
+     "cat": "liten",
+     "pct_of_adv": 6.3
+    },
+    "etter_kjop": {
+     "price_now": 15.35,
+     "date": "2026-12-01",
+     "chg": 6.6,
+     "near": false
+    }
+   },
+   "score": 7.98,
+   "score_parts": [
+    [
+     "Rolle og beløp",
+     3.48
+    ],
+    [
+     "Klynge (6 innsidere)",
+     2.0
+    ],
+    [
+     "Kjøp mot strømmen",
+     1.0
+    ],
+    [
+     "I forhold til egen beholdning",
+     -0.5
+    ],
+    [
+     "Sjeldent kjøp (opportunistisk)",
+     1.0
+    ],
+    [
+     "Kjøpt etter rapport kursen falt på",
+     0.5
+    ],
+    [
+     "Lite selskap",
+     0.5
+    ]
+   ]
   }
  ]
 }

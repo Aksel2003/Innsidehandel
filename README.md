@@ -40,12 +40,21 @@ Forkastes (med grunn i `excluded`): opsjoner/RSU/warrants, aksjeprogram/bonus/LT
 tildelinger, emisjon/tegning, aksjelån, obligasjoner, bud-aksept, gaver, fusjoner o.l.
 Rettede meldinger og norsk/engelsk-dubletter markeres i `duplicate_of`.
 
-**Score** = rollevekt × (1 + log10(beløp / 100 000)). Vekter: daglig leder 3,
-andre ledere 2, styreleder 1,75, styremedlem 1,5, storeier/annen 1. Kjøp under
-100 000 kr får 0. Salg får −0,5 × score (svakere signal).
+**Score** = grunnscore + signaler (`signals.py`). Grunnscore = rollevekt × (1 + log10(beløp / 100 000)),
+med vekter daglig leder 3, andre ledere 2, styreleder 1,75, styremedlem 1,5, storeier/annen 1.
+Kjøp under 100 000 kr får 0, salg −0,5 × grunnscore.
 
-**Endring i beholdning** viser handelen relativt til innsiderens egen beholdning
-(f.eks. +40 %, «Første kjøp» eller «Solgte alt»), hentet fra «holds a total of …»-setningen.
+| Signal | Kilde | Tillegg |
+|---|---|---|
+| Klynge: flere ulike innsidere kjøper innen 30 dager | egne data | +1 til +2 |
+| Mot strømmen: kursen falt ≥15 % siste 3 mnd (≥10 % siste mnd) | Yahoo Finance | +1 / +1,5 |
+| Beholdning: kjøpet i forhold til egen posisjon | meldingen | −0,5 til +1 |
+| Sjelden (ikke kjøpt på >12 mnd) / rutine (samme måned 2 av 3 siste år) | Newsweb-historikk | +1 / −1 |
+| Tidspunkt: ≤14 dager etter rapport og kursen falt siden | Newsweb (kategori 1002) | +0,5 |
+| Størrelse: daglig omsetning <5 mill. / >100 mill. kr | Yahoo Finance | +0,5 / −0,5 |
+| Kurs >25 % fra børskurs (handel utenfor markedet) | Yahoo Finance | score 0 |
+
+`data/history.json` holder 3 års innsidemeldinger og rapportdatoer, slik at hver kjøring bare henter det nye.
 
 ## Nettside og automatisk oppdatering
 

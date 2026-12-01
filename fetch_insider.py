@@ -17,8 +17,10 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import history
 import newsweb
 import parse
+import signals
 
 ROOT = Path(__file__).parent
 DEFAULT_OUT = ROOT / "data" / "trades.json"
@@ -86,6 +88,7 @@ def main() -> int:
     ap.add_argument("--llm", action="store_true", help="LLM-fallback for uklare meldinger")
     ap.add_argument("--min-value", type=float, default=100_000)
     ap.add_argument("--refresh", action="store_true", help="tolk alle meldinger på nytt")
+    ap.add_argument("--no-signals", action="store_true", help="hopp over historikk og kursdata")
     args = ap.parse_args()
 
     trades = {} if args.refresh else load(args.out)
@@ -111,8 +114,18 @@ def main() -> int:
             print(f"  {i}/{len(new)}", file=sys.stderr)
 
     mark_duplicates(trades)
+
+    # Signaler: trenger historikk fra Newsweb og kursdata for selskapene med aktuelle handler
+    recent = (today - timedelta(days=120)).isoformat()
+    tickers = {t["ticker"] for t in trades.values()
+               if t["published"][:10] >= recent and t["side"] and not t["excluded"]}
+    hist = history.update(tickers) if not args.no_signals else {}
+    signals.compute([t for t in trades.values() if t["published"][:10] >= recent], hist)
     for t in trades.values():
-        t["score"] = 0.0 if t.get("duplicate_of") else parse.score(t, args.min_value)
+        if t.get("duplicate_of"):
+            t["score"], t["score_parts"] = 0.0, []
+        else:
+            t["score"], t["score_parts"] = signals.score(t, args.min_value)
     save(args.out, trades)
 
     rows = sorted((t for t in trades.values() if t["score"]), key=lambda t: -t["score"])

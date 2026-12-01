@@ -6,7 +6,6 @@ needs_llm=True, slik at llm.py kan prøve et billig LLM-kall på akkurat dem.
 """
 from __future__ import annotations
 
-import math
 import re
 
 # Grove kurser til NOK. Byttes ut med Norges Banks API når kursoppfølging bygges.
@@ -38,7 +37,8 @@ EXCLUDE = [
     ("ikke aksjer/lån/overføring/bud", r"\b(?:share lend\w*|lent out|aksjelån\w*|loan of shares|share loan|lån av aksjer|"
                            r"re-?deliver\w*|tilbakelever\w*|tender offer|tendering|acceptance of the\s+\w*\s*offer|"
                            r"offer price|tilbudspris|gift|gave|inherit\w*|arv|pledge\w*|pantsatt\w*|"
-                           r"internal transfer|intern overføring|transferred? (?:of )?(?:\S+ )?shares to|"
+                           r"internal transfer|intern overføring|intra-?group|konsernintern\w*|"
+                           r"transferred? (?:of )?(?:\S+ )?shares to|"
                            r"conversion|konverter\w*|scrip|dividend reinvest\w*|in kind|tingsinnskudd|"
                            r"merger|fusjon|demerger|fisjon|exchange of shares|aksjebytte|"
                            r"total return swap|TRS|forward contract|terminkontrakt\w*|"
@@ -290,8 +290,11 @@ def parse_message(msg: dict, pdf_texts: list[str]) -> dict:
     if price and value_nok and (price <= 0 or value_nok > 5e10):
         unclear.append("urimelige tall")
 
+    name = extract_name(body, pdf, msg.get("issuerName"))
     return {
         "messageId": msg["messageId"],
+        "name": name,
+        "name_key": name_key(name),
         "published": msg["publishedTime"],
         "issuer": msg.get("issuerName"),
         "ticker": msg.get("issuerSign"),
@@ -318,9 +321,56 @@ def parse_message(msg: dict, pdf_texts: list[str]) -> dict:
     }
 
 
-def score(t: dict, min_value_nok: float = 100_000) -> float:
-    """Enkel score: rollevekt x størrelse. Salg teller halvt og negativt. 0 = filtrert bort."""
-    if t["excluded"] or not t["value_nok"] or t["value_nok"] < min_value_nok or t["side"] is None:
-        return 0.0
-    s = t["role_weight"] * (1 + math.log10(t["value_nok"] / min_value_nok))
-    return round(s if t["side"] == "BUY" else -0.5 * s, 2)
+# ---------------------------------------------------------------- navn på innsider
+_NAME = r"[A-ZÆØÅ][a-zæøåéèüöäáí'’]+(?:-[A-ZÆØÅ][a-zæøåéèüöäáí]+)?"
+_FULLNAME = rf"(?:{_NAME}|[A-ZÆØÅ]\.)(?:\s+(?:{_NAME}|[A-ZÆØÅ]\.|von|van|de|af)){{1,4}}"
+_STOP = set("""The This Following Please Reference Oslo Norway Sandnes Bergen Stavanger Hamilton Bermuda London
+Stockholm Copenhagen January February March April May June July August September October November December
+Januar Februar Mars Mai Juni Juli Oktober Desember Mandatory Notification Notifiable Trade Primary Insider
+Board Chief Executive Officer Financial Company Group Bank Sparebank SpareBank Selskapet Styret Euronext Growth
+Stock Exchange Securities Trading Act Market Abuse Regulation Managers Transaction Meldepliktig Handel Daglig
+Investor Relations Contact Kontakt About Om Close Associate Person Discharging Managerial
+Finanstilsynet Referansenummer Mottaker Dato Skjema Rapporterer Transaksjon Transaksjoner Primærinnsider Primærinnsidere Name Navn Employee Share Saving Purchase Plan Programme Long-Term Incentive Offer Shares""".split())
+_COMPANY_SUFFIX = re.compile(r"\b(?:AS|ASA|AB|A/S|Ltd|Limited|Inc|LLC|Holding|Holdings|Invest|Capital|Group|GmbH|BV|plc|PLC|SA|AG)\b\.?$")
+
+
+def extract_name(body: str, pdf: str, issuer: str | None) -> str | None:
+    """Navnet på innsideren (personen, ikke selskapet til en nærstående)."""
+    text = re.sub(r"\s+", " ", body or "")
+    issuer_words = set((issuer or "").replace(",", " ").split())
+
+    def ok(n: str) -> bool:
+        words = n.split()
+        return (len(words) >= 2 and not any(w in _STOP or w in issuer_words for w in words)
+                and not _COMPANY_SUFFIX.search(n))
+
+    pos = re.search(r"Position\s*/\s*status\s+([^\n]{3,160})", pdf or "", re.I)
+    both = text + " " + (pos.group(1) if pos else "")
+    suffix_after = re.compile(r"\s*(?:A/S|AS|ASA|ApS|AB|Ltd|Limited|Inc|LLC|GmbH|BV|plc|SA|AG)\b")
+    for kw in re.finditer(r"(?:close(?:ly)? associate[ds]?|nærstående|related (?:party|to)|closely related|"
+                          r"controlled by|kontrollert av|owned by|eid av|eiet av)", both, re.I):
+        window = both[kw.end(): kw.end() + 140]
+        for m in re.finditer(_FULLNAME, window):
+            if ok(m.group(0)) and not suffix_after.match(window[m.end():]):
+                return m.group(0)
+    if pdf:
+        m = re.search(r"a\)\s*Name\s+([^\n]{3,80})", pdf)
+        if m:
+            n = re.split(r"\s{2,}", m.group(1).strip())[0]
+            if ok(n):
+                return n
+    for m in re.finditer(_FULLNAME, text[:600]):
+        words = m.group(0).split()
+        while words and (words[0] in _STOP or words[0] in issuer_words or words[0] in ("People", "Operation", "Operations")):
+            words.pop(0)  # "Chief People & Operation Officer Torodd Gøystdal" -> "Torodd Gøystdal"
+        if ok(" ".join(words)):
+            return " ".join(words)
+    return None
+
+
+def name_key(name: str | None) -> str | None:
+    """Fornavn + etternavn i små bokstaver, for å kjenne igjen samme person."""
+    if not name:
+        return None
+    w = [x for x in re.split(r"[\s.]+", name.lower()) if len(x) > 1]
+    return f"{w[0]} {w[-1]}" if len(w) >= 2 else None
