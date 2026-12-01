@@ -222,7 +222,7 @@ const fmt1 = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
 const fmt2 = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const $ = id => document.getElementById(id);
 const ROLE = { CEO: "Daglig leder", Leder: "Annen leder", "Ansattrepr.": "Ansattrepresentant", "Storeier/annen": "Storeier / annen" };
-let trades = [], sortKey = "score", sortDir = -1, open = new Set();
+let trades = [], sortKey = "published", sortDir = -1, open = new Set();
 
 const kr = v => v >= 1e9 ? fmt2.format(v / 1e9) + " mrd." : v >= 1e6 ? fmt2.format(v / 1e6).replace(/,00$/, "") + " mill." : fmt.format(v);
 const pct = (v, plus = true) => (v > 0 && plus ? "+" : v < 0 ? "−" : "") + fmt1.format(Math.abs(v)) + " %";
