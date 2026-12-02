@@ -2,10 +2,12 @@ name: Oppdater innsidehandel
 
 on:
   schedule:
-    # Hvert 15. minutt i børstid (Oslo Børs 09:00–16:30 norsk tid = 07–15 UTC om sommeren, 08–15 om vinteren)
-    - cron: "*/15 7-15 * * 1-5"
-    # Én gang om kvelden for meldinger publisert etter stengetid
-    - cron: "0 20 * * 1-5"
+    # Hvert 15. minutt i børstid (Oslo Børs 09:00–16:30 norsk tid = 07–15 UTC om sommeren, 08–15 om vinteren).
+    # Skjæve minutter: GitHub dropper ofte planlagte kjøringer på :00/:15/:30/:45 når det er mye trafikk.
+    - cron: "7,22,37,52 7-15 * * 1-5"
+    # Kveld og morgen for meldinger publisert utenom børstid
+    - cron: "13 17,20 * * 1-5"
+    - cron: "43 5 * * 1-5"
   push:
     branches: [main]
     paths: ["site/**", "*.py", ".github/workflows/update.yml"]
