@@ -60,7 +60,7 @@ lite selskap vises som merker, men gir ikke poeng (ingen stabil effekt i testen)
 
 ## Nettside og automatisk oppdatering
 
-`site/index.html` er en statisk side som leser `trades.json`. Workflowen
+`site/index.html` er en statisk side som leser `trades.json`. GitHub hopper ofte over planlagte kjøringer, så `.github/workflows/tick.yml` («Klokke») starter oppdateringen selv hvert 15. minutt i børstid og kl. 21:13. Workflowen
 `.github/workflows/update.yml` kjører hvert 15. minutt i børstid (og kl. 21 norsk tid),
 henter nye meldinger, committer `data/trades.json` og publiserer siden på GitHub Pages.
 

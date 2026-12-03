@@ -1,0 +1,59 @@
+name: Klokke
+
+# GitHub hopper ofte over planlagte kjøringer (cron). Denne klokka starter derfor
+# "Oppdater innsidehandel" selv: hvert 15. minutt i børstid og én gang kl. 21:13 norsk tid.
+# Én klokke går om gangen (concurrency). Når den nærmer seg GitHubs grense på 6 timer per
+# jobb, starter den en ny klokke og avslutter. Cron-linjene under er bare startforsøk:
+# det holder at én av dem kommer gjennom.
+on:
+  schedule:
+    - cron: "41 7 * * 1-5"
+    - cron: "3 8 * * 1-5"
+    - cron: "29 9 * * 1-5"
+    - cron: "47 11 * * 1-5"
+    - cron: "17 14 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Start oppdateringer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          budget_end=$(( $(date +%s) + 340 * 60 ))
+          update() { gh api -X POST "repos/$REPO/actions/workflows/update.yml/dispatches" -f ref=main && echo "Startet oppdatering $(TZ=Europe/Oslo date +%H:%M)"; }
+          relay() { gh api -X POST "repos/$REPO/actions/workflows/tick.yml/dispatches" -f ref=main && echo "Ny klokke startet"; exit 0; }
+          at() { TZ=Europe/Oslo date -d "today $1" +%s; }
+          wait_until() {  # sover til tidspunktet, eller gir stafettpinnen videre hvis jobben går ut før
+            local t=$1 now; now=$(date +%s)
+            if [ $(( t - now )) -gt $(( budget_end - now )) ]; then sleep $(( budget_end - now > 0 ? budget_end - now : 0 )); relay; fi
+            [ "$t" -gt "$now" ] && sleep $(( t - now ))
+            return 0
+          }
+          while true; do
+            [ "$(TZ=Europe/Oslo date +%u)" -ge 6 ] && { echo "Helg"; exit 0; }
+            now=$(date +%s)
+            if [ "$now" -lt "$(at 08:50)" ]; then
+              wait_until "$(at 08:50)"
+            elif [ "$now" -lt "$(at 16:46)" ]; then
+              update
+              wait_until $(( now + 900 ))
+            elif [ "$now" -lt "$(at 21:13)" ]; then
+              wait_until "$(at 21:13)"; update; exit 0
+            else
+              echo "Ferdig for i dag"; exit 0
+            fi
+          done
