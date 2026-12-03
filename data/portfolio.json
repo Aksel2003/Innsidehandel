@@ -1,25 +1,41 @@
 {
  "start": "2026-12-01",
- "cash": 100000.0,
- "positions": [],
- "closed": [],
- "log": [],
- "seen": [
-  687879,
-  687929
- ],
- "pending": [
+ "cash": 96997.0,
+ "positions": [
   {
-   "messageId": 687879,
    "ticker": "BOHUS",
    "issuer": "Bohus ASA",
+   "messageId": 687879,
    "score": 7.0,
    "name": "Krister A. Pedersen",
    "role": "Leder",
    "insider_price": 39.5,
-   "day": "2026-12-01"
+   "entry_date": "2026-12-01",
+   "entry_price": 42.45,
+   "shares": 70.6714,
+   "cost": 3003.0,
+   "exit_by": "2027-03-02",
+   "price_now": 43.15,
+   "value_now": 3049.47,
+   "return_now": 1.55
   }
  ],
+ "closed": [],
+ "log": [
+  {
+   "date": "2026-12-02",
+   "kind": "buy",
+   "text": "Kjøpte BOHUS for 3 000 kr (score 7,0)",
+   "ticker": "BOHUS",
+   "amount": 3000,
+   "messageId": 687879
+  }
+ ],
+ "seen": [
+  687879,
+  687929
+ ],
+ "pending": [],
  "equity": [
   [
    "2026-11-30",
@@ -32,11 +48,18 @@
    101049.99,
    100000.0,
    100000.0
+  ],
+  [
+   "2026-12-02",
+   100004.07,
+   102421.85,
+   100000.0,
+   100000.0
   ]
  ],
  "bench_base": 2084.77001953125,
- "value_now": 100000.0,
- "updated": "2026-12-02T09:05:48+00:00",
+ "value_now": 100046.47,
+ "updated": "2026-12-03T09:04:01+00:00",
  "rules": {
   "min_score": 7.0,
   "hold_days": 91,
