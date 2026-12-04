@@ -15,9 +15,9 @@
    "shares": 70.6714,
    "cost": 3003.0,
    "exit_by": "2027-03-02",
-   "price_now": 43.3,
-   "value_now": 3060.07,
-   "return_now": 1.9
+   "price_now": 43.15,
+   "value_now": 3049.47,
+   "return_now": 1.55
   }
  ],
  "closed": [],
@@ -34,7 +34,8 @@
  "seen": [
   687879,
   687929,
-  688031
+  688031,
+  688211
  ],
  "pending": [
   {
@@ -43,6 +44,13 @@
    "sell_signal": true,
    "name": "Vegard Kristiansen",
    "day": "2026-12-03"
+  },
+  {
+   "messageId": 688211,
+   "ticker": "MAS",
+   "sell_signal": true,
+   "name": "Ola Loe",
+   "day": "2026-12-04"
   }
  ],
  "equity": [
@@ -74,8 +82,8 @@
   ]
  ],
  "bench_base": 2084.77001953125,
- "value_now": 100057.07,
- "updated": "2026-12-04T13:25:47+00:00",
+ "value_now": 100046.47,
+ "updated": "2026-12-04T13:40:55+00:00",
  "rules": {
   "min_score": 7.0,
   "hold_days": 91,
