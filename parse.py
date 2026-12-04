@@ -159,6 +159,8 @@ def _pdf_trades(pdf: str) -> tuple[list[tuple[float, float]], str | None, str | 
     cur = None
     pos = None
     nature = None
+    if re.search(r"Gjennomsnittlig pris per enhet", pdf):
+        return _krt1500(pdf)
     m = re.search(r"Position\s*/\s*status\s+(.{3,80})", pdf, re.I)
     if m:
         pos = re.sub(r"\s{2,}.*", "", m.group(1)).strip()
@@ -183,6 +185,27 @@ def _pdf_trades(pdf: str) -> tuple[list[tuple[float, float]], str | None, str | 
                         cur = "NOK" if c.lower().startswith("kr") else c.upper()
         if pairs:
             break
+    return pairs, cur, pos, nature
+
+
+def _krt1500(pdf: str) -> tuple[list[tuple[float, float]], str | None, str | None, str | None]:
+    """Finanstilsynets norske skjema KRT-1500 ("Transaksjonstype : Kjøp", "Gjennomsnittlig pris per enhet : 0,45",
+    "Aggregert volum : 120 000"). Én blokk per transaksjon."""
+    t = re.sub(r"[ \t]+", " ", pdf)
+    pairs = []
+    for b in re.finditer(r"Gjennomsnittlig pris per enhet\s*:\s*([\d .,]+?)\s*\n.*?Aggregert volum\s*:\s*([\d .,]+?)\s*\n", t, re.S):
+        price, vol = parse_number(b.group(1).strip(), price=True), parse_number(b.group(2).strip())
+        if price and vol:
+            pairs.append((price, vol))
+    m = re.search(r"Valuta\s*:\s*([A-Z]{3})", t)
+    cur = m.group(1) if m else None
+    m = re.search(r"Stilling/Rolle\s*\n\s*(.{3,80})", t)
+    pos = m.group(1).strip() if m else None
+    kinds = sorted(set(re.findall(r"Transaksjonstype\s*:\s*(.{3,60})", t)))
+    opt = re.findall(r"aksjeopsjonsprogram\?\s*:\s*(Ja|Nei)", t)
+    nature = ", ".join(k.strip() for k in kinds) or None
+    if nature and "Ja" in opt:
+        nature += " (opsjonsprogram)"
     return pairs, cur, pos, nature
 
 
