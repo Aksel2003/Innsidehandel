@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-04T16:23:28+00:00",
+ "updated": "2026-12-04T20:13:22+00:00",
  "trades": [
+  {
+   "messageId": 688226,
+   "name": "Jan Ragnar Herud",
+   "name_key": "jan herud",
+   "published": "2026-12-04T16:36:20.806Z",
+   "issuer": "Induct AS",
+   "ticker": "INDCT",
+   "title": "Induct AS - Mandatory notification of transaction",
+   "side": "BUY",
+   "shares": 45935.0,
+   "price": 0.45,
+   "currency": "NOK",
+   "value_nok": 20671,
+   "holding_after": 7687700.0,
+   "holding_change_pct": 0.6,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Styremedlem",
+   "nature_text": "Kjøp (opsjonsprogram)",
+   "isin": "NO0010536048",
+   "trade_date": null,
+   "excluded": [
+    "opsjon/RSU"
+   ],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/688226",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 688211,
    "name": "Ola Loe",
