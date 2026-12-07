@@ -1,6 +1,63 @@
 {
- "updated": "2026-12-07T17:34:03+00:00",
+ "updated": "2026-12-07T20:13:33+00:00",
  "trades": [
+  {
+   "messageId": 688325,
+   "name": "Petra Brantmark",
+   "name_key": "petra brantmark",
+   "published": "2026-12-07T18:01:55.550Z",
+   "issuer": "BEWi ASA",
+   "ticker": "BEWI",
+   "title": "BEWI - Mandatory notification of trade",
+   "side": "SELL",
+   "shares": 4868.0,
+   "price": 18.24,
+   "currency": "NOK",
+   "value_nok": 88792,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Leder",
+   "role_weight": 2.0,
+   "position_text": "Peder Engberg is closely related to Petra Brantmark, Chief Legal Officer of",
+   "nature_text": "Sales of shares",
+   "isin": "NO0010890965",
+   "trade_date": "2026-12-07",
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/688325",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": -3.4,
+     "r60": -4.5,
+     "fra_bunn": 35.5,
+     "fra_topp": -17.1,
+     "mot": false
+    },
+    "tidspunkt": {
+     "report": "2026-11-04",
+     "days_after": 33,
+     "r_since_report": 4.2
+    },
+    "storrelse": {
+     "adv_nok": 1310505,
+     "cat": "liten",
+     "pct_of_adv": 6.8
+    },
+    "etter_kjop": {
+     "price_now": 18.24,
+     "date": "2026-12-07",
+     "chg": -0.0,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 688231,
    "name": "Garrett Soden",
