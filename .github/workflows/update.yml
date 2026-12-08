@@ -63,5 +63,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub svarer av og til «Fetching artifact metadata failed» rett etter opplasting. Prøv igjen etter en pause.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
