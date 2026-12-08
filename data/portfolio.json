@@ -15,9 +15,9 @@
    "shares": 70.6714,
    "cost": 3003.0,
    "exit_by": "2027-03-02",
-   "price_now": 42.5,
-   "value_now": 3003.53,
-   "return_now": 0.02
+   "price_now": 42.55,
+   "value_now": 3007.07,
+   "return_now": 0.14
   }
  ],
  "closed": [],
@@ -81,8 +81,8 @@
   ]
  ],
  "bench_base": 2084.77001953125,
- "value_now": 100000.53,
- "updated": "2026-12-08T15:01:53+00:00",
+ "value_now": 100004.07,
+ "updated": "2026-12-08T15:16:38+00:00",
  "rules": {
   "min_score": 7.0,
   "hold_days": 91,
