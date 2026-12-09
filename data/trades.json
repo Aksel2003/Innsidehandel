@@ -1,6 +1,139 @@
 {
- "updated": "2026-12-09T02:38:28+00:00",
+ "updated": "2026-12-09T07:50:30+00:00",
  "trades": [
+  {
+   "messageId": 688453,
+   "name": "Ole Henry Slorer",
+   "name_key": "ole slorer",
+   "published": "2026-12-09T07:45:06.009Z",
+   "issuer": "Moreld ASA",
+   "ticker": "MORLD",
+   "title": "Moreld ASA: Mandatory notification of trade",
+   "side": "SELL",
+   "shares": 50000.0,
+   "price": 30.4517,
+   "currency": "NOK",
+   "value_nok": 1522585,
+   "holding_after": 242.0,
+   "holding_change_pct": 99.5,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Primary insider, board member",
+   "nature_text": null,
+   "isin": "NO0013325506",
+   "trade_date": "2026-12-08",
+   "excluded": [],
+   "amount_source": "pdf",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/688453",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": 11.7,
+     "r60": 25.4,
+     "fra_bunn": 92.5,
+     "fra_topp": 0.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 99.5,
+     "first": false,
+     "level": "stor"
+    },
+    "tidspunkt": {
+     "report": "2026-11-05",
+     "days_after": 33,
+     "r_since_report": 22.1
+    },
+    "storrelse": {
+     "adv_nok": 7700170,
+     "cat": "mellomstor",
+     "pct_of_adv": 19.8
+    },
+    "etter_kjop": {
+     "price_now": 30.1,
+     "date": "2026-12-07",
+     "chg": -1.2,
+     "near": false
+    }
+   },
+   "score": -2.75,
+   "score_parts": [
+    [
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
+    ]
+   ]
+  },
+  {
+   "messageId": 688441,
+   "name": "Maarten Terlouw",
+   "name_key": "maarten terlouw",
+   "published": "2026-12-09T07:00:00.000Z",
+   "issuer": "ACG HoldCo 1 PLC",
+   "ticker": "ACGHO",
+   "title": "Notification of dealings by a Director",
+   "side": "BUY",
+   "shares": 5000.0,
+   "price": 20.0,
+   "currency": "USD",
+   "value_nok": 1020000,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Non-Executive Director (PDMR)",
+   "nature_text": "Purchase",
+   "isin": "VGG0056A1030",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "pdf",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/688441",
+   "duplicate_of": null,
+   "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Artem Volynets"
+     ]
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-11-26",
+     "company_buys_3y": 1,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-09-17",
+     "days_after": 83,
+     "r_since_report": null
+    }
+   },
+   "score": 5.5,
+   "score_parts": [
+    [
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Klynge (2 innsidere)",
+     0.5
+    ]
+   ]
+  },
   {
    "messageId": 688425,
    "name": "A. Arendal",
@@ -2966,6 +3099,12 @@
    "url": "https://newsweb.oslobors.no/message/687457",
    "duplicate_of": null,
    "signals": {
+    "klynge": {
+     "n": 2,
+     "names": [
+      "Maarten Terlouw"
+     ]
+    },
     "rutine": {
      "kind": "sjelden",
      "years_same_month": [],

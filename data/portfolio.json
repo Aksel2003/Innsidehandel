@@ -35,9 +35,18 @@
   687879,
   687929,
   688031,
-  688211
+  688211,
+  688453
  ],
- "pending": [],
+ "pending": [
+  {
+   "messageId": 688453,
+   "ticker": "MORLD",
+   "sell_signal": true,
+   "name": "Ole Henry Slorer",
+   "day": "2026-12-09"
+  }
+ ],
  "equity": [
   [
    "2026-11-30",
@@ -89,7 +98,7 @@
  ],
  "bench_base": 2084.77001953125,
  "value_now": 100032.34,
- "updated": "2026-12-09T02:38:28+00:00",
+ "updated": "2026-12-09T07:50:30+00:00",
  "rules": {
   "min_score": 7.0,
   "hold_days": 91,
