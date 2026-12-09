@@ -15,9 +15,9 @@
    "shares": 70.6714,
    "cost": 3003.0,
    "exit_by": "2027-03-02",
-   "price_now": 42.3,
-   "value_now": 2989.4,
-   "return_now": -0.45
+   "price_now": 42.15,
+   "value_now": 2978.8,
+   "return_now": -0.81
   }
  ],
  "closed": [],
@@ -36,7 +36,8 @@
   687929,
   688031,
   688211,
-  688453
+  688453,
+  688510
  ],
  "pending": [
   {
@@ -44,6 +45,13 @@
    "ticker": "MORLD",
    "sell_signal": true,
    "name": "Ole Henry Slorer",
+   "day": "2026-12-09"
+  },
+  {
+   "messageId": 688510,
+   "ticker": "TRSB",
+   "sell_signal": true,
+   "name": "Vibeke Knutshaug",
    "day": "2026-12-09"
   }
  ],
@@ -97,8 +105,8 @@
   ]
  ],
  "bench_base": 2084.77001953125,
- "value_now": 99986.4,
- "updated": "2026-12-09T14:18:24+00:00",
+ "value_now": 99975.8,
+ "updated": "2026-12-09T14:33:20+00:00",
  "rules": {
   "min_score": 7.0,
   "hold_days": 91,
