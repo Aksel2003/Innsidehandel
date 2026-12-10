@@ -1,6 +1,68 @@
 {
- "updated": "2026-12-10T12:53:28+00:00",
+ "updated": "2026-12-10T13:08:27+00:00",
  "trades": [
+  {
+   "messageId": 688667,
+   "name": "Hans Hekland",
+   "name_key": "hans hekland",
+   "published": "2026-12-10T13:05:08.226Z",
+   "issuer": "Lifecare ASA",
+   "ticker": "LIFE",
+   "title": "Lifecare ASA: Mandatory notification of trade",
+   "side": "SELL",
+   "shares": 200000.0,
+   "price": 0.36,
+   "currency": "NOK",
+   "value_nok": 72000,
+   "holding_after": 1637145.0,
+   "holding_change_pct": 10.9,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "A company closely associated with Hans Hekland, board member and",
+   "nature_text": "Sale of shares",
+   "isin": "NO0013355859",
+   "trade_date": "2026-12-08",
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/688667",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": -7.7,
+     "r60": 22.7,
+     "fra_bunn": 28.1,
+     "fra_topp": -94.0,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 10.9,
+     "first": false,
+     "level": "liten"
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 26,
+     "r_since_report": -14.9
+    },
+    "storrelse": {
+     "adv_nok": 5017371,
+     "cat": "mellomstor",
+     "pct_of_adv": 1.4
+    },
+    "etter_kjop": {
+     "price_now": 0.37,
+     "date": "2026-12-10",
+     "chg": 3.5,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 688553,
    "name": "Thomas Ramm",
@@ -245,9 +307,9 @@
      "pct_of_adv": 56.0
     },
     "etter_kjop": {
-     "price_now": 528.5,
+     "price_now": 529.5,
      "date": "2026-12-10",
-     "chg": 0.2,
+     "chg": 0.4,
      "near": false
     }
    },
@@ -495,9 +557,9 @@
      "pct_of_adv": 0.4
     },
     "etter_kjop": {
-     "price_now": 528.5,
+     "price_now": 529.5,
      "date": "2026-12-10",
-     "chg": 0.2,
+     "chg": 0.4,
      "near": false
     }
    },
@@ -566,9 +628,9 @@
      "pct_of_adv": 19.5
     },
     "etter_kjop": {
-     "price_now": 30.55,
+     "price_now": 30.6,
      "date": "2026-12-10",
-     "chg": 0.3,
+     "chg": 0.5,
      "near": false
     }
    },
@@ -856,9 +918,9 @@
      "pct_of_adv": 152.4
     },
     "etter_kjop": {
-     "price_now": 528.5,
+     "price_now": 529.5,
      "date": "2026-12-10",
-     "chg": -0.1,
+     "chg": 0.1,
      "near": false
     }
    },
@@ -964,9 +1026,9 @@
      "pct_of_adv": 6.8
     },
     "etter_kjop": {
-     "price_now": 18.4,
+     "price_now": 18.5,
      "date": "2026-12-10",
-     "chg": 0.9,
+     "chg": 1.4,
      "near": false
     }
    },
@@ -1371,9 +1433,9 @@
      "pct_of_adv": 0.0
     },
     "etter_kjop": {
-     "price_now": 45.26,
+     "price_now": 45.35,
      "date": "2026-12-10",
-     "chg": -0.2,
+     "chg": 0.0,
      "near": true
     }
    },
@@ -1618,9 +1680,9 @@
      "pct_of_adv": 7.7
     },
     "etter_kjop": {
-     "price_now": 168.7,
+     "price_now": 168.6,
      "date": "2026-12-10",
-     "chg": 4.8,
+     "chg": 4.7,
      "near": false
     }
    },
@@ -1704,9 +1766,9 @@
      "pct_of_adv": 103.3
     },
     "etter_kjop": {
-     "price_now": 528.5,
+     "price_now": 529.5,
      "date": "2026-12-10",
-     "chg": 6.5,
+     "chg": 6.7,
      "near": false
     }
    },
@@ -1795,9 +1857,9 @@
      "pct_of_adv": 0.1
     },
     "etter_kjop": {
-     "price_now": 45.26,
+     "price_now": 45.35,
      "date": "2026-12-10",
-     "chg": 1.9,
+     "chg": 2.1,
      "near": true
     }
    },
@@ -2012,9 +2074,9 @@
      "pct_of_adv": 0.0
     },
     "etter_kjop": {
-     "price_now": 45.26,
+     "price_now": 45.35,
      "date": "2026-12-10",
-     "chg": 2.2,
+     "chg": 2.4,
      "near": true
     }
    },
@@ -2088,9 +2150,9 @@
      "pct_of_adv": 30.4
     },
     "etter_kjop": {
-     "price_now": 42.45,
+     "price_now": 42.4,
      "date": "2026-12-10",
-     "chg": 7.5,
+     "chg": 7.3,
      "near": false
     }
    },
@@ -2448,9 +2510,9 @@
      "pct_of_adv": 96.3
     },
     "etter_kjop": {
-     "price_now": 528.5,
+     "price_now": 529.5,
      "date": "2026-12-10",
-     "chg": 8.2,
+     "chg": 8.4,
      "near": false
     }
    },
@@ -2761,9 +2823,9 @@
      "pct_of_adv": 4.1
     },
     "etter_kjop": {
-     "price_now": 25.9,
+     "price_now": 25.8,
      "date": "2026-12-10",
-     "chg": 24.4,
+     "chg": 23.9,
      "near": false
     }
    },
@@ -3066,9 +3128,9 @@
      "pct_of_adv": 42.4
     },
     "etter_kjop": {
-     "price_now": 36.9,
+     "price_now": 37.05,
      "date": "2026-12-10",
-     "chg": 2.1,
+     "chg": 2.5,
      "near": true
     }
    },
@@ -3155,9 +3217,9 @@
      "pct_of_adv": 29.4
     },
     "etter_kjop": {
-     "price_now": 14.85,
+     "price_now": 14.8,
      "date": "2026-12-10",
-     "chg": 25.3,
+     "chg": 24.9,
      "near": false
     }
    },
@@ -3252,9 +3314,9 @@
      "pct_of_adv": 46.3
     },
     "etter_kjop": {
-     "price_now": 14.85,
+     "price_now": 14.8,
      "date": "2026-12-10",
-     "chg": 22.5,
+     "chg": 22.1,
      "near": false
     }
    },
@@ -3387,9 +3449,9 @@
      "pct_of_adv": 0.9
     },
     "etter_kjop": {
-     "price_now": 78.3,
+     "price_now": 78.2,
      "date": "2026-12-10",
-     "chg": 12.3,
+     "chg": 12.2,
      "near": false
     }
    },
@@ -3465,9 +3527,9 @@
      "pct_of_adv": 1.4
     },
     "etter_kjop": {
-     "price_now": 21.15,
+     "price_now": 21.3,
      "date": "2026-12-10",
-     "chg": 13.1,
+     "chg": 13.9,
      "near": false
     }
    },
@@ -3753,9 +3815,9 @@
      "pct_of_adv": 0.1
     },
     "etter_kjop": {
-     "price_now": 45.26,
+     "price_now": 45.35,
      "date": "2026-12-10",
-     "chg": 5.8,
+     "chg": 6.0,
      "near": false
     }
    },
@@ -3873,7 +3935,7 @@
     "etter_kjop": {
      "price_now": 0.47,
      "date": "2026-12-10",
-     "chg": 12.6,
+     "chg": 11.9,
      "near": false
     }
    },
@@ -3936,9 +3998,9 @@
      "pct_of_adv": 174.0
     },
     "etter_kjop": {
-     "price_now": 146.3,
+     "price_now": 145.9,
      "date": "2026-12-10",
-     "chg": 15.1,
+     "chg": 14.8,
      "near": false
     }
    },
@@ -4007,9 +4069,9 @@
      "pct_of_adv": 25.1
     },
     "etter_kjop": {
-     "price_now": 36.9,
+     "price_now": 37.05,
      "date": "2026-12-10",
-     "chg": 4.8,
+     "chg": 5.2,
      "near": false
     }
    },
@@ -4163,9 +4225,9 @@
      "pct_of_adv": 0.4
     },
     "etter_kjop": {
-     "price_now": 179.3,
+     "price_now": 179.1,
      "date": "2026-12-10",
-     "chg": 9.3,
+     "chg": 9.2,
      "near": false
     }
    },
@@ -4381,9 +4443,9 @@
      "pct_of_adv": 134.8
     },
     "etter_kjop": {
-     "price_now": 146.3,
+     "price_now": 145.9,
      "date": "2026-12-10",
-     "chg": 16.2,
+     "chg": 15.9,
      "near": false
     }
    },
@@ -4616,9 +4678,9 @@
      "pct_of_adv": 50.3
     },
     "etter_kjop": {
-     "price_now": 25.9,
+     "price_now": 25.8,
      "date": "2026-12-10",
-     "chg": 40.0,
+     "chg": 39.4,
      "near": false
     }
    },
@@ -4706,9 +4768,9 @@
      "pct_of_adv": 33.9
     },
     "etter_kjop": {
-     "price_now": 25.9,
+     "price_now": 25.8,
      "date": "2026-12-10",
-     "chg": 40.9,
+     "chg": 40.4,
      "near": false
     }
    },
@@ -4875,9 +4937,9 @@
      "pct_of_adv": 5.9
     },
     "etter_kjop": {
-     "price_now": 25.9,
+     "price_now": 25.8,
      "date": "2026-12-10",
-     "chg": 40.5,
+     "chg": 40.0,
      "near": false
     }
    },
@@ -4954,9 +5016,9 @@
      "pct_of_adv": 4.1
     },
     "etter_kjop": {
-     "price_now": 163.0,
+     "price_now": 163.4,
      "date": "2026-12-10",
-     "chg": 10.3,
+     "chg": 10.6,
      "near": false
     }
    },
@@ -5072,9 +5134,9 @@
      "pct_of_adv": 5.1
     },
     "etter_kjop": {
-     "price_now": 42.45,
+     "price_now": 42.4,
      "date": "2026-12-10",
-     "chg": 8.6,
+     "chg": 8.5,
      "near": false
     }
    },
@@ -5282,9 +5344,9 @@
      "pct_of_adv": 30.2
     },
     "etter_kjop": {
-     "price_now": 158.48,
+     "price_now": 154.6,
      "date": "2026-12-10",
-     "chg": 0.6,
+     "chg": -1.9,
      "near": true
     }
    },
@@ -5401,9 +5463,9 @@
      "pct_of_adv": 5.1
     },
     "etter_kjop": {
-     "price_now": 15.9,
+     "price_now": 16.0,
      "date": "2026-12-10",
-     "chg": 15.2,
+     "chg": 15.9,
      "near": false
     }
    },
@@ -5702,9 +5764,9 @@
      "pct_of_adv": 4.2
     },
     "etter_kjop": {
-     "price_now": 42.45,
+     "price_now": 42.4,
      "date": "2026-12-10",
-     "chg": 8.8,
+     "chg": 8.7,
      "near": false
     }
    },
@@ -5878,9 +5940,9 @@
      "pct_of_adv": 136.2
     },
     "etter_kjop": {
-     "price_now": 146.3,
+     "price_now": 145.9,
      "date": "2026-12-10",
-     "chg": 18.6,
+     "chg": 18.2,
      "near": false
     }
    },
@@ -6038,9 +6100,9 @@
      "pct_of_adv": 4.0
     },
     "etter_kjop": {
-     "price_now": 26.3,
+     "price_now": 26.45,
      "date": "2026-12-10",
-     "chg": 24.6,
+     "chg": 25.4,
      "near": false
     }
    },
@@ -6129,9 +6191,9 @@
      "pct_of_adv": 5.3
     },
     "etter_kjop": {
-     "price_now": 173.8,
+     "price_now": 173.6,
      "date": "2026-12-10",
-     "chg": 2.2,
+     "chg": 2.1,
      "near": true
     }
    },
@@ -6198,9 +6260,9 @@
      "pct_of_adv": 1.5
     },
     "etter_kjop": {
-     "price_now": 197.5,
+     "price_now": 197.0,
      "date": "2026-12-10",
-     "chg": 4.4,
+     "chg": 4.1,
      "near": false
     }
    },
@@ -6263,9 +6325,9 @@
      "pct_of_adv": 267.5
     },
     "etter_kjop": {
-     "price_now": 146.3,
+     "price_now": 145.9,
      "date": "2026-12-10",
-     "chg": 13.4,
+     "chg": 13.0,
      "near": false
     }
    },
@@ -6407,9 +6469,9 @@
      "pct_of_adv": 26.8
     },
     "etter_kjop": {
-     "price_now": 5.53,
+     "price_now": 5.54,
      "date": "2026-12-10",
-     "chg": 22.9,
+     "chg": 23.1,
      "near": false
     }
    },
@@ -6575,9 +6637,9 @@
      "pct_of_adv": 2.3
     },
     "etter_kjop": {
-     "price_now": 5.53,
+     "price_now": 5.54,
      "date": "2026-12-10",
-     "chg": 28.0,
+     "chg": 28.2,
      "near": false
     }
    },
@@ -6746,9 +6808,9 @@
      "pct_of_adv": 217.0
     },
     "etter_kjop": {
-     "price_now": 146.3,
+     "price_now": 145.9,
      "date": "2026-12-10",
-     "chg": 14.3,
+     "chg": 14.0,
      "near": false
     }
    },
@@ -6827,7 +6889,7 @@
     "etter_kjop": {
      "price_now": 0.47,
      "date": "2026-12-10",
-     "chg": 5.1,
+     "chg": 4.4,
      "near": false
     }
    },
@@ -7071,9 +7133,9 @@
      "pct_of_adv": 9.4
     },
     "etter_kjop": {
-     "price_now": 134.4,
+     "price_now": 134.8,
      "date": "2026-12-10",
-     "chg": 0.9,
+     "chg": 1.2,
      "near": true
     }
    },
@@ -7490,7 +7552,7 @@
     "etter_kjop": {
      "price_now": 0.47,
      "date": "2026-12-10",
-     "chg": 18.2,
+     "chg": 17.5,
      "near": false
     }
    },
@@ -7692,9 +7754,9 @@
      "pct_of_adv": 18.3
     },
     "etter_kjop": {
-     "price_now": 30.55,
+     "price_now": 30.6,
      "date": "2026-12-10",
-     "chg": 12.9,
+     "chg": 13.1,
      "near": false
     }
    },
@@ -7837,9 +7899,9 @@
      "pct_of_adv": 0.2
     },
     "etter_kjop": {
-     "price_now": 30.55,
+     "price_now": 30.6,
      "date": "2026-12-10",
-     "chg": 12.9,
+     "chg": 13.1,
      "near": false
     }
    },
@@ -8176,9 +8238,9 @@
      "pct_of_adv": 4.8
     },
     "etter_kjop": {
-     "price_now": 26.3,
+     "price_now": 26.45,
      "date": "2026-12-10",
-     "chg": -0.6,
+     "chg": -0.0,
      "near": true
     }
    },
@@ -8251,7 +8313,7 @@
      "pct_of_adv": 0.0
     },
     "etter_kjop": {
-     "price_now": 396.1,
+     "price_now": 396.4,
      "date": "2026-12-10",
      "chg": 16.2,
      "near": false
@@ -8429,9 +8491,9 @@
      "pct_of_adv": 0.7
     },
     "etter_kjop": {
-     "price_now": 15.84,
+     "price_now": 15.86,
      "date": "2026-12-10",
-     "chg": -2.0,
+     "chg": -1.9,
      "near": true
     }
    },
@@ -8514,9 +8576,9 @@
      "pct_of_adv": 3.9
     },
     "etter_kjop": {
-     "price_now": 15.9,
+     "price_now": 16.0,
      "date": "2026-12-10",
-     "chg": 10.4,
+     "chg": 11.1,
      "near": false
     }
    },
@@ -8604,9 +8666,9 @@
      "pct_of_adv": 3.1
     },
     "etter_kjop": {
-     "price_now": 78.3,
+     "price_now": 78.2,
      "date": "2026-12-10",
-     "chg": 11.7,
+     "chg": 11.6,
      "near": false
     }
    },
@@ -8890,10 +8952,10 @@
      "pct_of_adv": 6.6
     },
     "etter_kjop": {
-     "price_now": 48.15,
+     "price_now": 48.0,
      "date": "2026-12-10",
-     "chg": -2.7,
-     "near": true
+     "chg": -3.0,
+     "near": false
     }
    },
    "score": 5.0,
@@ -9070,9 +9132,9 @@
      "pct_of_adv": 308.0
     },
     "etter_kjop": {
-     "price_now": 26.3,
+     "price_now": 26.45,
      "date": "2026-12-10",
-     "chg": 1.9,
+     "chg": 2.5,
      "near": true
     }
    },
@@ -9232,9 +9294,9 @@
      "pct_of_adv": 6.7
     },
     "etter_kjop": {
-     "price_now": 48.15,
+     "price_now": 48.0,
      "date": "2026-12-10",
-     "chg": -5.2,
+     "chg": -5.5,
      "near": false
     }
    },
@@ -9457,9 +9519,9 @@
      "pct_of_adv": 6.3
     },
     "etter_kjop": {
-     "price_now": 134.4,
+     "price_now": 134.8,
      "date": "2026-12-10",
-     "chg": 1.5,
+     "chg": 1.8,
      "near": true
     }
    },
@@ -9736,9 +9798,9 @@
      "pct_of_adv": 7.3
     },
     "etter_kjop": {
-     "price_now": 38.2,
+     "price_now": 38.25,
      "date": "2026-12-10",
-     "chg": 6.7,
+     "chg": 6.8,
      "near": false
     }
    },
@@ -9821,9 +9883,9 @@
      "pct_of_adv": 6.8
     },
     "etter_kjop": {
-     "price_now": 48.15,
+     "price_now": 48.0,
      "date": "2026-12-10",
-     "chg": -1.5,
+     "chg": -1.8,
      "near": true
     }
    },
@@ -10058,9 +10120,9 @@
      "pct_of_adv": 9.0
     },
     "etter_kjop": {
-     "price_now": 78.3,
+     "price_now": 78.2,
      "date": "2026-12-10",
-     "chg": 18.7,
+     "chg": 18.5,
      "near": false
     }
    },
@@ -10224,9 +10286,9 @@
      "pct_of_adv": 9.5
     },
     "etter_kjop": {
-     "price_now": 134.4,
+     "price_now": 134.8,
      "date": "2026-12-10",
-     "chg": 3.9,
+     "chg": 4.2,
      "near": false
     }
    },
@@ -10391,9 +10453,9 @@
      "pct_of_adv": 0.1
     },
     "etter_kjop": {
-     "price_now": 528.5,
+     "price_now": 529.5,
      "date": "2026-12-10",
-     "chg": 13.4,
+     "chg": 13.6,
      "near": false
     }
    },
@@ -10658,9 +10720,9 @@
      "pct_of_adv": 52.5
     },
     "etter_kjop": {
-     "price_now": 528.5,
+     "price_now": 529.5,
      "date": "2026-12-10",
-     "chg": 11.9,
+     "chg": 12.1,
      "near": false
     }
    },
@@ -10950,9 +11012,9 @@
      "pct_of_adv": 0.3
     },
     "etter_kjop": {
-     "price_now": 15.84,
+     "price_now": 15.86,
      "date": "2026-12-10",
-     "chg": 8.5,
+     "chg": 8.6,
      "near": false
     }
    },
@@ -11213,9 +11275,9 @@
      "pct_of_adv": 18.9
     },
     "etter_kjop": {
-     "price_now": 65.4,
+     "price_now": 65.3,
      "date": "2026-12-10",
-     "chg": 19.0,
+     "chg": 18.8,
      "near": false
     }
    },
@@ -11412,9 +11474,9 @@
      "pct_of_adv": 0.6
     },
     "etter_kjop": {
-     "price_now": 92.35,
+     "price_now": 92.3,
      "date": "2026-12-10",
-     "chg": 4.7,
+     "chg": 4.6,
      "near": false
     }
    },
@@ -11574,9 +11636,9 @@
      "pct_of_adv": 7.4
     },
     "etter_kjop": {
-     "price_now": 48.35,
+     "price_now": 48.4,
      "date": "2026-12-10",
-     "chg": 0.6,
+     "chg": 0.7,
      "near": true
     }
    },
@@ -11866,9 +11928,9 @@
      "pct_of_adv": 4.1
     },
     "etter_kjop": {
-     "price_now": 15.9,
+     "price_now": 16.0,
      "date": "2026-12-10",
-     "chg": 12.8,
+     "chg": 13.6,
      "near": false
     }
    },
@@ -12019,9 +12081,9 @@
      "pct_of_adv": 8.8
     },
     "etter_kjop": {
-     "price_now": 15.9,
+     "price_now": 16.0,
      "date": "2026-12-10",
-     "chg": 14.4,
+     "chg": 15.1,
      "near": false
     }
    },
@@ -12112,9 +12174,9 @@
      "pct_of_adv": 5.3
     },
     "etter_kjop": {
-     "price_now": 15.9,
+     "price_now": 16.0,
      "date": "2026-12-10",
-     "chg": 14.4,
+     "chg": 15.1,
      "near": false
     }
    },
@@ -12427,9 +12489,9 @@
      "pct_of_adv": 2.6
     },
     "etter_kjop": {
-     "price_now": 92.35,
+     "price_now": 92.3,
      "date": "2026-12-10",
-     "chg": 9.7,
+     "chg": 9.6,
      "near": false
     }
    },
@@ -12510,9 +12572,9 @@
      "pct_of_adv": 0.2
     },
     "etter_kjop": {
-     "price_now": 63.48,
+     "price_now": 63.42,
      "date": "2026-12-10",
-     "chg": 11.1,
+     "chg": 11.0,
      "near": false
     }
    },
@@ -12706,9 +12768,9 @@
      "pct_of_adv": 6.3
     },
     "etter_kjop": {
-     "price_now": 15.9,
+     "price_now": 16.0,
      "date": "2026-12-10",
-     "chg": 10.4,
+     "chg": 11.1,
      "near": false
     }
    },
