@@ -117,23 +117,23 @@
    "holding_change_pct": null,
    "role": "Storeier/annen",
    "role_weight": 1.0,
-   "position_text": null,
-   "nature_text": null,
+   "position_text": "The transaction is undertaken by a closely associated enterprise (legal person)",
+   "nature_text": "Gift received",
    "isin": "NO0003096208",
    "trade_date": null,
-   "excluded": [],
+   "excluded": [
+    "ikke aksjer/lån/overføring/bud"
+   ],
    "amount_source": null,
    "unclear": [
     "kjøp/salg uklart",
     "fant ikke beløp"
    ],
-   "needs_llm": true,
+   "needs_llm": false,
    "parsed_by": "regex",
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/688699",
-   "duplicate_of": null,
-   "score": 0.0,
-   "score_parts": []
+   "duplicate_of": null
   },
   {
    "messageId": 688698,
@@ -152,23 +152,23 @@
    "holding_change_pct": null,
    "role": "Storeier/annen",
    "role_weight": 1.0,
-   "position_text": null,
-   "nature_text": null,
+   "position_text": "The transaction is undertaken by a closely associated enterprise (legal person)",
+   "nature_text": "Gift received",
    "isin": "NO0003096208",
    "trade_date": null,
-   "excluded": [],
+   "excluded": [
+    "ikke aksjer/lån/overføring/bud"
+   ],
    "amount_source": null,
    "unclear": [
     "kjøp/salg uklart",
     "fant ikke beløp"
    ],
-   "needs_llm": true,
+   "needs_llm": false,
    "parsed_by": "regex",
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/688698",
-   "duplicate_of": null,
-   "score": 0.0,
-   "score_parts": []
+   "duplicate_of": null
   },
   {
    "messageId": 688697,
@@ -185,25 +185,25 @@
    "value_nok": null,
    "holding_after": null,
    "holding_change_pct": null,
-   "role": "Storeier/annen",
-   "role_weight": 1.0,
-   "position_text": null,
-   "nature_text": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Board member",
+   "nature_text": "Gift distributed",
    "isin": "NO0010073489",
    "trade_date": null,
-   "excluded": [],
+   "excluded": [
+    "ikke aksjer/lån/overføring/bud"
+   ],
    "amount_source": null,
    "unclear": [
     "kjøp/salg uklart",
     "fant ikke beløp"
    ],
-   "needs_llm": true,
+   "needs_llm": false,
    "parsed_by": "regex",
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/688697",
-   "duplicate_of": null,
-   "score": 0.0,
-   "score_parts": []
+   "duplicate_of": null
   },
   {
    "messageId": 688678,

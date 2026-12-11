@@ -161,10 +161,10 @@ def _pdf_trades(pdf: str) -> tuple[list[tuple[float, float]], str | None, str | 
     nature = None
     if re.search(r"Gjennomsnittlig pris per enhet", pdf):
         return _krt1500(pdf)
-    m = re.search(r"Position\s*/\s*status\s+(.{3,80})", pdf, re.I)
+    m = re.search(r"Positi\s?on\s*/\s*status\s+(.{3,80})", pdf, re.I)
     if m:
         pos = re.sub(r"\s{2,}.*", "", m.group(1)).strip()
-    m = re.search(r"Nature of the(?:\s+transaction)?\s+(.{3,120})", pdf, re.I)
+    m = re.search(r"Natur\s?e of the(?:\s+transaction)?\s+(.{3,120})", pdf, re.I)
     if m:
         nature = re.sub(r"\s{3,}", " ", m.group(1)).strip()
         nature = re.sub(r"^transaction\s+", "", nature, flags=re.I)

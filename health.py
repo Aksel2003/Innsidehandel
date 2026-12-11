@@ -62,7 +62,7 @@ def newsweb_checks() -> None:
                     pdfs.append(newsweb.pdf_to_text(newsweb.get_attachment(m["messageId"], a["id"])))
             with_pdf += bool(pdfs and any(pdfs))
             t = parse.parse_message(full, pdfs)
-            if t["side"] and (t["value_nok"] or t["excluded"]):
+            if t["excluded"] or (t["side"] and t["value_nok"]):
                 parsed += 1
         except Exception as e:
             problems.append(f"Newsweb/tolking feilet på {m['messageId']}: {e!r}")
