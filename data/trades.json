@@ -1,6 +1,105 @@
 {
- "updated": "2026-12-10T23:59:57+00:00",
+ "updated": "2026-12-11T07:50:38+00:00",
  "trades": [
+  {
+   "messageId": 688720,
+   "name": "Michael R. Pompeo",
+   "name_key": "michael pompeo",
+   "published": "2026-12-11T07:00:00.000Z",
+   "issuer": "ACG HoldCo 1 PLC",
+   "ticker": "ACGHO",
+   "title": "Notification of dealings by a Director",
+   "side": "BUY",
+   "shares": 10000.0,
+   "price": 19.925,
+   "currency": "USD",
+   "value_nok": 2032350,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Non-Executive Director (PDMR)",
+   "nature_text": "Purchase",
+   "isin": "VGG0056A1030",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "pdf",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/688720",
+   "duplicate_of": null,
+   "signals": {
+    "klynge": {
+     "n": 3,
+     "names": [
+      "Artem Volynets",
+      "Maarten Terlouw"
+     ]
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-12-09",
+     "company_buys_3y": 2,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-09-17",
+     "days_after": 85,
+     "r_since_report": null
+    }
+   },
+   "score": 6.0,
+   "score_parts": [
+    [
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Klynge (3 innsidere)",
+     1.0
+    ]
+   ]
+  },
+  {
+   "messageId": 688709,
+   "name": "Magnus Vaaler",
+   "name_key": "magnus vaaler",
+   "published": "2026-12-11T05:44:21.250Z",
+   "issuer": "Borr Drilling Limited",
+   "ticker": "BORR",
+   "title": "Borr Drilling Limited - Notification of PDMR Transactions",
+   "side": "SELL",
+   "shares": 550000.0,
+   "price": 1.66,
+   "currency": "USD",
+   "value_nok": 9312600,
+   "holding_after": 335087.0,
+   "holding_change_pct": 62.1,
+   "role": "Leder",
+   "role_weight": 2.0,
+   "position_text": "CFO",
+   "nature_text": "Company’s long-term incentive program",
+   "isin": "BMG1466R1732",
+   "trade_date": null,
+   "excluded": [
+    "opsjon/RSU",
+    "aksjeprogram/bonus",
+    "tildeling"
+   ],
+   "amount_source": "pdf",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/688709",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 688699,
    "name": "Helge Møgster",
@@ -894,9 +993,10 @@
    "duplicate_of": null,
    "signals": {
     "klynge": {
-     "n": 2,
+     "n": 3,
      "names": [
-      "Artem Volynets"
+      "Artem Volynets",
+      "Michael R. Pompeo"
      ]
     },
     "rutine": {
@@ -913,15 +1013,15 @@
      "r_since_report": null
     }
    },
-   "score": 5.5,
+   "score": 6.0,
    "score_parts": [
     [
      "Kjøp over 100 000 kr",
      5.0
     ],
     [
-     "Klynge (2 innsidere)",
-     0.5
+     "Klynge (3 innsidere)",
+     1.0
     ]
    ]
   },
@@ -3903,9 +4003,10 @@
    "duplicate_of": null,
    "signals": {
     "klynge": {
-     "n": 2,
+     "n": 3,
      "names": [
-      "Maarten Terlouw"
+      "Maarten Terlouw",
+      "Michael R. Pompeo"
      ]
     },
     "rutine": {
