@@ -178,7 +178,7 @@
     <div class="scale">
       <div><b>5 eller lavere</b>Svakt</div>
       <div class="mid"><b>5,5–6,5</b>Middels</div>
-      <div class="top"><b>7–8</b>Sterkt, porteføljen kjøper</div>
+      <div class="top"><b>7–8</b>Sterkt</div>
     </div>
     <p class="muted small">Omtrent hvert tiende kjøp får 7 eller mer.</p>
 
@@ -344,8 +344,8 @@
     <button class="link" id="pf-help-btn">Slik virker porteføljen</button></p>
   <div class="help" id="pf-help">
     <dl>
-      <dt>Hva kjøpes</dt><dd>Innsidekjøp med score 7 eller høyere fra tabellen.</dd>
-      <dt>Hvor mye</dt><dd>3 % av porteføljens verdi for score 7, 4,5 % for score 7,5 og 6 % for score 8. Maks 15 % i ett selskap. Er det for lite kontanter, kjøpes det som er igjen (minst 2 000 kr), ellers hoppes kjøpet over.</dd>
+      <dt>Hva kjøpes</dt><dd>Alle innsidekjøp med score 6 eller høyere fra tabellen, så lenge det er penger igjen.</dd>
+      <dt>Hvor mye</dt><dd>3 % av porteføljens verdi for score 6, 4 % for 6,5, 5 % for 7, 6 % for 7,5 og 7 % for 8. Maks 15 % i ett selskap. Er det for lite kontanter, kjøpes det som er igjen (minst 2 000 kr), ellers hoppes kjøpet over.</dd>
       <dt>Når</dt><dd>Til sluttkurs samme dag hvis meldingen kom før kl. 16, ellers neste handelsdag. Porteføljen kan ikke kjøpe til innsiderens kurs, bare etter at meldingen er offentlig.</dd>
       <dt>Salg</dt><dd>Etter 3 måneder, hvis aksjen faller 20 % under kjøpskursen (stopp-tap), eller hvis en innsider i selskapet selger.</dd>
       <dt>Kostnader</dt><dd>0,1 % kurtasje per kjøp og salg. Ingen rente på kontanter, ingen skatt.</dd>
@@ -675,7 +675,7 @@ function renderPF() {
       <td class="num ${x.return_now >= 0 ? "pos" : "neg"}">${pct(x.return_now)}</td><td class="num">${fmt.format(x.value_now)}</td>
       <td class="num">${fmt1.format(100 * x.value_now / value)} %</td><td>${dato(x.exit_by)}</td>
       <td><a href="https://newsweb.oslobors.no/message/${x.messageId}" target="_blank" rel="noopener">${esc(ROLE[x.role] || x.role || "")}${x.name ? ", " + esc(x.name) : ""}</a> <span class="muted">· score ${fmt1.format(x.score)}</span></td></tr>`).join("") +
-    `</tbody></table>` : `<p class="muted">Ingen aksjer ennå. Porteføljen står i kontanter til det kommer et innsidekjøp med score 7 eller høyere.` +
+    `</tbody></table>` : `<p class="muted">Ingen aksjer ennå. Porteføljen står i kontanter til det kommer et innsidekjøp med score 6 eller høyere.` +
     ((p.pending || []).filter(o => !o.sell_signal).length ? ` Venter på kjøp i ${(p.pending || []).filter(o => !o.sell_signal).map(o => esc(o.ticker)).join(", ")} til sluttkurs.` : "") + `</p>`;
   const log = (p.log || []).slice().reverse();
   $("pf-log").innerHTML = log.length ? `<table class="plain" style="width:auto"><tbody>` + log.map(l => `<tr><td>${dato(l.date)}</td>

@@ -72,7 +72,7 @@ Lokalt: `cp data/trades.json site/ && python -m http.server -d site`.
 ## Innsideporteføljen
 
 `portfolio.py` kjører en tenkt portefølje fra 1. desember 2026 med 100 000 kr (ingen tilbakedatering).
-Den kjøper innsidekjøp med score ≥ 7, 3 % av verdien for score 7 og 3 prosentpoeng mer per poeng over (maks 6 %, maks 15 % per
+Den kjøper alle innsidekjøp med score ≥ 6 så lenge det er kontanter, 3 % av verdien for score 6 og 2 prosentpoeng mer per poeng over (maks 7 %, maks 15 % per
 selskap), til sluttkurs samme dag (før kl. 16) eller neste handelsdag. Salg etter 3 måneder, ved −20 %
 eller når en innsider i selskapet selger. 0,1 % kurtasje. Sammenlignes med OSEBX. Tilstand i
 `data/portfolio.json`, kursgrafer fra `data/prices.json`.

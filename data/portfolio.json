@@ -1,6 +1,6 @@
 {
  "start": "2026-12-01",
- "cash": 96997.0,
+ "cash": 81971.14414815267,
  "positions": [
   {
    "ticker": "BOHUS",
@@ -12,34 +12,172 @@
    "insider_price": 39.5,
    "entry_date": "2026-12-01",
    "entry_price": 42.45,
-   "shares": 70.6714,
-   "cost": 3003.0,
+   "shares": 117.7856,
+   "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 42.0,
-   "value_now": 2968.2,
-   "return_now": -1.16
+   "price_now": 42.2,
+   "value_now": 4970.55,
+   "return_now": -0.69
+  },
+  {
+   "ticker": "PROT",
+   "issuer": "Protector Forsikring ASA",
+   "messageId": 687927,
+   "score": 6.5,
+   "name": "Arve Ree",
+   "role": "Styremedlem",
+   "insider_price": 496.0283,
+   "entry_date": "2026-12-01",
+   "entry_price": 498.6,
+   "shares": 8.0221,
+   "cost": 4003.8,
+   "exit_by": "2027-03-02",
+   "price_now": 527.5,
+   "value_now": 4231.66,
+   "return_now": 5.69
+  },
+  {
+   "ticker": "PROT",
+   "issuer": "Protector Forsikring ASA",
+   "messageId": 688408,
+   "score": 6.0,
+   "name": "Arve Ree",
+   "role": "Styremedlem",
+   "insider_price": 528.8909,
+   "entry_date": "2026-12-09",
+   "entry_price": 533.0,
+   "shares": 5.6382,
+   "cost": 3008.19,
+   "exit_by": "2027-03-10",
+   "price_now": 527.5,
+   "value_now": 2974.15,
+   "return_now": -1.13
+  },
+  {
+   "ticker": "PROT",
+   "issuer": "Protector Forsikring ASA",
+   "messageId": 688517,
+   "score": 6.0,
+   "name": "Arve Ree",
+   "role": "Styremedlem",
+   "insider_price": 527.5,
+   "entry_date": "2026-12-10",
+   "entry_price": 527.5,
+   "shares": 5.6963,
+   "cost": 3007.79,
+   "exit_by": "2027-03-11",
+   "price_now": 527.5,
+   "value_now": 3004.8,
+   "return_now": -0.1
+  },
+  {
+   "ticker": "PROT",
+   "issuer": "Protector Forsikring ASA",
+   "messageId": 688796,
+   "score": 6.0,
+   "name": "Arve Ree",
+   "role": "Styremedlem",
+   "insider_price": 522.0953,
+   "entry_date": "2026-12-11",
+   "entry_price": 522.5,
+   "shares": 5.7437,
+   "cost": 3004.08,
+   "exit_by": "2027-03-12",
+   "price_now": 527.5,
+   "value_now": 3029.8,
+   "return_now": 0.86
   }
  ],
  "closed": [],
  "log": [
   {
-   "date": "2026-12-02",
+   "date": "2026-12-01",
    "kind": "buy",
-   "text": "Kjøpte BOHUS for 3 000 kr (score 7,0)",
+   "text": "Kjøpte BOHUS for 5 000 kr (score 7,0)",
    "ticker": "BOHUS",
-   "amount": 3000,
+   "amount": 5000,
    "messageId": 687879
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "buy",
+   "text": "Kjøpte PROT for 4 000 kr (score 6,5)",
+   "ticker": "PROT",
+   "amount": 4000,
+   "messageId": 687927
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "buy",
+   "text": "Kjøpte PROT for 3 005 kr (score 6,0)",
+   "ticker": "PROT",
+   "amount": 3005,
+   "messageId": 688408
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "buy",
+   "text": "Kjøpte PROT for 3 005 kr (score 6,0)",
+   "ticker": "PROT",
+   "amount": 3005,
+   "messageId": 688517
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "buy",
+   "text": "Kjøpte PROT for 3 001 kr (score 6,0)",
+   "ticker": "PROT",
+   "amount": 3001,
+   "messageId": 688796
   }
  ],
  "seen": [
   687879,
+  687927,
   687929,
   688031,
   688211,
+  688408,
+  688441,
   688453,
-  688510
+  688510,
+  688517,
+  688720,
+  688796,
+  688804
  ],
- "pending": [],
+ "pending": [
+  {
+   "messageId": 688441,
+   "ticker": "ACGHO",
+   "issuer": "ACG HoldCo 1 PLC",
+   "score": 6.0,
+   "name": "Maarten Terlouw",
+   "role": "Styremedlem",
+   "insider_price": 20.0,
+   "day": "2026-12-09"
+  },
+  {
+   "messageId": 688720,
+   "ticker": "ACGHO",
+   "issuer": "ACG HoldCo 1 PLC",
+   "score": 6.0,
+   "name": "Michael R. Pompeo",
+   "role": "Styremedlem",
+   "insider_price": 19.925,
+   "day": "2026-12-11"
+  },
+  {
+   "messageId": 688804,
+   "ticker": "APR",
+   "issuer": "Appear ASA",
+   "score": 6.0,
+   "name": "Torbjørn Blom-Hagen",
+   "role": "Leder",
+   "insider_price": 38.87,
+   "day": "2026-12-12"
+  }
+ ],
  "equity": [
   [
    "2026-11-30",
@@ -48,81 +186,81 @@
   ],
   [
    "2026-12-01",
-   100000.0,
+   99991.02,
    101049.99,
    100000.0,
    100000.0
   ],
   [
    "2026-12-02",
-   100004.07,
+   100038.09,
    102421.85,
-   100000.0,
-   100000.0
+   100523.07,
+   101357.6
   ],
   [
    "2026-12-03",
-   100004.07,
+   100026.06,
    101951.77,
-   100000.0,
-   99541.04
+   100389.37,
+   100892.41
   ],
   [
    "2026-12-04",
-   100035.87,
+   100183.35,
    102038.59,
-   101057.58,
-   99625.81
+   102137.08,
+   100978.33
   ],
   [
    "2026-12-07",
-   100032.34,
+   100273.73,
    102782.08,
-   100940.07,
-   100351.71
+   103141.28,
+   101714.09
   ],
   [
    "2026-12-08",
-   100007.6,
+   100244.54,
    102648.73,
-   100117.51,
-   100221.52
+   102816.92,
+   101582.13
   ],
   [
    "2026-12-09",
-   99940.46,
+   100169.72,
    103232.01,
-   97884.85,
-   100791.0
+   102019.28,
+   102159.34
   ],
   [
    "2026-12-10",
-   99979.33,
+   100156.39,
    102297.61,
-   99177.44,
-   99878.7
+   101932.64,
+   101234.66
   ],
   [
    "2026-12-11",
-   99965.2,
+   100033.05,
    99309.28,
-   98707.4,
-   96961.03
+   101124.63,
+   98277.38
   ]
  ],
  "bench_base": 2084.77001953125,
- "value_now": 99965.2,
- "updated": "2026-12-12T08:46:05+00:00",
+ "pure": {
+  "idx": 1.0112462796636943,
+  "bench_idx": 0.9827737762923782
+ },
+ "value_now": 100182.1,
+ "updated": "2026-12-14T08:54:49+00:00",
  "rules": {
-  "min_score": 7.0,
+  "min_score": 6.0,
   "hold_days": 91,
   "stop": -0.2,
   "fee": 0.001,
   "max_per_company": 0.15,
   "start_cash": 100000.0
- },
- "pure": {
-  "idx": 0.9870740482509454,
-  "bench_idx": 0.9696103086830874
  }
 }

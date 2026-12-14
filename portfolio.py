@@ -4,8 +4,9 @@ Regler (vises også på nettsiden):
   * Start 1. desember 2026 med 100 000 kr. Ingen tilbakedatering: bare kjøp publisert fra start.
   * Kjøpssignal: innsidekjøp med score >= MIN_SCORE (ikke forkastet, ikke dublett, ikke handel
     utenfor markedet).
-  * Størrelse: 3 % av porteføljeverdien for score 7, pluss 3 prosentpoeng per scorepoeng over 7,
-    maks 6 % (score 7,5 = 4,5 %, 8 = 6 %). Maks 15 % i ett selskap.
+  * Størrelse: 3 % av porteføljeverdien for score 6, pluss 2 prosentpoeng per scorepoeng over 6,
+    maks 7 % (6,5 = 4 %, 7 = 5 %, 7,5 = 6 %, 8 = 7 %). Maks 15 % i ett selskap.
+    Det kjøpes så lenge det er kontanter igjen.
     Er det for lite kontanter, kjøpes det som er igjen (minst 2 000 kr), ellers hoppes kjøpet over.
   * Kurs: sluttkursen samme dag hvis meldingen kom før kl. 16 norsk tid, ellers neste handelsdag.
   * Salg: etter 3 måneder (91 dager), ved -20 % fra kjøpskurs (stopp-tap), eller hvis en
@@ -23,7 +24,7 @@ import signals
 PATH = Path(__file__).parent / "data" / "portfolio.json"
 START = "2026-12-01"
 START_CASH = 100_000.0
-MIN_SCORE = 7.0
+MIN_SCORE = 6.0
 HOLD_DAYS = 91
 STOP = -0.20
 FEE = 0.001
@@ -33,7 +34,7 @@ BENCH = "OSEBX"
 
 
 def target_weight(score: float) -> float:
-    return max(0.03, min(0.06, 0.03 + 0.03 * (score - MIN_SCORE)))
+    return max(0.03, min(0.07, 0.03 + 0.02 * (score - MIN_SCORE)))
 
 
 def load() -> dict:
