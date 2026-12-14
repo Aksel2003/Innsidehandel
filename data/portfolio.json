@@ -15,9 +15,9 @@
    "shares": 117.7856,
    "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 41.8,
-   "value_now": 4923.44,
-   "return_now": -1.63
+   "price_now": 41.6,
+   "value_now": 4899.88,
+   "return_now": -2.1
   },
   {
    "ticker": "PROT",
@@ -32,9 +32,9 @@
    "shares": 8.0221,
    "cost": 4003.8,
    "exit_by": "2027-03-02",
-   "price_now": 524.0,
-   "value_now": 4203.58,
-   "return_now": 4.99
+   "price_now": 525.0,
+   "value_now": 4211.6,
+   "return_now": 5.19
   },
   {
    "ticker": "PROT",
@@ -49,9 +49,9 @@
    "shares": 5.6382,
    "cost": 3008.19,
    "exit_by": "2027-03-10",
-   "price_now": 524.0,
-   "value_now": 2954.42,
-   "return_now": -1.79
+   "price_now": 525.0,
+   "value_now": 2960.06,
+   "return_now": -1.6
   },
   {
    "ticker": "PROT",
@@ -66,9 +66,9 @@
    "shares": 5.6963,
    "cost": 3007.79,
    "exit_by": "2027-03-11",
-   "price_now": 524.0,
-   "value_now": 2984.86,
-   "return_now": -0.76
+   "price_now": 525.0,
+   "value_now": 2990.56,
+   "return_now": -0.57
   },
   {
    "ticker": "PROT",
@@ -83,9 +83,9 @@
    "shares": 5.7437,
    "cost": 3004.08,
    "exit_by": "2027-03-12",
-   "price_now": 524.0,
-   "value_now": 3009.7,
-   "return_now": 0.19
+   "price_now": 525.0,
+   "value_now": 3015.44,
+   "return_now": 0.38
   }
  ],
  "closed": [],
@@ -253,8 +253,8 @@
   "idx": 1.0112462796636943,
   "bench_idx": 0.9827737762923782
  },
- "value_now": 100047.14,
- "updated": "2026-12-14T13:46:41+00:00",
+ "value_now": 100048.68,
+ "updated": "2026-12-14T14:01:45+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
