@@ -1,6 +1,6 @@
 {
  "start": "2026-12-01",
- "cash": 81971.14414815267,
+ "cash": 78965.52839556865,
  "positions": [
   {
    "ticker": "BOHUS",
@@ -86,6 +86,23 @@
    "price_now": 527.0,
    "value_now": 3026.93,
    "return_now": 0.76
+  },
+  {
+   "ticker": "APR",
+   "issuer": "Appear ASA",
+   "messageId": 688804,
+   "score": 6.0,
+   "name": "Torbjørn Blom-Hagen",
+   "role": "Leder",
+   "insider_price": 38.87,
+   "entry_date": "2026-12-14",
+   "entry_price": 41.5,
+   "shares": 72.3521,
+   "cost": 3005.62,
+   "exit_by": "2027-03-15",
+   "price_now": 41.5,
+   "value_now": 3002.61,
+   "return_now": -0.1
   }
  ],
  "closed": [],
@@ -129,6 +146,14 @@
    "ticker": "PROT",
    "amount": 3001,
    "messageId": 688796
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "buy",
+   "text": "Kjøpte APR for 3 003 kr (score 6,0)",
+   "ticker": "APR",
+   "amount": 3003,
+   "messageId": 688804
   }
  ],
  "seen": [
@@ -166,16 +191,6 @@
    "role": "Styremedlem",
    "insider_price": 19.925,
    "day": "2026-12-11"
-  },
-  {
-   "messageId": 688804,
-   "ticker": "APR",
-   "issuer": "Appear ASA",
-   "score": 6.0,
-   "name": "Torbjørn Blom-Hagen",
-   "role": "Leder",
-   "insider_price": 38.87,
-   "day": "2026-12-12"
   }
  ],
  "equity": [
@@ -246,15 +261,22 @@
    99309.28,
    101124.63,
    98277.38
+  ],
+  [
+   "2026-12-14",
+   100084.1,
+   100313.23,
+   101427.29,
+   99270.89
   ]
  ],
  "bench_base": 2084.77001953125,
  "pure": {
-  "idx": 1.0112462796636943,
-  "bench_idx": 0.9827737762923782
+  "idx": 1.0142728993255021,
+  "bench_idx": 0.9927089022803542
  },
- "value_now": 100087.1,
- "updated": "2026-12-14T15:41:53+00:00",
+ "value_now": 100084.1,
+ "updated": "2026-12-14T20:13:31+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
