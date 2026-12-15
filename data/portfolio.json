@@ -15,9 +15,9 @@
    "shares": 117.7856,
    "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 41.45,
-   "value_now": 4882.21,
-   "return_now": -2.45
+   "price_now": 41.35,
+   "value_now": 4870.43,
+   "return_now": -2.69
   },
   {
    "ticker": "PROT",
@@ -32,9 +32,9 @@
    "shares": 8.0221,
    "cost": 4003.8,
    "exit_by": "2027-03-02",
-   "price_now": 522.5,
-   "value_now": 4191.55,
-   "return_now": 4.69
+   "price_now": 523.0,
+   "value_now": 4195.56,
+   "return_now": 4.79
   },
   {
    "ticker": "PROT",
@@ -49,9 +49,9 @@
    "shares": 5.6382,
    "cost": 3008.19,
    "exit_by": "2027-03-10",
-   "price_now": 522.5,
-   "value_now": 2945.96,
-   "return_now": -2.07
+   "price_now": 523.0,
+   "value_now": 2948.78,
+   "return_now": -1.97
   },
   {
    "ticker": "PROT",
@@ -66,9 +66,9 @@
    "shares": 5.6963,
    "cost": 3007.79,
    "exit_by": "2027-03-11",
-   "price_now": 522.5,
-   "value_now": 2976.32,
-   "return_now": -1.05
+   "price_now": 523.0,
+   "value_now": 2979.16,
+   "return_now": -0.95
   },
   {
    "ticker": "PROT",
@@ -83,9 +83,9 @@
    "shares": 5.7437,
    "cost": 3004.08,
    "exit_by": "2027-03-12",
-   "price_now": 522.5,
-   "value_now": 3001.08,
-   "return_now": -0.1
+   "price_now": 523.0,
+   "value_now": 3003.96,
+   "return_now": -0.0
   },
   {
    "ticker": "APR",
@@ -100,9 +100,9 @@
    "shares": 72.3521,
    "cost": 3005.62,
    "exit_by": "2027-03-15",
-   "price_now": 40.9,
-   "value_now": 2959.2,
-   "return_now": -1.54
+   "price_now": 41.1,
+   "value_now": 2973.67,
+   "return_now": -1.06
   }
  ],
  "closed": [],
@@ -154,6 +154,12 @@
    "ticker": "APR",
    "amount": 3003,
    "messageId": 688804
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "skip",
+   "text": "Hoppet over ACGHO: fant ikke kurs",
+   "ticker": "ACGHO"
   }
  ],
  "seen": [
@@ -172,16 +178,6 @@
   688804
  ],
  "pending": [
-  {
-   "messageId": 688441,
-   "ticker": "ACGHO",
-   "issuer": "ACG HoldCo 1 PLC",
-   "score": 6.0,
-   "name": "Maarten Terlouw",
-   "role": "Styremedlem",
-   "insider_price": 20.0,
-   "day": "2026-12-09"
-  },
   {
    "messageId": 688720,
    "ticker": "ACGHO",
@@ -268,15 +264,22 @@
    100313.23,
    101427.29,
    99270.89
+  ],
+  [
+   "2026-12-15",
+   99937.09,
+   99138.04,
+   100721.24,
+   98107.91
   ]
  ],
  "bench_base": 2084.77001953125,
  "pure": {
-  "idx": 1.0142728993255021,
-  "bench_idx": 0.9927089022803542
+  "idx": 1.0072123638453663,
+  "bench_idx": 0.9810791181565995
  },
- "value_now": 99921.85,
- "updated": "2026-12-15T15:38:14+00:00",
+ "value_now": 99937.09,
+ "updated": "2026-12-15T20:13:42+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
