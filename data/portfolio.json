@@ -1,6 +1,6 @@
 {
  "start": "2026-12-01",
- "cash": 78965.52839556865,
+ "cash": 91891.79384091865,
  "positions": [
   {
    "ticker": "BOHUS",
@@ -20,6 +20,25 @@
    "return_now": -1.86
   },
   {
+   "ticker": "APR",
+   "issuer": "Appear ASA",
+   "messageId": 688804,
+   "score": 6.0,
+   "name": "Torbjørn Blom-Hagen",
+   "role": "Leder",
+   "insider_price": 38.87,
+   "entry_date": "2026-12-14",
+   "entry_price": 41.5,
+   "shares": 72.3521,
+   "cost": 3005.62,
+   "exit_by": "2027-03-15",
+   "price_now": 40.9,
+   "value_now": 2959.2,
+   "return_now": -1.54
+  }
+ ],
+ "closed": [
+  {
    "ticker": "PROT",
    "issuer": "Protector Forsikring ASA",
    "messageId": 687927,
@@ -34,7 +53,12 @@
    "exit_by": "2027-03-02",
    "price_now": 515.0,
    "value_now": 4131.38,
-   "return_now": 3.19
+   "return_now": 3.19,
+   "exit_date": "2026-12-16",
+   "exit_price": 515.5,
+   "proceeds": 4131.26,
+   "return": 3.18,
+   "reason": "innsider solgte"
   },
   {
    "ticker": "PROT",
@@ -51,7 +75,12 @@
    "exit_by": "2027-03-10",
    "price_now": 515.0,
    "value_now": 2903.67,
-   "return_now": -3.47
+   "return_now": -3.47,
+   "exit_date": "2026-12-16",
+   "exit_price": 515.5,
+   "proceeds": 2903.59,
+   "return": -3.48,
+   "reason": "innsider solgte"
   },
   {
    "ticker": "PROT",
@@ -68,7 +97,12 @@
    "exit_by": "2027-03-11",
    "price_now": 515.0,
    "value_now": 2933.59,
-   "return_now": -2.47
+   "return_now": -2.47,
+   "exit_date": "2026-12-16",
+   "exit_price": 515.5,
+   "proceeds": 2933.51,
+   "return": -2.47,
+   "reason": "innsider solgte"
   },
   {
    "ticker": "PROT",
@@ -85,27 +119,14 @@
    "exit_by": "2027-03-12",
    "price_now": 515.0,
    "value_now": 2958.01,
-   "return_now": -1.53
-  },
-  {
-   "ticker": "APR",
-   "issuer": "Appear ASA",
-   "messageId": 688804,
-   "score": 6.0,
-   "name": "Torbjørn Blom-Hagen",
-   "role": "Leder",
-   "insider_price": 38.87,
-   "entry_date": "2026-12-14",
-   "entry_price": 41.5,
-   "shares": 72.3521,
-   "cost": 3005.62,
-   "exit_by": "2027-03-15",
-   "price_now": 40.4,
-   "value_now": 2923.02,
-   "return_now": -2.75
+   "return_now": -1.53,
+   "exit_date": "2026-12-16",
+   "exit_price": 515.5,
+   "proceeds": 2957.92,
+   "return": -1.54,
+   "reason": "innsider solgte"
   }
  ],
- "closed": [],
  "log": [
   {
    "date": "2026-12-01",
@@ -160,6 +181,38 @@
    "kind": "skip",
    "text": "Hoppet over ACGHO: fant ikke kurs",
    "ticker": "ACGHO"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "sell",
+   "text": "Solgte PROT (innsider solgte)",
+   "ticker": "PROT",
+   "amount": 4131,
+   "ret": 3.2
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "sell",
+   "text": "Solgte PROT (innsider solgte)",
+   "ticker": "PROT",
+   "amount": 2904,
+   "ret": -3.5
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "sell",
+   "text": "Solgte PROT (innsider solgte)",
+   "ticker": "PROT",
+   "amount": 2934,
+   "ret": -2.5
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "sell",
+   "text": "Solgte PROT (innsider solgte)",
+   "ticker": "PROT",
+   "amount": 2958,
+   "ret": -1.5
   }
  ],
  "seen": [
@@ -188,13 +241,6 @@
    "role": "Styremedlem",
    "insider_price": 19.925,
    "day": "2026-12-11"
-  },
-  {
-   "messageId": 689151,
-   "ticker": "PROT",
-   "sell_signal": true,
-   "name": "Fredrik Landelius",
-   "day": "2026-12-16"
   }
  ],
  "equity": [
@@ -279,15 +325,22 @@
    99138.04,
    100721.24,
    98107.91
+  ],
+  [
+   "2026-12-16",
+   99762.65,
+   98646.37,
+   99945.61,
+   97621.36
   ]
  ],
  "bench_base": 2084.77001953125,
  "pure": {
-  "idx": 1.0072123638453663,
-  "bench_idx": 0.9810791181565995
+  "idx": 0.9994560511493993,
+  "bench_idx": 0.9762135962272736
  },
- "value_now": 99726.86,
- "updated": "2026-12-16T15:31:49+00:00",
+ "value_now": 99762.65,
+ "updated": "2026-12-16T16:19:38+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
