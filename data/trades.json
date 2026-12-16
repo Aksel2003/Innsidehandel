@@ -1,6 +1,111 @@
 {
- "updated": "2026-12-16T17:55:05+00:00",
+ "updated": "2026-12-16T20:13:36+00:00",
  "trades": [
+  {
+   "messageId": 689186,
+   "name": "Stuart Winter",
+   "name_key": "stuart winter",
+   "published": "2026-12-16T19:59:04.234Z",
+   "issuer": "Protector Forsikring ASA",
+   "ticker": "PROT",
+   "title": "Mandatory notification of trade - Protector Forsikring ASA",
+   "side": "SELL",
+   "shares": 8000.0,
+   "price": 512.25,
+   "currency": "NOK",
+   "value_nok": 4098000,
+   "holding_after": 551.0,
+   "holding_change_pct": 93.6,
+   "role": "Storeier/annen",
+   "role_weight": 1.0,
+   "position_text": "Country Manager UK",
+   "nature_text": "Salg",
+   "isin": "NO0010209331",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689186",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": 8.8,
+     "r60": 21.6,
+     "fra_bunn": 28.9,
+     "fra_topp": -7.3,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 93.6,
+     "first": false,
+     "level": "stor"
+    },
+    "tidspunkt": {
+     "report": "2026-10-21",
+     "days_after": 56,
+     "r_since_report": 19.3
+    },
+    "storrelse": {
+     "adv_nok": 45023927,
+     "cat": "mellomstor",
+     "pct_of_adv": 9.1
+    },
+    "etter_kjop": {
+     "price_now": 515.5,
+     "date": "2026-12-16",
+     "chg": 0.6,
+     "near": false
+    }
+   },
+   "score": -2.5,
+   "score_parts": [
+    [
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ]
+   ]
+  },
+  {
+   "messageId": 689185,
+   "name": null,
+   "name_key": null,
+   "published": "2026-12-16T19:35:59.976Z",
+   "issuer": "NorAm Drilling AS",
+   "ticker": "NORAM",
+   "title": "NorAm Drilling AS - Grant of share options to primary insiders",
+   "side": null,
+   "shares": 5.0,
+   "price": 2.68,
+   "currency": "NOK",
+   "value_nok": 13,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": null,
+   "nature_text": null,
+   "isin": "NO0010360019",
+   "trade_date": null,
+   "excluded": [
+    "opsjon/RSU",
+    "aksjeprogram/bonus",
+    "tildeling"
+   ],
+   "amount_source": "pdf",
+   "unclear": [
+    "kjøp/salg uklart"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689185",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689174,
    "name": "Svend Egil Larsen",

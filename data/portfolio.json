@@ -229,7 +229,8 @@
   688720,
   688796,
   688804,
-  689151
+  689151,
+  689186
  ],
  "pending": [
   {
@@ -241,6 +242,13 @@
    "role": "Styremedlem",
    "insider_price": 19.925,
    "day": "2026-12-11"
+  },
+  {
+   "messageId": 689186,
+   "ticker": "PROT",
+   "sell_signal": true,
+   "name": "Stuart Winter",
+   "day": "2026-12-17"
   }
  ],
  "equity": [
@@ -340,7 +348,7 @@
   "bench_idx": 0.9762135962272736
  },
  "value_now": 99762.65,
- "updated": "2026-12-16T17:55:05+00:00",
+ "updated": "2026-12-16T20:13:36+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
