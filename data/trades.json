@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-17T20:13:35+00:00",
+ "updated": "2026-12-17T21:14:03+00:00",
  "trades": [
+  {
+   "messageId": 689352,
+   "name": "Business Unit Director Oceans Peter",
+   "name_key": "business peter",
+   "published": "2026-12-17T20:37:43.471Z",
+   "issuer": "NORBIT ASA",
+   "ticker": "NORBT",
+   "title": "NORBIT - Results of the 2026 employee incentive program and mandatory trade notification",
+   "side": "BUY",
+   "shares": 420.0,
+   "price": 173.35,
+   "currency": "NOK",
+   "value_nok": 72807,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Related party to Business Unit Director Oceans Peter Koldgaard Eriksen",
+   "nature_text": "Subscription of shares as part of employee incentive program",
+   "isin": "NO0010856511",
+   "trade_date": "2026-12-17",
+   "excluded": [
+    "aksjeprogram/bonus",
+    "tildeling",
+    "emisjon"
+   ],
+   "amount_source": "pdf",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689352",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689350,
    "name": "Hans Hekland",
