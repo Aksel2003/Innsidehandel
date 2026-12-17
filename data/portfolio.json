@@ -15,9 +15,9 @@
    "shares": 117.7856,
    "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 41.9,
-   "value_now": 4935.22,
-   "return_now": -1.39
+   "price_now": 41.95,
+   "value_now": 4941.11,
+   "return_now": -1.28
   },
   {
    "ticker": "APR",
@@ -230,7 +230,8 @@
   688796,
   688804,
   689151,
-  689186
+  689186,
+  689329
  ],
  "pending": [
   {
@@ -248,6 +249,16 @@
    "ticker": "PROT",
    "sell_signal": true,
    "name": "Stuart Winter",
+   "day": "2026-12-17"
+  },
+  {
+   "messageId": 689329,
+   "ticker": "TOM",
+   "issuer": "Tomra Systems ASA",
+   "score": 6.5,
+   "name": "Tove Andersen",
+   "role": "CEO",
+   "insider_price": 81.5,
    "day": "2026-12-17"
   }
  ],
@@ -347,8 +358,8 @@
   "idx": 0.9994560511493993,
   "bench_idx": 0.9762135962272736
  },
- "value_now": 99786.21,
- "updated": "2026-12-17T14:16:57+00:00",
+ "value_now": 99792.1,
+ "updated": "2026-12-17T14:31:52+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
