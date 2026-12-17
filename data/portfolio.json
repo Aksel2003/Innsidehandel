@@ -15,9 +15,9 @@
    "shares": 117.7856,
    "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 42.3,
-   "value_now": 4982.33,
-   "return_now": -0.45
+   "price_now": 42.1,
+   "value_now": 4958.77,
+   "return_now": -0.92
   },
   {
    "ticker": "APR",
@@ -32,9 +32,9 @@
    "shares": 72.3521,
    "cost": 3005.62,
    "exit_by": "2027-03-15",
-   "price_now": 42.0,
-   "value_now": 3038.79,
-   "return_now": 1.1
+   "price_now": 41.9,
+   "value_now": 3031.55,
+   "return_now": 0.86
   }
  ],
  "closed": [
@@ -347,8 +347,8 @@
   "idx": 0.9994560511493993,
   "bench_idx": 0.9762135962272736
  },
- "value_now": 99912.91,
- "updated": "2026-12-17T10:31:38+00:00",
+ "value_now": 99882.11,
+ "updated": "2026-12-17T10:46:39+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
