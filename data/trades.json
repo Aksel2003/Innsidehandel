@@ -1,6 +1,76 @@
 {
- "updated": "2026-12-17T15:41:49+00:00",
+ "updated": "2026-12-17T19:08:53+00:00",
  "trades": [
+  {
+   "messageId": 689341,
+   "name": "Lorena Gómez",
+   "name_key": "lorena gómez",
+   "published": "2026-12-17T16:22:33.594Z",
+   "issuer": "StrongPoint ASA",
+   "ticker": "STRO",
+   "title": "StrongPoint ASA: Mandatory notification of trade",
+   "side": "BUY",
+   "shares": 8674.0,
+   "price": 9.1719,
+   "currency": "NOK",
+   "value_nok": 79557,
+   "holding_after": 45645.0,
+   "holding_change_pct": 23.5,
+   "role": "Leder",
+   "role_weight": 2.0,
+   "position_text": "SVP Spain",
+   "nature_text": null,
+   "isin": "NO0010098247",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689341",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": -11.7,
+     "r60": -5.6,
+     "fra_bunn": 2.0,
+     "fra_topp": -21.3,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 23.5,
+     "first": false,
+     "level": "middels"
+    },
+    "rutine": {
+     "kind": "sjelden",
+     "years_same_month": [],
+     "last_person": null,
+     "last_company": "2026-05-11",
+     "company_buys_3y": 9,
+     "person_buys_3y": 0
+    },
+    "tidspunkt": {
+     "report": "2026-10-28",
+     "days_after": 50,
+     "r_since_report": -6.0
+    },
+    "storrelse": {
+     "adv_nok": 457730,
+     "cat": "liten",
+     "pct_of_adv": 17.4
+    },
+    "etter_kjop": {
+     "price_now": 9.36,
+     "date": "2026-12-17",
+     "chg": 2.1,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689329,
    "name": "Tove Andersen",

@@ -1,6 +1,6 @@
 {
  "start": "2026-12-01",
- "cash": 91891.79384091865,
+ "cash": 87897.24326647841,
  "positions": [
   {
    "ticker": "BOHUS",
@@ -35,6 +35,23 @@
    "price_now": 41.0,
    "value_now": 2966.44,
    "return_now": -1.3
+  },
+  {
+   "ticker": "TOM",
+   "issuer": "Tomra Systems ASA",
+   "messageId": 689329,
+   "score": 6.5,
+   "name": "Tove Andersen",
+   "role": "CEO",
+   "insider_price": 81.5,
+   "entry_date": "2026-12-17",
+   "entry_price": 81.7,
+   "shares": 48.8441,
+   "cost": 3994.55,
+   "exit_by": "2027-03-18",
+   "price_now": 81.7,
+   "value_now": 3990.56,
+   "return_now": -0.1
   }
  ],
  "closed": [
@@ -213,6 +230,20 @@
    "ticker": "PROT",
    "amount": 2958,
    "ret": -1.5
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "buy",
+   "text": "Kjøpte TOM for 3 991 kr (score 6,5)",
+   "ticker": "TOM",
+   "amount": 3991,
+   "messageId": 689329
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "skip",
+   "text": "Hoppet over ACGHO: fant ikke kurs",
+   "ticker": "ACGHO"
   }
  ],
  "seen": [
@@ -233,35 +264,7 @@
   689186,
   689329
  ],
- "pending": [
-  {
-   "messageId": 688720,
-   "ticker": "ACGHO",
-   "issuer": "ACG HoldCo 1 PLC",
-   "score": 6.0,
-   "name": "Michael R. Pompeo",
-   "role": "Styremedlem",
-   "insider_price": 19.925,
-   "day": "2026-12-11"
-  },
-  {
-   "messageId": 689186,
-   "ticker": "PROT",
-   "sell_signal": true,
-   "name": "Stuart Winter",
-   "day": "2026-12-17"
-  },
-  {
-   "messageId": 689329,
-   "ticker": "TOM",
-   "issuer": "Tomra Systems ASA",
-   "score": 6.5,
-   "name": "Tove Andersen",
-   "role": "CEO",
-   "insider_price": 81.5,
-   "day": "2026-12-17"
-  }
- ],
+ "pending": [],
  "equity": [
   [
    "2026-11-30",
@@ -351,15 +354,22 @@
    98646.37,
    99945.61,
    97621.36
+  ],
+  [
+   "2026-12-17",
+   99760.01,
+   99591.8,
+   99962.7,
+   98556.96
   ]
  ],
  "bench_base": 2084.77001953125,
  "pure": {
-  "idx": 0.9994560511493993,
-  "bench_idx": 0.9762135962272736
+  "idx": 0.9996269571561808,
+  "bench_idx": 0.9855696203411822
  },
- "value_now": 99764.0,
- "updated": "2026-12-17T15:41:49+00:00",
+ "value_now": 99760.01,
+ "updated": "2026-12-17T19:08:53+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
