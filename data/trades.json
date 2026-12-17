@@ -1,6 +1,73 @@
 {
- "updated": "2026-12-17T19:08:53+00:00",
+ "updated": "2026-12-17T20:13:35+00:00",
  "trades": [
+  {
+   "messageId": 689350,
+   "name": "Hans Hekland",
+   "name_key": "hans hekland",
+   "published": "2026-12-17T20:06:11.503Z",
+   "issuer": "Lifecare ASA",
+   "ticker": "LIFE",
+   "title": "Lifecare ASA: Mandatory notification of trade",
+   "side": "SELL",
+   "shares": 400000.0,
+   "price": 0.3235,
+   "currency": "NOK",
+   "value_nok": 129400,
+   "holding_after": 337145.0,
+   "holding_change_pct": 54.3,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "A company closely associated with Hans Hekland, board member and",
+   "nature_text": "Sale of shares",
+   "isin": "NO0013355859",
+   "trade_date": "2026-12-17",
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689350",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": -12.9,
+     "r60": 6.9,
+     "fra_bunn": 14.5,
+     "fra_topp": -92.4,
+     "mot": true
+    },
+    "egen_okonomi": {
+     "pct": 54.3,
+     "first": false,
+     "level": "stor"
+    },
+    "tidspunkt": {
+     "report": "2026-11-12",
+     "days_after": 35,
+     "r_since_report": -23.9
+    },
+    "storrelse": {
+     "adv_nok": 5197309,
+     "cat": "mellomstor",
+     "pct_of_adv": 2.5
+    },
+    "etter_kjop": {
+     "price_now": 0.32,
+     "date": "2026-12-17",
+     "chg": -2.3,
+     "near": false
+    }
+   },
+   "score": -2.5,
+   "score_parts": [
+    [
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ]
+   ]
+  },
   {
    "messageId": 689341,
    "name": "Lorena Gómez",

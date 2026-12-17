@@ -262,9 +262,18 @@
   688804,
   689151,
   689186,
-  689329
+  689329,
+  689350
  ],
- "pending": [],
+ "pending": [
+  {
+   "messageId": 689350,
+   "ticker": "LIFE",
+   "sell_signal": true,
+   "name": "Hans Hekland",
+   "day": "2026-12-18"
+  }
+ ],
  "equity": [
   [
    "2026-11-30",
@@ -369,7 +378,7 @@
   "bench_idx": 0.9855696203411822
  },
  "value_now": 99760.01,
- "updated": "2026-12-17T19:08:53+00:00",
+ "updated": "2026-12-17T20:13:35+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
