@@ -2,6 +2,7 @@ name: Klokke
 
 # GitHub hopper ofte over planlagte kjøringer (cron). Denne klokka starter derfor
 # "Oppdater innsidehandel" selv: hvert 15. minutt i børstid og én gang kl. 21:13 norsk tid.
+# Den går døgnet rundt (stafett), og cron-linjene er bare reservestart hvis kjeden brytes.
 # Én klokke går om gangen (concurrency). Når den nærmer seg GitHubs grense på 6 timer per
 # jobb, starter den en ny klokke og avslutter. Cron-linjene under er bare startforsøk:
 # det holder at én av dem kommer gjennom.
@@ -43,17 +44,25 @@ jobs:
             [ "$t" -gt "$now" ] && sleep $(( t - now ))
             return 0
           }
+          next_morning() {  # neste hverdag kl. 08:50 norsk tid
+            local d=1
+            while [ "$(TZ=Europe/Oslo date -d "today +$d day" +%u)" -ge 6 ]; do d=$((d+1)); done
+            TZ=Europe/Oslo date -d "today +$d day 08:50" +%s
+          }
+          # Klokka går hele tiden (også natt og helg) og gir stafettpinnen videre før 6-timersgrensen,
+          # så den ikke er avhengig av at GitHubs cron starter den om morgenen.
           while true; do
-            [ "$(TZ=Europe/Oslo date +%u)" -ge 6 ] && { echo "Helg"; exit 0; }
             now=$(date +%s)
-            if [ "$now" -lt "$(at 08:50)" ]; then
+            if [ "$(TZ=Europe/Oslo date +%u)" -ge 6 ]; then
+              wait_until "$(next_morning)"
+            elif [ "$now" -lt "$(at 08:50)" ]; then
               wait_until "$(at 08:50)"
             elif [ "$now" -lt "$(at 16:46)" ]; then
               update
               wait_until $(( now + 900 ))
             elif [ "$now" -lt "$(at 21:13)" ]; then
-              wait_until "$(at 21:13)"; update; exit 0
+              wait_until "$(at 21:13)"; update
             else
-              echo "Ferdig for i dag"; exit 0
+              wait_until "$(next_morning)"
             fi
           done
