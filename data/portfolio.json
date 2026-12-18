@@ -263,7 +263,8 @@
   689151,
   689186,
   689329,
-  689350
+  689350,
+  689391
  ],
  "pending": [
   {
@@ -271,6 +272,16 @@
    "ticker": "LIFE",
    "sell_signal": true,
    "name": "Hans Hekland",
+   "day": "2026-12-18"
+  },
+  {
+   "messageId": 689391,
+   "ticker": "HERMA",
+   "issuer": "Hermana Holding ASA",
+   "score": 7.0,
+   "name": "Morten Strømgren",
+   "role": "CEO",
+   "insider_price": 13.9375,
    "day": "2026-12-18"
   }
  ],
@@ -378,7 +389,7 @@
   "bench_idx": 0.9855696203411822
  },
  "value_now": 99869.16,
- "updated": "2026-12-18T11:37:38+00:00",
+ "updated": "2026-12-18T11:48:03+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
