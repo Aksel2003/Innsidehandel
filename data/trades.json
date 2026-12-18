@@ -1,6 +1,80 @@
 {
- "updated": "2026-12-18T20:13:29+00:00",
+ "updated": "2026-12-18T21:09:20+00:00",
  "trades": [
+  {
+   "messageId": 689453,
+   "name": "Option Holders",
+   "name_key": "option holders",
+   "published": "2026-12-18T20:59:40.631Z",
+   "issuer": "Tekna Holding ASA",
+   "ticker": "TEKNA",
+   "title": "Tekna Holding ASA - Joint sale of option shares completed and primary insiders' acquisition of shares",
+   "side": "SELL",
+   "shares": 446961.0,
+   "price": 7.9106,
+   "currency": "NOK",
+   "value_nok": 3535730,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Leder",
+   "role_weight": 2.0,
+   "position_text": null,
+   "nature_text": null,
+   "isin": "NO0010951577",
+   "trade_date": null,
+   "excluded": [
+    "opsjon/RSU",
+    "emisjon"
+   ],
+   "amount_source": "body",
+   "unclear": [
+    "både kjøp og salg nevnt"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": 689452,
+   "url": "https://newsweb.oslobors.no/message/689453",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
+  {
+   "messageId": 689452,
+   "name": "Option Holders",
+   "name_key": "option holders",
+   "published": "2026-12-18T20:57:59.617Z",
+   "issuer": "Tekna Holding ASA",
+   "ticker": "TEKNA",
+   "title": "Tekna Holding ASA - Joint sale of option shares completed and primary insiders' acquisition of shares",
+   "side": "SELL",
+   "shares": 446961.0,
+   "price": 7.9106,
+   "currency": "NOK",
+   "value_nok": 3535730,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Leder",
+   "role_weight": 2.0,
+   "position_text": null,
+   "nature_text": null,
+   "isin": null,
+   "trade_date": null,
+   "excluded": [
+    "opsjon/RSU",
+    "emisjon"
+   ],
+   "amount_source": "body",
+   "unclear": [
+    "både kjøp og salg nevnt"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689452",
+   "duplicate_of": "rettet av ny melding",
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689446,
    "name": "Kristin Skau Åbyholm",
