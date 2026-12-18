@@ -32,9 +32,9 @@
    "shares": 72.3521,
    "cost": 3005.62,
    "exit_by": "2027-03-15",
-   "price_now": 41.5,
-   "value_now": 3002.61,
-   "return_now": -0.1
+   "price_now": 41.3,
+   "value_now": 2988.14,
+   "return_now": -0.58
   },
   {
    "ticker": "TOM",
@@ -49,9 +49,9 @@
    "shares": 48.8441,
    "cost": 3994.55,
    "exit_by": "2027-03-18",
-   "price_now": 82.25,
-   "value_now": 4017.43,
-   "return_now": 0.57
+   "price_now": 82.3,
+   "value_now": 4019.87,
+   "return_now": 0.63
   }
  ],
  "closed": [
@@ -388,8 +388,8 @@
   "idx": 0.9996269571561808,
   "bench_idx": 0.9855696203411822
  },
- "value_now": 99864.28,
- "updated": "2026-12-18T12:02:45+00:00",
+ "value_now": 99852.25,
+ "updated": "2026-12-18T12:17:33+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
