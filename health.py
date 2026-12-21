@@ -91,8 +91,8 @@ def data_checks() -> None:
         recent = [t for t in tr["trades"] if t["published"][:10] >= (date.today() - timedelta(days=14)).isoformat()
                   and not t.get("duplicate_of")]
         if recent:
-            unclear = sum(1 for t in recent if t.get("unclear"))
-            check(unclear / len(recent) < 0.4, f"Data: {unclear} av {len(recent)} handler siste 14 dager er uklare",
+            unclear = sum(1 for t in recent if t.get("unclear") and not t.get("excluded"))
+            check(unclear / len(recent) < 0.4, f"Data: {unclear} av {len(recent)} handler siste 14 dager er uklare (forkastede ikke medregnet)",
                   f"Data: {unclear} av {len(recent)} handler siste 14 dager er uklare (tolkingen sliter)")
         pf = json.loads((DATA / "portfolio.json").read_text())
         check(bool(pf.get("equity")), "Data: porteføljen har verdihistorikk", "Data: porteføljen mangler verdihistorikk")
