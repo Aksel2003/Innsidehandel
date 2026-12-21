@@ -1,6 +1,146 @@
 {
- "updated": "2026-12-18T21:09:20+00:00",
+ "updated": "2026-12-21T07:50:41+00:00",
  "trades": [
+  {
+   "messageId": 689477,
+   "name": "Rune Johansen",
+   "name_key": "rune johansen",
+   "published": "2026-12-21T07:45:35.132Z",
+   "issuer": "Gigante Salmon AS",
+   "ticker": "GIGA",
+   "title": "Gigante Salmon AS: Meldepliktig handel - transaksjon utført av primærinnsider / nærstående ",
+   "side": "SELL",
+   "shares": 65000.0,
+   "price": 2.3,
+   "currency": "NOK",
+   "value_nok": 149500,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Storeier/annen",
+   "role_weight": 1.0,
+   "position_text": "CIRO",
+   "nature_text": "Kjøp, Salg",
+   "isin": "NO0011013765",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [
+    "både kjøp og salg nevnt"
+   ],
+   "needs_llm": true,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689477",
+   "duplicate_of": "689476",
+   "score": 0.0,
+   "score_parts": []
+  },
+  {
+   "messageId": 689476,
+   "name": "Rune Johansen",
+   "name_key": "rune johansen",
+   "published": "2026-12-21T07:45:35.108Z",
+   "issuer": "Gigante Salmon AS",
+   "ticker": "GIGA",
+   "title": "Gigante Salmon AS: Mandatory notification of trade - PDMR transaction ",
+   "side": "SELL",
+   "shares": 65000.0,
+   "price": 2.3,
+   "currency": "NOK",
+   "value_nok": 149500,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Storeier/annen",
+   "role_weight": 1.0,
+   "position_text": "CIRO",
+   "nature_text": "Kjøp, Salg",
+   "isin": "NO0011013765",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [
+    "både kjøp og salg nevnt"
+   ],
+   "needs_llm": true,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689476",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": -47.8,
+     "r60": -54.5,
+     "fra_bunn": 0.0,
+     "fra_topp": -77.8,
+     "mot": true
+    },
+    "tidspunkt": {
+     "report": "2026-03-04",
+     "days_after": 292,
+     "r_since_report": -69.4
+    },
+    "storrelse": {
+     "adv_nok": 219722,
+     "cat": "liten",
+     "pct_of_adv": 68.0
+    },
+    "etter_kjop": {
+     "price_now": 2.3,
+     "date": "2026-12-18",
+     "chg": -0.0,
+     "near": false
+    }
+   },
+   "score": -2.75,
+   "score_parts": [
+    [
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
+    ]
+   ]
+  },
+  {
+   "messageId": 689457,
+   "name": "Morten Eivindssøn Astrup",
+   "name_key": "morten astrup",
+   "published": "2026-12-20T22:28:44.689Z",
+   "issuer": "Hunter Group ASA",
+   "ticker": "HUNT",
+   "title": "Hunter Group ASA - Grant of share options to primary insiders",
+   "side": "BUY",
+   "shares": null,
+   "price": null,
+   "currency": "NOK",
+   "value_nok": null,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Primary insider – Board member",
+   "nature_text": null,
+   "isin": "NO0012953720",
+   "trade_date": "2026-12-20",
+   "excluded": [
+    "opsjon/RSU",
+    "aksjeprogram/bonus",
+    "tildeling"
+   ],
+   "amount_source": null,
+   "unclear": [
+    "fant ikke beløp"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689457",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689453,
    "name": "Option Holders",
@@ -2792,7 +2932,7 @@
     },
     "etter_kjop": {
      "price_now": 105.0,
-     "date": "2026-12-17",
+     "date": "2026-12-18",
      "chg": 5.0,
      "near": false
     }
@@ -5386,9 +5526,9 @@
      "pct_of_adv": 10.3
     },
     "etter_kjop": {
-     "price_now": 14.2,
-     "date": "2026-12-17",
-     "chg": -38.6,
+     "price_now": 15.2,
+     "date": "2026-12-18",
+     "chg": -34.3,
      "near": false
     },
     "avvik": {

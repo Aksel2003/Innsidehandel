@@ -289,9 +289,18 @@
   689186,
   689329,
   689350,
-  689391
+  689391,
+  689476
  ],
- "pending": [],
+ "pending": [
+  {
+   "messageId": 689476,
+   "ticker": "GIGA",
+   "sell_signal": true,
+   "name": "Rune Johansen",
+   "day": "2026-12-21"
+  }
+ ],
  "equity": [
   [
    "2026-11-30",
@@ -403,7 +412,7 @@
   "bench_idx": 0.9984620250208631
  },
  "value_now": 99863.58,
- "updated": "2026-12-18T21:09:20+00:00",
+ "updated": "2026-12-21T07:50:41+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
