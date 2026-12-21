@@ -1,6 +1,45 @@
 {
- "updated": "2026-12-21T16:48:41+00:00",
+ "updated": "2026-12-21T20:13:28+00:00",
  "trades": [
+  {
+   "messageId": 689553,
+   "name": "Richard Owen Pyvis",
+   "name_key": "richard pyvis",
+   "published": "2026-12-21T17:24:10.089Z",
+   "issuer": "Cetus Maritime Holdings Limited",
+   "ticker": "CTUS",
+   "title": "Cetus Maritime Holdings Limited: Mandatory notification of trade ",
+   "side": null,
+   "shares": null,
+   "price": null,
+   "currency": "NOK",
+   "value_nok": null,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styreleder",
+   "role_weight": 1.75,
+   "position_text": "Pacific Transportation Asia LLC is a close associate of the chair of the board o",
+   "nature_text": "Redelivery of borrowed shares.",
+   "isin": "KYG203121077",
+   "trade_date": "2026-12-21",
+   "excluded": [
+    "tildeling",
+    "emisjon",
+    "ikke aksjer/lån/overføring/bud"
+   ],
+   "amount_source": null,
+   "unclear": [
+    "kjøp/salg uklart",
+    "fant ikke beløp"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689553",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689529,
    "name": "Jan Ole Stangeland",
