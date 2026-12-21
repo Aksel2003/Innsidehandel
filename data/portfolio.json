@@ -1,6 +1,6 @@
 {
  "start": "2026-12-01",
- "cash": 82898.82065497237,
+ "cash": 79889.05467779716,
  "positions": [
   {
    "ticker": "BOHUS",
@@ -69,6 +69,23 @@
    "price_now": 15.25,
    "value_now": 5251.71,
    "return_now": 5.07
+  },
+  {
+   "ticker": "ORK",
+   "issuer": "Orkla ASA",
+   "messageId": 689529,
+   "score": 6.0,
+   "name": "Jan Ole Stangeland",
+   "role": "Leder",
+   "insider_price": 109.1,
+   "entry_date": "2026-12-21",
+   "entry_price": 108.9,
+   "shares": 27.6103,
+   "cost": 3009.77,
+   "exit_by": "2027-03-22",
+   "price_now": 108.9,
+   "value_now": 3006.76,
+   "return_now": -0.1
   }
  ],
  "closed": [
@@ -269,6 +286,14 @@
    "ticker": "HERMA",
    "amount": 4993,
    "messageId": 689391
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "buy",
+   "text": "Kjøpte ORK for 3 007 kr (score 6,0)",
+   "ticker": "ORK",
+   "amount": 3007,
+   "messageId": 689529
   }
  ],
  "seen": [
@@ -293,25 +318,7 @@
   689476,
   689529
  ],
- "pending": [
-  {
-   "messageId": 689476,
-   "ticker": "GIGA",
-   "sell_signal": true,
-   "name": "Rune Johansen",
-   "day": "2026-12-21"
-  },
-  {
-   "messageId": 689529,
-   "ticker": "ORK",
-   "issuer": "Orkla ASA",
-   "score": 6.0,
-   "name": "Jan Ole Stangeland",
-   "role": "Leder",
-   "insider_price": 109.1,
-   "day": "2026-12-21"
-  }
- ],
+ "pending": [],
  "equity": [
   [
    "2026-11-30",
@@ -415,15 +422,22 @@
    100894.58,
    100877.58,
    99846.2
+  ],
+  [
+   "2026-12-21",
+   100222.3,
+   101739.76,
+   103028.46,
+   100682.6
   ]
  ],
  "bench_base": 2084.77001953125,
  "pure": {
-  "idx": 1.0087757937021797,
-  "bench_idx": 0.9984620250208631
+  "idx": 1.0302845913727228,
+  "bench_idx": 1.0068260315157973
  },
- "value_now": 100225.31,
- "updated": "2026-12-21T15:46:00+00:00",
+ "value_now": 100222.3,
+ "updated": "2026-12-21T16:48:41+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
