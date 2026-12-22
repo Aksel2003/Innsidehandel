@@ -49,9 +49,9 @@
    "shares": 48.8441,
    "cost": 3994.55,
    "exit_by": "2027-03-18",
-   "price_now": 82.2,
-   "value_now": 4014.98,
-   "return_now": 0.51
+   "price_now": 82.3,
+   "value_now": 4019.87,
+   "return_now": 0.63
   },
   {
    "ticker": "HERMA",
@@ -83,9 +83,9 @@
    "shares": 27.6103,
    "cost": 3009.77,
    "exit_by": "2027-03-22",
-   "price_now": 109.7,
-   "value_now": 3028.85,
-   "return_now": 0.63
+   "price_now": 109.8,
+   "value_now": 3031.61,
+   "return_now": 0.73
   }
  ],
  "closed": [
@@ -445,8 +445,8 @@
   "idx": 1.0302845913727228,
   "bench_idx": 1.0068260315157973
  },
- "value_now": 100559.23,
- "updated": "2026-12-22T14:56:19+00:00",
+ "value_now": 100566.88,
+ "updated": "2026-12-22T15:07:26+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
