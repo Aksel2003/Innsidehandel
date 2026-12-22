@@ -15,9 +15,9 @@
    "shares": 117.7856,
    "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 43.6,
-   "value_now": 5135.45,
-   "return_now": 2.61
+   "price_now": 43.45,
+   "value_now": 5117.78,
+   "return_now": 2.25
   },
   {
    "ticker": "APR",
@@ -32,9 +32,9 @@
    "shares": 72.3521,
    "cost": 3005.62,
    "exit_by": "2027-03-15",
-   "price_now": 41.2,
-   "value_now": 2980.91,
-   "return_now": -0.82
+   "price_now": 41.4,
+   "value_now": 2995.38,
+   "return_now": -0.34
   },
   {
    "ticker": "TOM",
@@ -49,9 +49,9 @@
    "shares": 48.8441,
    "cost": 3994.55,
    "exit_by": "2027-03-18",
-   "price_now": 82.3,
-   "value_now": 4019.87,
-   "return_now": 0.63
+   "price_now": 82.35,
+   "value_now": 4022.31,
+   "return_now": 0.69
   },
   {
    "ticker": "HERMA",
@@ -317,7 +317,8 @@
   689391,
   689476,
   689529,
-  689577
+  689577,
+  689693
  ],
  "pending": [
   {
@@ -326,6 +327,16 @@
    "sell_signal": true,
    "name": "Christian Ringnes",
    "day": "2026-12-22"
+  },
+  {
+   "messageId": 689693,
+   "ticker": "TOM",
+   "issuer": "Tomra Systems ASA",
+   "score": 6.5,
+   "name": "Eva Sagemo",
+   "role": "Leder",
+   "insider_price": 81.8,
+   "day": "2026-12-23"
   }
  ],
  "equity": [
@@ -445,8 +456,8 @@
   "idx": 1.0302845913727228,
   "bench_idx": 1.0068260315157973
  },
- "value_now": 100566.88,
- "updated": "2026-12-22T15:07:26+00:00",
+ "value_now": 100566.12,
+ "updated": "2026-12-22T15:22:02+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
