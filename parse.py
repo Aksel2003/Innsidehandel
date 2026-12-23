@@ -40,6 +40,8 @@ EXCLUDE = [
                            r"internal transfer|intern overføring|intra-?group|konsernintern\w*|"
                            r"transferred? (?:of )?(?:\S+ )?shares to|"
                            r"conversion|konverter\w*|scrip|dividend reinvest\w*|in kind|tingsinnskudd|"
+                           r"distribut\w+ (?:of )?shares|shares (?:in the company )?as dividends?|utbytte i aksjer|"
+                           r"capital reduction|kapitalnedsettelse|internal restructuring|intern restrukturering|redistribution of shares|"
                            r"merger|fusjon|demerger|fisjon|exchange of shares|aksjebytte|"
                            r"total return swap|TRS|forward contract|terminkontrakt\w*|"
                            r"bonds?|obligasjon\w*|convertible|konvertibel\w*|notes)\b"),

@@ -22,18 +22,18 @@
    "nature_text": "Receipt of in-kind distribution of shares from Televenture Management XII AS",
    "isin": "NO0011018434",
    "trade_date": null,
-   "excluded": [],
+   "excluded": [
+    "ikke aksjer/lån/overføring/bud"
+   ],
    "amount_source": "pdf",
    "unclear": [
     "kjøp/salg uklart"
    ],
-   "needs_llm": true,
+   "needs_llm": false,
    "parsed_by": "regex",
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/689718",
-   "duplicate_of": null,
-   "score": 0.0,
-   "score_parts": []
+   "duplicate_of": null
   },
   {
    "messageId": 689705,
@@ -66,9 +66,7 @@
    "parsed_by": "regex",
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/689705",
-   "duplicate_of": null,
-   "score": 0.0,
-   "score_parts": []
+   "duplicate_of": null
   },
   {
    "messageId": 689704,
@@ -91,19 +89,19 @@
    "nature_text": "Transfer of shares from Nordic Aqua Partners Holding ApS to AKVA",
    "isin": "NO0012928805",
    "trade_date": "2026-12-22",
-   "excluded": [],
+   "excluded": [
+    "ikke aksjer/lån/overføring/bud"
+   ],
    "amount_source": null,
    "unclear": [
     "kjøp/salg uklart",
     "fant ikke beløp"
    ],
-   "needs_llm": true,
+   "needs_llm": false,
    "parsed_by": "regex",
    "correction_for": null,
    "url": "https://newsweb.oslobors.no/message/689704",
-   "duplicate_of": null,
-   "score": 0.0,
-   "score_parts": []
+   "duplicate_of": null
   },
   {
    "messageId": 689693,
