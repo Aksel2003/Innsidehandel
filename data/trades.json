@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:47:45+00:00",
+ "updated": "2026-12-24T14:58:34+00:00",
  "trades": [
   {
    "messageId": 689718,
@@ -6219,13 +6219,6 @@
    "url": "https://newsweb.oslobors.no/message/687681",
    "duplicate_of": null,
    "signals": {
-    "mot_strommen": {
-     "r20": 289.1,
-     "r60": 733.1,
-     "fra_bunn": 1122.9,
-     "fra_topp": 0.0,
-     "mot": false
-    },
     "egen_okonomi": {
      "pct": 2.9,
      "first": false,
@@ -6234,29 +6227,24 @@
     "tidspunkt": {
      "report": "2026-08-26",
      "days_after": 93,
-     "r_since_report": 578.0
-    },
-    "storrelse": {
-     "adv_nok": 14388153,
-     "cat": "mellomstor",
-     "pct_of_adv": 10.3
+     "r_since_report": null
     },
     "etter_kjop": {
-     "price_now": 3.3,
-     "date": "2026-12-23",
-     "chg": -85.7,
+     "price_now": 16.33,
+     "date": "2026-12-11",
+     "chg": -29.4,
      "near": false
-    },
-    "avvik": {
-     "pct": -32.5,
-     "market": 34.24
     }
    },
-   "score": 0.0,
+   "score": -3.0,
    "score_parts": [
     [
-     "Kurs -32 % fra børskurs (34.24), trolig handel utenfor markedet",
-     0.0
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Leder i selskapet",
+     -0.5
     ]
    ]
   },
