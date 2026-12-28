@@ -15,9 +15,9 @@
    "shares": 117.7856,
    "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 43.8,
-   "value_now": 5159.01,
-   "return_now": 3.08
+   "price_now": 43.95,
+   "value_now": 5176.68,
+   "return_now": 3.43
   },
   {
    "ticker": "APR",
@@ -32,9 +32,9 @@
    "shares": 72.3521,
    "cost": 3005.62,
    "exit_by": "2027-03-15",
-   "price_now": 41.8,
-   "value_now": 3024.32,
-   "return_now": 0.62
+   "price_now": 41.3,
+   "value_now": 2988.14,
+   "return_now": -0.58
   },
   {
    "ticker": "TOM",
@@ -83,9 +83,9 @@
    "shares": 27.6103,
    "cost": 3009.77,
    "exit_by": "2027-03-22",
-   "price_now": 111.4,
-   "value_now": 3075.79,
-   "return_now": 2.19
+   "price_now": 111.5,
+   "value_now": 3078.55,
+   "return_now": 2.29
   },
   {
    "ticker": "TOM",
@@ -484,8 +484,8 @@
   "idx": 1.0598567797643996,
   "bench_idx": 1.0345261673748762
  },
- "value_now": 100971.06,
- "updated": "2026-12-28T08:35:29+00:00",
+ "value_now": 100955.31,
+ "updated": "2026-12-28T08:50:36+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
