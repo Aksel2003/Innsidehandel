@@ -1,6 +1,99 @@
 {
- "updated": "2026-12-25T21:57:31+00:00",
+ "updated": "2026-12-28T07:50:33+00:00",
  "trades": [
+  {
+   "messageId": 689782,
+   "name": "Vegard Kristiansen",
+   "name_key": "vegard kristiansen",
+   "published": "2026-12-28T06:57:20.161Z",
+   "issuer": "Norwegian Block Exchange AS",
+   "ticker": "NBX",
+   "title": "Norwegian Block Exchange AS - Mandatory notification of trade",
+   "side": "SELL",
+   "shares": 200000.0,
+   "price": 0.423,
+   "currency": "NOK",
+   "value_nok": 84600,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Styremedlem",
+   "nature_text": "Salg",
+   "isin": "NO0010984966",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "pdf",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689782",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": -21.4,
+     "r60": -29.4,
+     "fra_bunn": 18.8,
+     "fra_topp": -48.4,
+     "mot": true
+    },
+    "tidspunkt": {
+     "report": "2026-09-18",
+     "days_after": 101,
+     "r_since_report": -15.2
+    },
+    "storrelse": {
+     "adv_nok": 531958,
+     "cat": "liten",
+     "pct_of_adv": 15.9
+    },
+    "etter_kjop": {
+     "price_now": 0.39,
+     "date": "2026-12-23",
+     "chg": -7.3,
+     "near": false
+    }
+   },
+   "score": 0.0,
+   "score_parts": []
+  },
+  {
+   "messageId": 689775,
+   "name": "Lars H Barstad",
+   "name_key": "lars barstad",
+   "published": "2026-12-27T17:00:00.000Z",
+   "issuer": "Frontline plc",
+   "ticker": "FRO",
+   "title": "FRO - Notification of trade",
+   "side": null,
+   "shares": 20174.0,
+   "price": 51.4656,
+   "currency": "USD",
+   "value_nok": 10590324,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "CEO",
+   "role_weight": 3.0,
+   "position_text": "CEO of Frontline Management AS",
+   "nature_text": "Lars H. Barstad has on December 24th, 2026, exercised 20,174",
+   "isin": "CY0200352116",
+   "trade_date": "2026-12-24",
+   "excluded": [
+    "opsjon/RSU"
+   ],
+   "amount_source": "pdf",
+   "unclear": [
+    "kjøp/salg uklart"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689775",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689718,
    "name": "Rune Rinnan",
