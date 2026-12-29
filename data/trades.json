@@ -1,6 +1,44 @@
 {
- "updated": "2026-12-29T07:50:44+00:00",
+ "updated": "2026-12-29T08:05:30+00:00",
  "trades": [
+  {
+   "messageId": 689846,
+   "name": "Flemming Helgeland",
+   "name_key": "flemming helgeland",
+   "published": "2026-12-29T07:57:00.897Z",
+   "issuer": "EAM Solar AS",
+   "ticker": "EAM",
+   "title": "Update on Primary Insider Shareholding",
+   "side": null,
+   "shares": null,
+   "price": null,
+   "currency": "NOK",
+   "value_nok": null,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Storeier/annen",
+   "role_weight": 1.0,
+   "position_text": null,
+   "nature_text": null,
+   "isin": null,
+   "trade_date": null,
+   "excluded": [
+    "aksjeprogram/bonus",
+    "tildeling"
+   ],
+   "amount_source": null,
+   "unclear": [
+    "kjøp/salg uklart",
+    "fant ikke beløp"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689846",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689831,
    "name": "Eyrir Blue Farms",
