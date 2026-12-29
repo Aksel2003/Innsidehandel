@@ -15,9 +15,9 @@
    "shares": 117.7856,
    "cost": 5005.0,
    "exit_by": "2027-03-02",
-   "price_now": 44.4,
-   "value_now": 5229.68,
-   "return_now": 4.49
+   "price_now": 44.6,
+   "value_now": 5253.24,
+   "return_now": 4.96
   },
   {
    "ticker": "APR",
@@ -49,9 +49,9 @@
    "shares": 48.8441,
    "cost": 3994.55,
    "exit_by": "2027-03-18",
-   "price_now": 86.5,
-   "value_now": 4225.01,
-   "return_now": 5.77
+   "price_now": 86.7,
+   "value_now": 4234.78,
+   "return_now": 6.01
   },
   {
    "ticker": "HERMA",
@@ -100,9 +100,9 @@
    "shares": 47.7753,
    "cost": 4036.27,
    "exit_by": "2027-03-24",
-   "price_now": 86.5,
-   "value_now": 4132.56,
-   "return_now": 2.39
+   "price_now": 86.7,
+   "value_now": 4142.12,
+   "return_now": 2.62
   }
  ],
  "closed": [
@@ -491,8 +491,8 @@
   "idx": 1.0616032125081367,
   "bench_idx": 1.0406277494291543
  },
- "value_now": 100569.68,
- "updated": "2026-12-29T11:05:31+00:00",
+ "value_now": 100612.57,
+ "updated": "2026-12-29T11:20:31+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
