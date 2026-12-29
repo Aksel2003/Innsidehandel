@@ -49,9 +49,9 @@
    "shares": 48.8441,
    "cost": 3994.55,
    "exit_by": "2027-03-18",
-   "price_now": 86.85,
-   "value_now": 4242.11,
-   "return_now": 6.2
+   "price_now": 86.8,
+   "value_now": 4239.67,
+   "return_now": 6.14
   },
   {
    "ticker": "HERMA",
@@ -66,9 +66,9 @@
    "shares": 344.3744,
    "cost": 4998.42,
    "exit_by": "2027-03-19",
-   "price_now": 15.6,
-   "value_now": 5372.24,
-   "return_now": 7.48
+   "price_now": 16.5,
+   "value_now": 5682.18,
+   "return_now": 13.68
   },
   {
    "ticker": "ORK",
@@ -100,9 +100,9 @@
    "shares": 47.7753,
    "cost": 4036.27,
    "exit_by": "2027-03-24",
-   "price_now": 86.85,
-   "value_now": 4149.28,
-   "return_now": 2.8
+   "price_now": 86.8,
+   "value_now": 4146.9,
+   "return_now": 2.74
   }
  ],
  "closed": [
@@ -491,8 +491,8 @@
   "idx": 1.0616032125081367,
   "bench_idx": 1.0406277494291543
  },
- "value_now": 100893.09,
- "updated": "2026-12-29T14:18:38+00:00",
+ "value_now": 101198.21,
+ "updated": "2026-12-29T14:33:22+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
