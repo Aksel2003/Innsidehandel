@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T01:06:37+00:00",
+ "updated": "2026-12-29T07:50:44+00:00",
  "trades": [
   {
    "messageId": 689831,
@@ -6502,9 +6502,9 @@
      "r_since_report": null
     },
     "etter_kjop": {
-     "price_now": 16.33,
-     "date": "2026-12-11",
-     "chg": -29.4,
+     "price_now": 3.52,
+     "date": "2026-12-28",
+     "chg": -84.8,
      "near": false
     }
    },
