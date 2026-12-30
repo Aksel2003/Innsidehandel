@@ -1,6 +1,151 @@
 {
- "updated": "2026-12-30T15:44:25+00:00",
+ "updated": "2026-12-30T20:13:43+00:00",
  "trades": [
+  {
+   "messageId": 689950,
+   "name": "Kurt Oddvar Austrått",
+   "name_key": "kurt austrått",
+   "published": "2026-12-30T19:31:18.294Z",
+   "issuer": "EAM Solar AS",
+   "ticker": "EAM",
+   "title": "Reportable Trade by Primary Insider",
+   "side": "BUY",
+   "shares": 450000.0,
+   "price": 0.6384,
+   "currency": "NOK",
+   "value_nok": 287280,
+   "holding_after": 10703432.0,
+   "holding_change_pct": 4.4,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "Styremedlem",
+   "nature_text": "Kjøp",
+   "isin": "NO0013601245",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689950",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": 7.3,
+     "r60": -6.1,
+     "fra_bunn": 8.7,
+     "fra_topp": -83.8,
+     "mot": false
+    },
+    "egen_okonomi": {
+     "pct": 4.4,
+     "first": false,
+     "level": "liten"
+    },
+    "rutine": {
+     "kind": "vanlig",
+     "years_same_month": [],
+     "last_person": "2026-10-26",
+     "last_company": "2026-10-26",
+     "company_buys_3y": 9,
+     "person_buys_3y": 3
+    },
+    "tidspunkt": {
+     "report": "2026-08-27",
+     "days_after": 125,
+     "r_since_report": -16.3
+    },
+    "storrelse": {
+     "adv_nok": 712531,
+     "cat": "liten",
+     "pct_of_adv": 40.3
+    },
+    "etter_kjop": {
+     "price_now": 0.65,
+     "date": "2026-12-30",
+     "chg": 1.5,
+     "near": false
+    }
+   },
+   "score": 5.5,
+   "score_parts": [
+    [
+     "Kjøp over 100 000 kr",
+     5.0
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     0.5
+    ]
+   ]
+  },
+  {
+   "messageId": 689945,
+   "name": "Harald Arnet",
+   "name_key": "harald arnet",
+   "published": "2026-12-30T16:22:40.661Z",
+   "issuer": "Techstep ASA",
+   "ticker": "TECH",
+   "title": "Techstep ASA - Mandatory notification of trade",
+   "side": "SELL",
+   "shares": 587657.0,
+   "price": 3.41,
+   "currency": "NOK",
+   "value_nok": 2003910,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styremedlem",
+   "role_weight": 1.5,
+   "position_text": "styremedlem",
+   "nature_text": "Salg",
+   "isin": "NO0012916131",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689945",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": 98.6,
+     "r60": 52.0,
+     "fra_bunn": 113.9,
+     "fra_topp": -78.8,
+     "mot": false
+    },
+    "tidspunkt": {
+     "report": "2026-11-11",
+     "days_after": 49,
+     "r_since_report": 52.2
+    },
+    "storrelse": {
+     "adv_nok": 3688679,
+     "cat": "liten",
+     "pct_of_adv": 54.3
+    },
+    "etter_kjop": {
+     "price_now": 2.77,
+     "date": "2026-12-30",
+     "chg": -18.8,
+     "near": false
+    }
+   },
+   "score": -2.75,
+   "score_parts": [
+    [
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
+    ]
+   ]
+  },
   {
    "messageId": 689901,
    "name": "Tor Olav Trøim",
