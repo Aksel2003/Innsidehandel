@@ -1,6 +1,76 @@
 {
- "updated": "2026-12-31T07:50:42+00:00",
+ "updated": "2026-12-31T08:05:31+00:00",
  "trades": [
+  {
+   "messageId": 689965,
+   "name": "Lise Duetoft",
+   "name_key": "lise duetoft",
+   "published": "2026-12-31T08:03:50.643Z",
+   "issuer": "Höegh Autoliners ASA",
+   "ticker": "HAUTO",
+   "title": "Höegh Autoliners ASA: Mandatory notification of transaction by primary insider",
+   "side": "SELL",
+   "shares": 41730.0,
+   "price": 178.0755,
+   "currency": "NOK",
+   "value_nok": 7431091,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Leder",
+   "role_weight": 2.0,
+   "position_text": "Chief Commercial Officer of Höegh Autoliners ASA",
+   "nature_text": "Sale of shares",
+   "isin": "NO0011082075",
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": "body",
+   "unclear": [],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689965",
+   "duplicate_of": null,
+   "signals": {
+    "mot_strommen": {
+     "r20": 13.5,
+     "r60": -7.7,
+     "fra_bunn": 81.4,
+     "fra_topp": -8.8,
+     "mot": false
+    },
+    "tidspunkt": {
+     "report": "2026-08-20",
+     "days_after": 133,
+     "r_since_report": -8.1
+    },
+    "storrelse": {
+     "adv_nok": 65267622,
+     "cat": "mellomstor",
+     "pct_of_adv": 11.4
+    },
+    "etter_kjop": {
+     "price_now": 176.7,
+     "date": "2026-12-29",
+     "chg": -0.8,
+     "near": false
+    }
+   },
+   "score": -3.25,
+   "score_parts": [
+    [
+     "Salg over 100 000 kr (svakere signal, −½)",
+     -2.5
+    ],
+    [
+     "Leder i selskapet",
+     -0.5
+    ],
+    [
+     "Stor handel i forhold til omsetningen i aksjen",
+     -0.25
+    ]
+   ]
+  },
   {
    "messageId": 689950,
    "name": "Kurt Oddvar Austrått",

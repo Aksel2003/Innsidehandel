@@ -345,7 +345,8 @@
   689577,
   689693,
   689885,
-  689945
+  689945,
+  689965
  ],
  "pending": [
   {
@@ -363,6 +364,13 @@
    "ticker": "TECH",
    "sell_signal": true,
    "name": "Harald Arnet",
+   "day": "2026-12-31"
+  },
+  {
+   "messageId": 689965,
+   "ticker": "HAUTO",
+   "sell_signal": true,
+   "name": "Lise Duetoft",
    "day": "2026-12-31"
   }
  ],
@@ -526,7 +534,7 @@
   "bench_idx": 1.0515732094073902
  },
  "value_now": 101140.82,
- "updated": "2026-12-31T07:50:42+00:00",
+ "updated": "2026-12-31T08:05:31+00:00",
  "rules": {
   "min_score": 6.0,
   "hold_days": 91,
