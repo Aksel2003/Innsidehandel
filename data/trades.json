@@ -1,6 +1,41 @@
 {
- "updated": "2026-12-31T10:40:10+00:00",
+ "updated": "2026-12-31T10:55:16+00:00",
  "trades": [
+  {
+   "messageId": 689973,
+   "name": "Safra Sar",
+   "name_key": "safra sar",
+   "published": "2026-12-31T10:40:06.422Z",
+   "issuer": "Refuels N.V.",
+   "ticker": "REFL",
+   "title": "Mandatory Notification of Trade by Primary Insiders- ReFuels N.V.",
+   "side": null,
+   "shares": null,
+   "price": null,
+   "currency": "NOK",
+   "value_nok": null,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "CEO",
+   "role_weight": 3.0,
+   "position_text": null,
+   "nature_text": null,
+   "isin": null,
+   "trade_date": null,
+   "excluded": [],
+   "amount_source": null,
+   "unclear": [
+    "kjøp/salg uklart",
+    "fant ikke beløp"
+   ],
+   "needs_llm": true,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689973",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689965,
    "name": "Lise Duetoft",
