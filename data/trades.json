@@ -1,6 +1,44 @@
 {
- "updated": "2026-12-31T12:25:10+00:00",
+ "updated": "2026-12-31T12:40:15+00:00",
  "trades": [
+  {
+   "messageId": 689991,
+   "name": "Private Placem",
+   "name_key": "private placem",
+   "published": "2026-12-31T12:36:39.089Z",
+   "issuer": "Kaldvik AS",
+   "ticker": "KLDVK",
+   "title": "Kaldvik AS - Mandatory notification of trade - Allocation of Offer Shares to primary insiders and their close associates",
+   "side": null,
+   "shares": 250000.0,
+   "price": 1.0,
+   "currency": "NOK",
+   "value_nok": 250000,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "Styreleder",
+   "role_weight": 1.75,
+   "position_text": "Close associate of primary insider and chair of board of directors (at",
+   "nature_text": null,
+   "isin": "NO0010884794",
+   "trade_date": "2026-12-31",
+   "excluded": [
+    "tildeling",
+    "emisjon",
+    "ikke aksjer/lån/overføring/bud"
+   ],
+   "amount_source": "pdf",
+   "unclear": [
+    "kjøp/salg uklart"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/689991",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689973,
    "name": "Safra Sar",
