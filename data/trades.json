@@ -1,6 +1,44 @@
 {
- "updated": "2027-01-01T08:05:27+00:00",
+ "updated": "2027-01-01T08:20:47+00:00",
  "trades": [
+  {
+   "messageId": 690009,
+   "name": "Kjell Christian Bjørnsen",
+   "name_key": "kjell bjørnsen",
+   "published": "2027-01-01T08:11:17.654Z",
+   "issuer": "NEL ASA",
+   "ticker": "NEL",
+   "title": "Nel ASA: Morten Holum starts as new CEO of Nel today, and receives RSUs",
+   "side": null,
+   "shares": null,
+   "price": null,
+   "currency": "NOK",
+   "value_nok": null,
+   "holding_after": null,
+   "holding_change_pct": null,
+   "role": "CEO",
+   "role_weight": 3.0,
+   "position_text": "CEO",
+   "nature_text": "Annen transaksjonstype",
+   "isin": "NO0010081235",
+   "trade_date": null,
+   "excluded": [
+    "opsjon/RSU",
+    "tildeling"
+   ],
+   "amount_source": null,
+   "unclear": [
+    "kjøp/salg uklart",
+    "fant ikke beløp"
+   ],
+   "needs_llm": false,
+   "parsed_by": "regex",
+   "correction_for": null,
+   "url": "https://newsweb.oslobors.no/message/690009",
+   "duplicate_of": null,
+   "score": 0.0,
+   "score_parts": []
+  },
   {
    "messageId": 689991,
    "name": "Private Placem",
